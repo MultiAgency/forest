@@ -6,7 +6,7 @@ import asyncio
 import hashlib
 import uuid
 from language import concrete, describe, plain
-from world import BUILT, Change, SKY, fire, location, logs
+from world import BUILT, Change, SKY, WILD, fire, location, logs
 
 FURNISHINGS = BUILT - {"fire pit", "log pile", "sign"}
 
@@ -108,11 +108,15 @@ def passage(issue, change=None, *, speaker="Someone"):
         lines.append(f'{speaker} brought {change.delivery["resource"]} from {change.delivery["source"]}.')
     if change.fed and "fire pit" in change.removed:
         lines.append(f"{speaker} fed the fire.")
+    # Each gathered growth adds at most one log. A larger gain came from stacking wood.
+    gathered = 0 < change.logs <= sum(item in WILD for item in change.removed)
     for item in change.removed:
         lines.append("The last log left the pile." if item == "log pile" and change.fed and change.logs == -1
+                     else f"{speaker} gathered the {item} for firewood." if gathered and item in WILD
                      else f"{speaker} cleared the {item}.")
     for item in change.added:
         if item == "sign" and change.sign: continue
+        if item == "log pile" and gathered: continue
         lines.append({"fire pit": f"{speaker} lit a fire.", "log pile": f"{speaker} stacked firewood.",
                       "flowers": f"{speaker} planted flowers.", "stones": f"{speaker} laid stones around the fire.",
                       "bunting": f"{speaker} hung bunting."}.get(item, f"{speaker} added a {item}."))
@@ -127,7 +131,9 @@ def passage(issue, change=None, *, speaker="Someone"):
         lines.append(f"{speaker} fed the fire.")
     elif change.rekindled:
         lines.append(f"{speaker} rekindled the fire.")
-    if change.logs > 0 and "log pile" not in change.added:
+    elif change.doused:
+        lines.append(f"{speaker} put out the fire.")
+    if change.logs > 0 and "log pile" not in change.added and not gathered:
         lines.append(f"{speaker} replenished the woodpile.")
     if change.lichen:
         lines.append(f"The lichen turned {change.lichen}.")
@@ -229,7 +235,7 @@ def place_memory(world, place, candidates, *, enduring=False, after=None):
             # relighting a cold hearth cannot revive credit for its old spell.
             visible.difference_update(effect.added, effect.removed, effect.sky)
             if effect.lichen: visible.discard("lichen")
-            if effect.fed or effect.rekindled: visible.discard("fire pit")
+            if effect.fed or effect.rekindled or effect.doused: visible.discard("fire pit")
             if effect.logs > 0: visible.discard("log pile")
             if effect.sign_changed: visible.discard("sign")
             if not trace: continue

@@ -44,7 +44,19 @@ CATALOGUE = {"schema_version": "kernel-catalogue/v1", "tools": [
                                                        "place": {"type": "string", "description": "which clearing"}},
                       "required": ["thing", "place"]},
      "x-args": {"thing": {"role": "theme"}, "place": {"role": "location"}}, "x-side-effect": True,
-     "x-consent": "speaker_turn", "x-forms": ["clear {thing} from {place}", "clear {thing} at {place}", "remove {thing} from {place}", "remove {thing} at {place}"]}]}
+     "x-consent": "speaker_turn", "x-forms": ["clear {thing} from {place}", "clear {thing} at {place}", "remove {thing} from {place}", "remove {thing} at {place}"]},
+    {"name": "douse", "description": "Put out the fire in a clearing, keeping the pit and the wood.",
+     "input_schema": {"type": "object", "properties": {"thing": {"type": "string", "description": "a fire"},
+                                                       "place": {"type": "string", "description": "which clearing"}},
+                      "required": ["thing", "place"]},
+     "x-args": {"thing": {"role": "theme"}, "place": {"role": "location"}}, "x-side-effect": True,
+     "x-consent": "speaker_turn", "x-forms": ["douse {thing} at {place}"]},
+    {"name": "gather", "description": "Gather wild growth in a clearing into firewood.",
+     "input_schema": {"type": "object", "properties": {"thing": {"type": "string", "description": "wild growth"},
+                                                       "place": {"type": "string", "description": "which clearing"}},
+                      "required": ["thing", "place"]},
+     "x-args": {"thing": {"role": "theme"}, "place": {"role": "location"}}, "x-side-effect": True,
+     "x-consent": "speaker_turn", "x-forms": ["gather {thing} at {place}", "gather {thing} from {place}"]}]}
 
 
 LOCK = threading.RLock()  # the lock: one use of the engine at a time

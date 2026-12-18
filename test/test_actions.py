@@ -112,3 +112,71 @@ class ActionSelection(unittest.TestCase):
         self.assertEqual(before, {"things": ["fire pit"], "fed": 100})
         self.assertIn("bench", preview["things"])
         self.assertEqual(preview["logs"], 2)
+
+    def test_douse_puts_out_only_a_live_fire_and_keeps_the_hearth(self):
+        douse = plan("home", ("douse", "fire"))["steps"]
+        before = {"things": ["fire pit", "log pile", "bench"], "fed": 100, "logs": 2, "tended": 1}
+        out = actions.resolve(before, douse, 600)
+        self.assertEqual(world.fire(out, 600), "cold")
+        self.assertEqual((out["things"], out["logs"], out["tended"]), (before["things"], 2, 1))
+        self.assertFalse(check(before, out))
+        change = Change(before, out)
+        self.assertTrue(change.doused)
+        self.assertFalse(change.rekindled)
+        issue = dict(before=before["things"], after=out["things"],
+                     hearth_before=world.snapshot(before), hearth_after=world.snapshot(out))
+        self.assertEqual(chronicle.passage(issue), "Someone put out the fire.")
+        # A cold or missing fire is already out, so a ritual can still go on.
+        for already in (out, {"things": ["bench"]}, dict(before, fed=-2000)):
+            self.assertEqual(actions.resolve(already, douse, 600), already)
+        self.assertEqual(world.fire(actions.resolve(out, douse, 5000), 5000), "cold")
+        with self.assertRaises(CannotTend):
+            actions.resolve(before, [*douse, {"tool": "feed", "thing": "log"}], 600)
+        with self.assertRaises(CannotTend):
+            actions.resolve(before, plan("home", ("douse", "bench"))["steps"], 600)
+
+    def test_relighting_after_dousing_cannot_refresh_the_fire(self):
+        before = {"things": ["fire pit"], "fed": 100}
+        steps = plan("home", ("douse", "fire"), ("build", "fire pit"))["steps"]
+        self.assertEqual(actions.resolve(before, steps, 600), before)
+        cold = actions.resolve(before, steps[:1], 600)
+        relit = actions.resolve(cold, steps[1:], 700)
+        self.assertEqual(relit["fed"], 700)
+        self.assertTrue(Change(cold, relit).rekindled)
+        self.assertFalse(Change(cold, relit).doused)
+
+    def test_a_doused_fire_cannot_catch_the_brush(self):
+        site = world.unsettled(0)
+        lit = plan("home", ("build", "fire pit"))["steps"]
+        self.assertEqual(world.fire_hazards(actions.resolve(site, lit, 10), 10), ["brush"])
+        safe = actions.resolve(site, [*lit, {"tool": "douse", "thing": "fire"}], 10)
+        self.assertEqual(world.fire_hazards(safe, 10), [])
+        self.assertIn("fire pit", safe["things"])
+
+    def test_gathering_wild_growth_stocks_the_woodpile(self):
+        site = dict(world.unsettled(16), since=0)
+        self.assertEqual(site["things"], ["hay", "brush"])
+        gather = lambda item: {"tool": "gather", "thing": item}
+        one = actions.resolve(site, [gather("hay")], 10)
+        self.assertEqual((one["things"], world.logs(one)), (["brush", "log pile"], 1))
+        self.assertFalse(check(site, one))
+        both = actions.resolve(site, [gather("hay"), gather("brush")], 10)
+        self.assertEqual((both["things"], world.logs(both)), (["log pile"], 2))
+        issue = dict(before=site["things"], after=both["things"],
+                     hearth_before=world.snapshot(site), hearth_after=world.snapshot(both))
+        self.assertEqual(chronicle.passage(issue), "Someone gathered the hay for firewood. "
+                                                   "Someone gathered the brush for firewood.")
+        full = dict(site, things=["brush", "log pile"])
+        topped = actions.resolve(full, [gather("brush")], 10)
+        self.assertEqual((topped["things"], world.logs(topped)), (["log pile"], world.PILE))
+        self.assertEqual(actions.resolve(both, [gather("brush")], 10), both)
+        with self.assertRaises(CannotTend):
+            actions.resolve(site, [gather("bench")], 10)
+
+    def test_stacking_wood_is_not_called_gathering(self):
+        site = world.unsettled(0)
+        steps = plan("home", ("clear", "brush"), ("build", "log pile"))["steps"]
+        after = actions.resolve(site, steps, 10)
+        issue = dict(before=site["things"], after=after["things"],
+                     hearth_before=world.snapshot(site), hearth_after=world.snapshot(after))
+        self.assertEqual(chronicle.passage(issue), "Someone cleared the brush. Someone stacked firewood.")

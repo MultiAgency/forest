@@ -30,8 +30,10 @@ def _draft(before, steps, now, segments, effects=None):
         start += count
     _perform(clearing, steps[start:], now, effects)
     # Replacing a lit pit in one request cannot refresh it for free.
+    # Putting a fire out is never undone here: only a fresher fire time is refused.
     if ("fire pit" in clearing["things"] and lit(before, now)
-            and clearing.get("tended") == before.get("tended")):
+            and clearing.get("tended") == before.get("tended")
+            and clearing.get("fed", 0) > before.get("fed", before.get("since", 0))):
         if "fed" in before:
             clearing["fed"] = before["fed"]
         else:

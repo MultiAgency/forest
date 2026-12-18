@@ -142,6 +142,8 @@ that need none. Include the extra fields below in the same JSON object.
 - `say` requests an action here. Use `about` from the previous reply for a follow-up
   like “what does that mean?”. A `naming` reply is only a suggestion.
   A fire among dry brush, low branches or hay ends the forest for everyone.
+  “gather the brush” (or branches, or hay) turns it into a log for the pile, and
+  “put out the fire” lets a fire go cold without removing the pit or the wood.
   If your request would do that, nothing runs. The reply has `forest_loss` true,
   a `warning` naming what would catch fire, and `words` with a `reading`.
   Choose something else, or send `say` again with those exact `words` and the

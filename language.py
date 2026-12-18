@@ -147,6 +147,15 @@ HEARD = [
             "add a log",
         ),
         (r"\b(?:relight|rekindle) (?:the |my )?fire\b", "build a fire pit"),
+        (
+            r"\b(?:put out|douse|extinguish|smother|snuff out) (?:the |my |our )?(?:camp ?)?fire\b(?! pit)"
+            r"|\bput (?:the |my |our )?(?:camp ?)?fire out\b",
+            "douse the fire",
+        ),
+        (
+            r"\b(?:gather|collect|rake) (?:up )?(?:(?:the|some|all the|that|this|my) )?(?:dry )?(brush|branches|hay)\b",
+            r"gather the \1",
+        ),
         (r"\bcosy\b", "cozy"),
         (
             r"\b(?:a )?(?:(?:ring|circle|row|pile) of (?:stones|rocks)|stone (?:ring|circle)|rocks)\b",
@@ -378,7 +387,7 @@ def whole(text, mine):
     text = re.sub(r"[{}]", "", text.lower()).strip(" .!?")
     text = re.sub(r"^(please|can you|could you) |,? please$| (right )?here$", "", text)
     text = re.sub(
-        rf"\b(clear|remove) {THING}", r"\1 the \2", text
+        rf"\b(clear|remove|gather) {THING}", r"\1 the \2", text
     )  # the kernel reads "clear the hay", not "clear hay"
     kind = TERRAIN[mine["terrain"]][0]  # in the far meadow, "the meadow" is yours
     text = re.sub(rf"\b(at|in|from) (?:my clearing|(?:my|the) {kind})$", rf"\1 the {mine['name']}", text)
@@ -458,6 +467,8 @@ def describe(steps, *, relight=False):
             return "add a log"
         if tool == "tint":
             return f"wear {item}"
+        if tool == "douse":
+            return "put out the fire"
         if tool == "build" and item == "fire pit" and relight:
             return "relight the fire"
         if tool == "build" and item in HOW:
