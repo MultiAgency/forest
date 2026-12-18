@@ -178,6 +178,9 @@ export function initBook(conversation, dialogue) {
       }
       const fold=add(block,"details","","story");
       const toggle=add(fold,"summary","Follow these words");
+      toggle.setAttribute("role","button");
+      const label="Follow these words: "+row.words;
+      toggle.setAttribute("aria-label",label);
       let scroll, page;
       toggle.onclick=event=>{
         // Turn the page and restore its scroll position in the same frame.
@@ -186,6 +189,8 @@ export function initBook(conversation, dialogue) {
         if (fold.open) scroll=paper.scrollTop;
         block.classList.toggle("reading",fold.open);
         toggle.textContent=fold.open ? "‹ "+sections[index].textContent : "Follow these words";
+        if (fold.open) toggle.removeAttribute("aria-label");
+        else toggle.setAttribute("aria-label",label);
         if (fold.open) page=story(fold,row);
         else page?.remove();
         paper.scrollTop=fold.open ? 0 : scroll;

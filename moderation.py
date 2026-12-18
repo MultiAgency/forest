@@ -52,7 +52,7 @@ def public(pattern, value, field=None):
     if isinstance(value, dict):
         if field == "sprigs":  # Spell names are also keys in the Chronicle.
             return {k: v for k, v in value.items() if not blocked(pattern, k)}
-        if field in ("sign", "memory") and any(blocked(pattern, v) for v in value.values()):
+        if field in ("sign", "memory", "arrival_memory") and any(blocked(pattern, v) for v in value.values()):
             return None
         return {k: public(pattern, v, k) for k, v in value.items()}
     if isinstance(value, (list, tuple)):

@@ -1,13 +1,14 @@
 // A single 390 × 480 stage, bottom aligned like the vector fallback.
-import { Application, Container, Graphics, Sprite as PixiImage, Texture, isWebGLSupported } from "./pixi.min.mjs";
+import { Application, Container, Graphics, GraphicsContext, GraphicsPath, Sprite as PixiImage, Texture, isWebGLSupported } from "./pixi.min.mjs";
 import { paperFilter } from "./procedural.mjs";
 import { watercolor } from "./watercolor.mjs";
-import { glints } from "./clearing-model.mjs";
+import { blooms, blossom, glints, petalPath } from "./clearing-model.mjs";
 
 export async function createGrove(fallback) {
   if (!isWebGLSupported()) throw Error("WebGL unavailable");
+  const resolution = () => Math.min(2, devicePixelRatio);
   const app = new Application();
-  await app.init({width:390, height:480, resolution:Math.min(2, devicePixelRatio),
+  await app.init({width:390, height:480, resolution:resolution(),
     preference:"webgl", antialias:true, autoStart:false, background:0x061127});
   const canvas = app.canvas;
   canvas.id = "grove";
@@ -16,8 +17,11 @@ export async function createGrove(fallback) {
   app.ticker.maxFPS = 40;
   const stage = app.stage.addChild(new Container());
   const paper = paperFilter();
-  const group = () => stage.addChild(new Container());
-  const mountains = group(), stars = group(), mist = group();
+  const group = (parent=stage) => parent.addChild(new Container());
+  const backdrop = group();
+  backdrop.pivot.set(195,480);
+  backdrop.position.set(195,480);
+  const mountains = group(backdrop), stars = group(backdrop), mist = group(backdrop);
   const light = group(), flies = group(), roots = group(), rear = group(), flames = group(), sparks = group();
   const front = group(), effects = group(), spirit = group(), cargo = group();
   const {sin, cos, PI} = Math;
@@ -110,8 +114,11 @@ export async function createGrove(fallback) {
       s.alpha=.5+pulse*.48;
       s.x=[83,300,320][i]+(i===0?-1:1)*pulse*21;
     });
-    embers.alpha=pulse*.83; pool.alpha=pulse*.74;
-    bloom.alpha=pulse*.44; heat.alpha=pulse*.86;
+    // Once the flames die down, keep the light close to the coals.
+    embers.alpha=pulse*(low ? 1.65 : .83);
+    pool.alpha=low ? 0 : pulse*.74;
+    bloom.alpha=low ? 0 : pulse*.44;
+    heat.alpha=pulse*.86;
     bloom.x=195+sin(t*5)*6; heat.y=389-9*pulse;
     flames.visible=burning;
     if(burning) {
@@ -154,40 +161,55 @@ export async function createGrove(fallback) {
   function resize() {
     const {clientWidth:w,clientHeight:h} = canvas;
     if (!w || !h || destroyed) return;
-    app.renderer.resize(w,h);
-    const scale = Math.max(w/390,h/480);
+    app.renderer.resize(w,h,resolution());
+    const scale = w/390;
     painting.resize(h/scale);
+    backdrop.scale.set(Math.max(1,h/(480*scale)));
     stage.scale.set(scale);
-    stage.position.set((w-390*scale)/2,h-480*scale);
+    stage.position.set(0,h-480*scale);
     sync();
   }
-  const observer = new ResizeObserver(() => {
+  function onResize() {
     try { resize(); } catch(error) { fallback(error); }
-  });
+  }
+  const observer = new ResizeObserver(onResize);
   observer.observe(canvas);
-  canvas.addEventListener("webglcontextlost", () => {
-    if (!destroyed) fallback("WebGL context lost");
-  });
+  // Moving between displays can leave the CSS size unchanged. Watch the
+  // actual density even above the cap, so a later move back is detected.
+  let density;
+  function watchDensity() {
+    if (destroyed) return;
+    density = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+    density.addEventListener("change", watchDensity, {once:true});
+    if (app.renderer.resolution !== resolution()) onResize();
+  }
+  watchDensity();
+  function contextLost() { fallback("WebGL context lost"); }
+  canvas.addEventListener("webglcontextlost", contextLost);
   app.ticker.add(frame);
   return {
     canvas,
-    paint(place, was) {
+    paint(place, was, opening) {
       c = place;
       painting.select(c);
-      atmosphere.select(c,glints(c,was),time);
+      atmosphere.select(c,glints(c,was,opening?.spell),time,blooms(c,opening),opening?.spell);
       ["bench","log pile","tent"].forEach((item,i)=>shadows[i].visible=c.things.includes(item));
       burst = was && c.fed > was.fed && c.fire === "blazing" ? 1 : 0;
     },
     update(state, shown) {
       cues = state;
       visible = shown;
-      if (shown && (canvas.clientWidth !== app.screen.width || canvas.clientHeight !== app.screen.height)) resize();
+      if (shown && (canvas.clientWidth !== app.screen.width || canvas.clientHeight !== app.screen.height ||
+                    app.renderer.resolution !== resolution())) resize();
       else sync();
     },
     destroy() {
       destroyed = true;
       observer.disconnect();
+      density.removeEventListener("change", watchDensity);
+      canvas.removeEventListener("webglcontextlost", contextLost);
       app.destroy(false, {children:true});
+      atmosphere.release();
       for (const texture of textures) texture.destroy(true);
     }
   };
@@ -199,15 +221,37 @@ function campEffects(effects, addImage, shine, point) {
   const steam = [0,1].map(() => effects.addChild(new Graphics())
     .moveTo(0,0).bezierCurveTo(-9,-9,9,-13,0,-24).stroke({width:2,color:0xfff7df,cap:"round"}));
   const dust = Array.from({length:30},()=>addImage(effects,point,0,0,4,4,0xd6ffae));
+  // One blossom per new thing, as many as the dust allows. Its petals share a
+  // context that is redrawn only when a spell lands; opening is transform only.
+  const blossoms = Array.from({length:3}, () => {
+    const context = new GraphicsContext(), bloom = effects.addChild(new Container());
+    const petals = Array.from({length:9}, () => bloom.addChild(new Graphics(context)));
+    bloom.addChild(new Graphics().circle(0,0,4.6).fill(0x633e34).stroke({width:1,color:0xfff1b8})
+      .circle(0,0,2).fill(0xffd278));
+    bloom.visible = false;
+    return {context, bloom, petals};
+  });
 
-  let place, glints, arrival;
+  let place, glints, arrival, spots = [];
   return {
-    select(c, points, time) {
+    select(c, points, time, opening, spell) {
       place = c;
       glints = points;
       arrival = time;
+      spots = opening;
+      glints.forEach(([,,,,color=0xd6ffae],i) => { if (dust[i]) dust[i].tint = color; });
       lamp.visible = c.things.includes("lantern");
+      if (!spots.length) return;
+      const {petal, petals:count, radius, turn} = blossom(spell), shape = new GraphicsPath(petalPath(radius));
+      blossoms.slice(0, spots.length).forEach(({context, bloom, petals}) => {
+        context.clear().path(shape).fill({color:petal, alpha:.76}).stroke({width:.65, color:petal})
+          .moveTo(0,-2).lineTo(0,2-radius).stroke({width:.65, color:0xfff6ce});
+        bloom.rotation = turn*Math.PI/180;
+        bloom.scale.set(.75);
+        petals.forEach((g,j) => { g.visible = j < count; g.rotation = 2*Math.PI*j/count; });
+      });
     },
+    release() { for (const {context} of blossoms) context.destroy(); },
     animate(t,pulse,burning,low,reduced) {
       lamp.alpha=.36+.065*Math.sin(4*t);
       steam.forEach((s,i)=>{
@@ -222,6 +266,18 @@ function campEffects(effects, addImage, shine, point) {
         const u=(t/3.4+i/3)%1;
         s.position.set(182+i*13+Math.sin(5*u)*6,409-55*u);
         s.alpha=.28*Math.sin(Math.PI*u);
+      });
+      // The plate's unfurl: petals overshoot, then settle as the blossom drifts up and fades.
+      const age=t-arrival, u=age/1.8;
+      blossoms.forEach(({bloom,petals},i)=>{
+        bloom.visible=!reduced && i<spots.length && u<1;
+        if(!bloom.visible) return;
+        bloom.position.set(spots[i][0],spots[i][1]-12*(1-(1-u)**2));
+        bloom.alpha=.95*Math.max(0,Math.min(1,u/.08,(1-u)/.38));
+        petals.forEach((g,j)=>{
+          const p=Math.max(0,Math.min(1,(age-.03*j)/.52));
+          g.scale.set(p<.7 ? .1+1.02*(1-(1-p/.7)**2) : 1.12-.12*(p-.7)/.3);
+        });
       });
       dust.forEach((s,i)=>{
         const u=(t-arrival-i%10*.07)/1.1;

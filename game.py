@@ -13,8 +13,9 @@ from language import (
 )
 from spark import Spark
 from world import (
-    BLAZING_SECONDS, BOARD_LIMIT, BUILDABLE, FIRE_TEXT, LICHEN, PILE, SKY, WILD, CannotTend, Change, World, ecology,
-    fire, lit, location, logs, look as seen_in, map_mark, names, place_name, valid_sign, valid_title,
+    BLAZING_SECONDS, BOARD_LIMIT, BUILDABLE, FIRE_TEXT, LICHEN, PILE, SKY, WILD, CannotTend, Change, World,
+    catches, ecology, fire, fire_hazards, lit, location, logs, look as seen_in, map_mark, names, place_name,
+    sign_line, valid_sign, valid_title,
 )
 
 
@@ -39,6 +40,25 @@ def stop():
     SPARK.close()
 
 
+def forecast(mine, steps, now):
+    """Resolve the entire cast on a copy. A blocked step cancels even an earlier fire."""
+    try:
+        after = actions.resolve(mine, steps, now)
+    except CannotTend as missing:
+        return False, f" {missing}", ()
+    change = Change(mine, after)
+    note = "" if change else " It’s like that here already."
+    return change.rekindled, note, tuple(fire_hazards(after, now))
+
+
+def forest_warning(fuel, *, trial=False):
+    if not fuel: return ""
+    materials = {"brush": "dry brush", "branches": "low branches", "hay": "hay"}
+    remaining = " and ".join(materials[item] for item in fuel)
+    warning = "If we try it here, we’d lose the forest." if trial else "We’d lose the forest here."
+    return f"{warning} The {remaining} would catch fire. "
+
+
 class Lesson(NamedTuple):
     form: str
     steps: list
@@ -49,6 +69,8 @@ class Lesson(NamedTuple):
     context: list
     prompt: str
     examples: dict | None = None
+    trial_fuel: tuple = ()
+    trial_steps: list | None = None
 
 
 @dataclass(frozen=True)
@@ -84,11 +106,13 @@ class Question:
                 return None
         return effects
 
-    def review(self):
+    def review(self, notice=""):
         # Only a completed review carries a proposal. export() supplies the
         # words needed to reconstruct this tab's question on the next turn.
-        return {"reply": self.lesson.prompt, "confirm": True, "proposal": self.version,
-                "definition": self.lesson.original}
+        warning = forest_warning(self.lesson.trial_fuel, trial=True)
+        return {"reply": warning + notice + self.lesson.prompt, "warning": warning,
+                "confirm": True, "proposal": self.version,
+                "definition": self.lesson.original, "forest_loss": bool(self.lesson.trial_fuel)}
 
 
 # A public turn number identifies a change. Only the submitting response
@@ -142,7 +166,9 @@ def work(issue):
             failed = bool(WORLD.build(issue, actions.apply, finish_action))
         except CannotTend as exc:
             line = str(exc)
-            if issue["phrase"] and fire(WORLD.named(where)) == "cold":
+            if issue.get("source") == "confirmation":
+                line = f"I learned the spell. {exc}"
+            elif issue["phrase"] and fire(WORLD.named(where)) == "cold":
                 line = f"I remember those words. {exc}"
             WORLD.update(issue, status="refused", line=line)
             return
@@ -181,8 +207,9 @@ def finish_action(issue, was, now):
             line += " The embers caught!" if fire(was) == "embers" else " The new log is catching."
         elif changed.logs > 0 and fire(now) == "blazing":
             line += " We can build while the fire is strong."
-    # A single spell is already named on the receipt. Mixed requests need the lesson here.
-    if not over and issue.get("source") == "confirmation" and issue["phrase"] and not issue.get("spoken"):
+    # Only a single spell that changed the clearing is named on the receipt.
+    if (not over and issue.get("source") == "confirmation" and issue["phrase"]
+            and not (changed and issue.get("spoken"))):
         line = f'I learned “{plain(issue["phrase"]["form"], now)}”. {line}'
     issue["line"] = line
     issue["resolved_at"] = time.time()
@@ -202,21 +229,24 @@ def lost(issue):
             "line": f"{issue['caught']} The forest is gone.{account} I still remember the words."}
 
 
-def read(text, ref, mine, *, everyday=False):
+def read(text, ref, mine, *, everyday=False, teaching=False, grammar=None):
     """Try the whole expression first. Split only when the grammar cannot read it."""
+    if grammar is None:
+        grammar = SPARK
+
     def dry(step, place=mine["name"]):
         thing = step["args"]["thing"]
         allowed = {"feed": ("log",), "tint": LICHEN, "build": BUILDABLE, "clear": KNOWN}
         return step["args"]["place"] == place and thing in allowed.get(step["tool"], ())
     request = whole(text, mine)
-    got = SPARK.read(request, ref, dry)
+    got = grammar.read(request, ref, dry)
     if got["status"] == "unread":
         # Terrain wording affects parsing. Retry only an exact local lesson
         # with a neutral place, keeping the kernel's own validated plan.
         form = portable(request, mine)
-        if form.endswith(" at {P}") and any(concrete(p["form"], text) == form for p in SPARK.known()):
-            local = SPARK.read(form.removesuffix("{P}") + "the clearing", ref,
-                               lambda step: dry(step, "clearing"))
+        if form.endswith(" at {P}") and any(concrete(p["form"], text) == form for p in grammar.known()):
+            local = grammar.read(form.removesuffix("{P}") + "the clearing", ref,
+                                 lambda step: dry(step, "clearing"))
             if local["status"] == "steps" and exact_phrase(local, text, mine):
                 got = dict(local, steps=[dict(step, place=mine["name"]) for step in local["steps"]])
     if got["status"] == "steps" and got["steps"]: return {**got, "parts": [text]}
@@ -225,15 +255,15 @@ def read(text, ref, mine, *, everyday=False):
     line = text.lower().strip(" .!?")
     parts = split(line)
     if len(parts) < 2:
-        if everyday and (action := ordinary_action(text)):
-            return read(action, ref, mine)
+        if (everyday or teaching) and (action := ordinary_action(text, teaching=teaching)):
+            return read(action, ref, mine, grammar=grammar)
         return {"lost": text}
     steps, clauses, used, segments = [], [], [], []
     phrase = None
     for part in parts:
-        clause = read(part, ref, mine, everyday=everyday)
+        clause = read(part, ref, mine, everyday=everyday, teaching=teaching, grammar=grammar)
         if "steps" not in clause:
-            if everyday and "lost" in clause:
+            if (everyday or teaching) and "lost" in clause:
                 clause["preceding"] = len(clauses) + clause.get("preceding", 0)
             return clause
         steps.extend(clause["steps"])
@@ -259,10 +289,13 @@ def exact_phrase(got, words, mine):
     return bool(phrase and concrete(phrase["form"], words) == portable(whole(heard(words), mine), mine))
 
 
-def reading(got):
-    """Identify the meaning actually shown, including the nested lessons it depended on."""
-    versions = lesson_revisions(got["phrase"]["form"], got["used"])
-    return hashlib.sha256(json.dumps([got["steps"], got["used"], versions], sort_keys=True).encode()).hexdigest()
+def reading(got, fuel=(), *, request=None):
+    """Bind a preview to its meaning, nested lessons and the fire risk shown here."""
+    versions = lesson_revisions(got["phrase"]["form"], got["used"]) if got["phrase"] else {}
+    plan = [got["steps"], got["used"], versions, fuel]
+    if request is not None:  # A whole request is never interchangeable with a single spell.
+        plan.append(request)
+    return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
 
 
 def turn_phrases(got, ref, learned):
@@ -374,18 +407,31 @@ def retry_words(mine):
         if "{X}" not in words: return plain(words, mine)
 
 
-def place_memory(place, turns):
-    """Choose one witnessed use here. Prefer a trace the visitor can still see."""
-    examples = [i for i in turns if i["clearing"] == place["name"] and i.get("phrase") and i.get("title")]
-    if not examples: return None
+def place_memory(place, turns, *, enduring=False, after=None):
+    """A greeting needs a surviving trace. An explicit map lookup can also recall the past."""
+    local = [i for i in reversed(turns) if i["clearing"] == place["name"]]
+    if not any(i.get("phrase") for i in local): return None
     live = {row.id for row in SPARK.rows()}
-    return chronicle.place_memory(WORLD, place, (
-        (words, issue) for issue in reversed(examples)
-        if issue["phrase"].get("revision") and "{X}" not in issue["phrase"]["form"]
-        and issue.get("used") and live.issuperset(issue["used"])
-        and chronicle.exact_use(issue, words := plain(issue["phrase"]["form"], place))
-        and chronicle.witnessed_change(issue) and not SPARK.wary(issue["used"])
-    ))
+
+    def witnessed_words(issue):
+        phrase = issue.get("phrase")
+        if (not phrase or not phrase.get("revision") or not issue.get("title")
+                or "{X}" in phrase["form"] or not issue.get("used") or not live.issuperset(issue["used"])):
+            return None
+        words = plain(phrase["form"], place)
+        if chronicle.exact_use(issue, words) and not SPARK.wary(issue["used"]):
+            return words
+
+    # Ordinary turns can replace a spell's effect without inheriting its credit.
+    memory = chronicle.place_memory(WORLD, place, ((witnessed_words(i), i) for i in local),
+                                    enduring=enduring, after=after)
+    if enduring and memory:
+        # Let the trace stand in for the scenery, keeping heat, hazards and directions.
+        conditions = [FIRE_TEXT.get(place["fire"], "It’s cold tonight.")]
+        conditions.extend(WILD[t] for t in catches(place["things"]))
+        if "sign" in place: conditions.append(sign_line(place["sign"]))
+        memory["conditions"] = " ".join(conditions)
+    return memory
 
 
 def at(mark, clearings=None):
@@ -405,13 +451,13 @@ def _current_origin(phrase):
     return origin
 
 
-def forest(ref="", since=None, *, known=(), find="", focus="", issue=None, mark=None):
+def forest(ref="", since=None, *, known=(), find="", focus="", issue=None, mark=None, after=None):
     # The worker lands the clearing, standing and reply together under this lock.
     # A poll must never report a finished turn alongside the previous clearing.
     with WORLD.lock:
         clearings = WORLD.map_places()
         if mark is not None: ref = at(mark, clearings)
-        return _forest(ref, since, known, find, focus, issue, clearings, WORLD.current())
+        return _forest(ref, since, known, find, focus, issue, clearings, WORLD.current(), after)
 
 
 def _visible_clearings(clearings, ref, known, wanted, now, over):
@@ -481,34 +527,49 @@ def _actions(mine, over, turns):
     return {"phrases": local, "ideas": ideas, "asks": asks}
 
 
-def recent_sequence(mine, turns, *, single=False):
-    """Keep effective public clauses intact. Only an explicit request can name one alone."""
-    if not mine:
-        return None
-    parts = []
+def _recent_clauses(mine, turns):
+    """Read the latest uninterrupted run here, newest public clause first."""
+    newer = None
     for turn in reversed(turns):
         if turn["clearing"] != mine["name"]:
+            # Other visitors can act elsewhere after this run, but never join two runs.
+            if newer is not None: break
             continue
+        at = turn.get("at")
+        if newer is not None and (at is None or not 0 <= newer - at < BLAZING_SECONDS):
+            break
         if turn.get("retired") or turn["status"] != "merged" or turn.get("outcome") != "changed":
             break
         steps = turn["steps"]
         if not steps or any("sign" in s or s["tool"] not in ("build", "clear", "tint", "feed") for s in steps):
             break
         if "performed" in turn:
-            if not all(turn["performed"]): break
-            parts[:0] = turn["performed"]
+            if not turn["performed"] or not all(turn["performed"]): break
+            yield from reversed(turn["performed"])
         elif turn.get("spoken"):
-            parts.insert(0, turn["spoken"])
+            yield turn["spoken"]
         elif not turn.get("used"):
-            parts.insert(0, describe(steps))
+            for step in reversed(steps):
+                yield describe([step])
         else:
             # Older mixed turns do not record which public clauses took effect.
             break
-        if len(parts) >= 2 or (len(steps) > 1 and not turn.get("used") and "performed" not in turn):
-            draft = ", then ".join(parts)
-            return draft if len(draft) <= 200 else None
-    if single and parts and len(parts[0]) <= 200:
-        return parts[0]
+        if at is None: break
+        newer = at
+
+
+def recent_sequence(mine, turns, *, single=False):
+    """Keep the longest suffix that fits. Only an explicit request can name one clause."""
+    if not mine:
+        return None
+    parts = []
+    remaining = 200
+    for words in _recent_clauses(mine, turns):
+        if len(words) > remaining: break
+        parts.append(words)
+        remaining -= len(words) + len(", then ")
+    if len(parts) >= 2 or (single and parts):
+        return ", then ".join(reversed(parts))
     return None
 
 
@@ -521,8 +582,12 @@ def _routine(turn, prior):
 
     if not eligible(turn):
         return None
-    pair = eligible(prior) and 0 <= turn["at"] - prior["at"] < BLAZING_SECONDS
-    return recent_sequence({"name": turn["clearing"]}, [prior, turn] if pair else [turn])
+    # Recognition still compares one compound request or a pair of nearby turns.
+    mine = {"name": turn["clearing"]}
+    words = recent_sequence(mine, [turn])
+    if words or not eligible(prior):
+        return words
+    return recent_sequence(mine, [prior, turn])
 
 
 def _already_named(words):
@@ -616,7 +681,7 @@ def _latest_change(turn, undo):
     }
 
 
-def _forest(ref, since, known, find, focus, issue, clearings, turns):
+def _forest(ref, since, known, find, focus, issue, clearings, turns, after):
     over = next((turn for turn in turns if "stood" in turn), None)
     now = time.time()
     wanted = place_name(find).casefold() if not over else ""
@@ -638,6 +703,7 @@ def _forest(ref, since, known, find, focus, issue, clearings, turns):
         "clearings": visible,
         "match": match,
         "memory": place_memory(target, turns) if target and not over else None,
+        "arrival_memory": place_memory(mine, turns, enduring=True, after=after) if mine and not over else None,
         "echoes": list(chronicle.echoes(turns, mine["name"], map_mark(mine), since))
                   if mine and not over and since is not None else [],
         "free": [] if mine else WORLD.free()[:1],
@@ -675,7 +741,7 @@ def enter(text, *, create=False):
         over = WORLD.over()
         here = None if over else WORLD.find(title)
         if not here and not create:
-            return {"missing": True, "title": title, "reply": f"Shall we make “{title}”? Anyone who finds it can tend the fire and change the clearing."}
+            return {"missing": True, "title": title, "reply": f"Shall we make “{title}”?\nAnyone who finds it can change the clearing."}
         created = not here
         if created:
             with WORLD.batch():
@@ -745,6 +811,8 @@ class Dialogue:
     """One conversation at a place. HTTP reconstructs it from this tab's words on each turn."""
     ref: str
     agent: bool = False
+    # Only an in-process study replay can cast without the forest-loss review.
+    scripted: bool = False
     question: Question | None = None
     about: str | None = None
 
@@ -767,7 +835,9 @@ class Dialogue:
                 else:
                     review = self.teach(str(body.get("definition", "")))
                 if not review.get("confirm"): return self.export(review, here)
-                answer = self.confirm(body.get("proposal"), try_now=body.get("source") != "save")
+                # Older clients used source="save" to opt out of a trial.
+                try_now = body.get("try_now", body.get("source") != "save")
+                answer = self.confirm(body.get("proposal"), try_now=try_now is True)
             else:
                 previous = body.get("definition")
                 if not previous and self.question.memory and not self.question.interrupted_by:
@@ -775,7 +845,7 @@ class Dialogue:
                 if (text.lower().startswith(("just ", "only ")) and
                         isinstance(previous, str) and 0 < len(previous) <= 200):
                     prior = definition(previous, plain(self.question.asked, here))
-                    text = correction(text, read(prior, self.ref, here, everyday=True).get("steps", []))
+                    text = correction(text, read(prior, self.ref, here, teaching=True).get("steps", []))
                 answer = self.teach(text)
         elif action in ("say", "command"):
             source = body.get("source")
@@ -788,7 +858,9 @@ class Dialogue:
             self.about = str(body.get("about") or "") or None
             if self.about and len(self.about) > 200: self.about = None
             answer = self.say(text, source if source in ("book", "input", "echo", "map") else "api",
-                              body.get("reading"), body.get("hearth"), command_only=action == "command", observed=body.get("observed"))
+                              body.get("reading"), body.get("hearth"), command_only=action == "command",
+                              review_risk=not self.scripted,
+                              observed=body.get("observed"), arrival=body.get("arrival"), after=body.get("after"))
         elif action == "undo": answer = self.undo(body.get("issue"), body.get("undo"))
         elif action == "listen": answer = self.listen()
         elif action == "preview": answer = self.preview(text)
@@ -851,11 +923,45 @@ class Dialogue:
         if self.about: answer["about"] = self.about
         return answer
 
-    def _run_command(self, intent, said, source, mine):
+    def _arrival_reply(self, changes, observed, arrival, after):
+        """Recall the greeting, or the latest local change since the previous visit."""
+        self.about = None
+        if type(after) is not int or after < 0:
+            after = None
+        with WORLD.lock:
+            visit = forest(self.ref, after=after)
+            memory, latest = visit["arrival_memory"], visit["last"]
+            # Undo can replace a trace without changing the latest turn number.
+            if ((observed is not None and observed != (latest["id"] if latest else 0))
+                    or (arrival is not None and arrival != (memory["trace"] if memory else ""))
+                    or (arrival is None and observed is not None and latest and latest["status"] == "undone")):
+                return {"reply": "The clearing has changed. Ask me again." if changes
+                        else "I can’t tell which words they used here."}
+            if changes:
+                recent = next((i for i in reversed(WORLD.current()) if i["id"] > (after or 0)
+                               and i["clearing"] == visit["you"] and chronicle.witnessed_change(i)), None)
+                if not recent:
+                    return {"reply": "It’s quiet here. Nothing has changed."}
+                # A plain action or a removal can leave an older spell visible.
+                # Never credit that spell for the newer change.
+                if not memory or not memory["trace"].startswith(f"{recent['id']}:"):
+                    line = chronicle.passage(recent)
+                    if memory and memory.get("woven") and after is not None:
+                        line = f'{memory["woven"]} {line}'
+                    return {"reply": line}
+            if not memory:
+                return {"reply": "I can’t tell which words they used here."}
+            self.about = memory["words"]
+            line = memory.get("woven") or f'{memory["change"]} They said “{self.about}”.'
+            return {"reply": line, "arrival": memory["trace"], "sprig": memory["sprig"]}
+
+    def _run_command(self, intent, said, source, mine, observed=None, arrival=None, after=None):
         """Only a recognized command gets here. Literal arguments never become build instructions."""
         kind, subject, resource = intent
         if kind == "needs":
             return {"reply": ecology(mine, time.time())["line"]}
+        if kind in ("arrival", "changes"):
+            return self._arrival_reply(kind == "changes", observed, arrival, after)
         if kind == "rename":
             return {"previous": mine["title"], "naming": subject, "reply": "What shall we call this place?"}
         if kind == "supply":
@@ -915,9 +1021,13 @@ class Dialogue:
             else:
                 account = chronicle.last_telling(WORLD, spoken)
             return {"reply": account}
-        if topic == "woven":
+
+        def descendants():
             children = SPARK.dependents(got["used"][0], self.ref)
-            names = [f'“{plain(SPARK.phrase(row.id)["form"], mine)}”' for row in children]
+            return [f'“{plain(SPARK.phrase(row.id)["form"], mine)}”' for row in children]
+
+        if topic == "woven":
+            names = descendants()
             return {"reply": ("I hear those words in " + ", ".join(names) + ".") if names
                     else "I don’t know another spell that uses those words yet."}
         trail = chronicle.provenance(WORLD, phrase["form"], chronicle.lessons(WORLD),
@@ -938,7 +1048,23 @@ class Dialogue:
             "places": "It changed " + ", ".join(places) + "." if places else "I have no direct, lasting use on record.",
             "history": " ".join(changes),
         }
-        line = " ".join(answers.values()) if topic == "all" else answers[topic]
+        if topic == "all":
+            # Tell the first lesson once. A living connection isn't evidence of a cast.
+            story = [answers["origin"]]
+            if rows:
+                story.append(f'I learned to {rows[0]["meaning"]}.')
+            if rows and places == [where(rows[0])]:
+                story.append("I saw it change that clearing.")
+            elif places:
+                story.append(answers["places"])
+            story.extend(changes[1:] if rows else changes)
+            if parts:
+                story.append("It follows changes to " + ", ".join(parts) + ".")
+            if names := descendants():
+                story.append("I hear those words in " + ", ".join(names[:3]) + ".")
+            line = " ".join(story)
+        else:
+            line = answers[topic]
         return {"reply": f'“{words}” · {line}', "provenance": trail}
 
     def preview(self, words, teacher_only=False, *, alternative=None):
@@ -961,27 +1087,21 @@ class Dialogue:
             credit = "Those words came from an earlier telling."
         if teacher_only: return {"reply": credit}
         now = time.time()
-        relight, note = False, ""
-        try:
-            after = actions.resolve(mine, got["steps"], now)
-        except CannotTend as missing:
-            note = f" {missing}"
-        else:
-            change = Change(mine, after)
-            relight = change.rekindled
-            if not change: note = " It’s like that here already."
+        relight, note, fuel = forecast(mine, got["steps"], now)
+        warning = forest_warning(fuel)
         meaning = describe(got["steps"], relight=relight)
-        line = f"“{words}” means {meaning}. {credit}{note}"
+        notice = "These words also have a lesson. " if alternative else ""
+        line = f"{warning}{notice}“{words}” means {meaning}. {credit}{note}"
         # Publish only the same actions described in the preview. The reading
         # still binds a later request to the exact lesson that was shown.
         steps = [{"tool": step["tool"], "thing": step["thing"]} for step in got["steps"]]
-        answer = {"reply": line, "reading": reading(got), "words": words, "origin": origin, "steps": steps,
+        answer = {"reply": line, "reading": reading(got, fuel), "words": words, "origin": origin, "steps": steps,
+                  "forest_loss": bool(fuel), "warning": warning,
                   "sprig": chronicle.sprigs(history).get(phrase.get("revision"))}
         if any(step["tool"] == "feed" for step in steps):
             answer["hearth"] = actions.hearth(mine, now)
         if alternative:
             answer["command"] = alternative.label
-            answer["reply"] = "These words also have a lesson. " + line
         return answer
 
     def cancel(self):
@@ -1044,7 +1164,8 @@ class Dialogue:
         self.question = replace(self.question, memory=turn["id"])
         return self.teach(sequence)
 
-    def say(self, text, source="input", expected=None, hearth=None, *, learned=None, command_only=False, observed=None):
+    def say(self, text, source="input", expected=None, hearth=None, *, learned=None, command_only=False,
+            observed=None, arrival=None, after=None, reviewed_fuel=None, reviewed_steps=None, review_risk=False):
         mine, said = WORLD.of(self.ref), text
         if hearth is not None and hearth != actions.hearth(mine, time.time()):
             return {"reply": "The fire has changed. Ask me again."}
@@ -1067,15 +1188,14 @@ class Dialogue:
                 if answer.get("ask"):
                     answer = self.teach(intent.detail)
                 return {**answer, "definition": intent.detail}
-            return self._run_command(intent, said, source, mine)
+            return self._run_command(intent, said, source, mine, observed, arrival, after)
 
-        self.about = None
+        previous_topic, self.about = self.about, None
         self.cancel()
         text = heard(said)
         got = read(text, self.ref, mine, everyday=True)
-        if expected is not None and (not exact_phrase(got, said, mine) or reading(got) != expected):
-            revised = self.preview(said)
-            return {**revised, "reply": "Those words have changed. " + revised["reply"]}
+        if expected is not None and "steps" not in got:
+            return self.preview(said)
         if "elsewhere" in got: return {"reply": "Open that clearing on the map first. I can only work where we are."}
         if "lost" in got:
             # A specific request such as “could you gather …” takes precedence
@@ -1083,7 +1203,7 @@ class Dialogue:
             detail = clarification(text, got["lost"], got.get("preceding", 0))
             if detail and got["lost"] == text:
                 return {"reply": detail}
-            if reply := conversation(said, mine=mine, observation=whisper(mine)):
+            if reply := conversation(said, mine=mine, observation=whisper(mine), about=previous_topic):
                 return {"reply": reply}
             if detail:
                 return {"reply": detail}
@@ -1098,7 +1218,31 @@ class Dialogue:
             self.question = Question(words, said)
             if review := self.color_review(mine):
                 return review
-            return self.question.ask(f"“{plain(words, mine)}” … I don't know those words yet. What do they mean?")
+            return self.question.ask(f"“{plain(words, mine)}” is new to me.\nWhat does it mean?")
+        if reviewed_steps is not None and got["steps"] != reviewed_steps:
+            return {"reply": "The request has changed. Ask me again."}
+        # Speech, suggestions and agent moves use the same whole-turn forecast as
+        # the book. Even a safe direct cast carries the empty risk to the worker, so
+        # another visitor cannot turn it into an unreviewed loss while queued.
+        if expected is not None or review_risk:
+            now = time.time()
+            _, _, reviewed_fuel = forecast(mine, got["steps"], now)
+            if exact_phrase(got, said, mine):
+                if (reviewed_fuel or expected is not None) and reading(got, reviewed_fuel) != expected:
+                    revised = self.preview(said)
+                    if not revised.get("forest_loss"):
+                        revised["reply"] = "Something has changed. " + revised["reply"]
+                    return revised
+            elif reviewed_fuel:
+                # A built-in step or a list has no single Chronicle entry.
+                token = reading(got, reviewed_fuel, request=said)
+                if expected != token:
+                    warning = forest_warning(reviewed_fuel)
+                    return {"reply": warning + "I’d " + describe(got["steps"]) + ".",
+                            "words": said, "reading": token, "hearth": actions.hearth(mine, now),
+                            "forest_loss": True, "warning": warning, "whole_request": True}
+            elif expected is not None:
+                return {"reply": "The request has changed. Ask me again."}
         if wary := SPARK.wary(got["used"]):  # words that have gone wrong as often as well are taught again before they are used
             words = concrete(wary, said).replace("{P}", f"the {mine['name']}")
             self.question = Question(words, said)
@@ -1108,9 +1252,9 @@ class Dialogue:
                 self.question = Question(words, plain(words, mine))
             return self.question.ask(f"I've done “{plain(words, mine)}” before, and it went wrong. What should I do instead?",
                                      review=plain(words, mine) == retry_words(mine))
-        return self._submit(mine, said, source, got, learned, hearth)
+        return self._submit(mine, said, source, got, learned, hearth, reviewed_fuel)
 
-    def _submit(self, mine, said, source, got, learned=None, hearth=None):
+    def _submit(self, mine, said, source, got, learned=None, hearth=None, reviewed_fuel=None):
         phrase, inside, alongside = turn_phrases(got, self.ref, learned)
         if phrase:
             self.about = plain(concrete(phrase["form"], said), mine)
@@ -1125,6 +1269,7 @@ class Dialogue:
                                      "said": said, "spoken": spoken, "steps": got["steps"],
                                      **({"segments": got["segments"]} if got.get("segments") else {}),
                                      **({"hearth": hearth} if hearth is not None else {}),
+                                     **({"reviewed_fuel": list(reviewed_fuel)} if reviewed_fuel is not None else {}),
                                      "status": "open", "phrase": phrase, "inside": inside,
                                      "alongside": alongside, "used": got["used"], "at": time.time()})
             start_action(issue)
@@ -1186,7 +1331,7 @@ class Dialogue:
             return problem
         original = meaning
         meaning = definition(original, plain(asked, mine))
-        got = read(meaning, self.ref, mine, everyday=True)
+        got = read(meaning, self.ref, mine, teaching=True)
         if "steps" not in got:
             return self.question.ask(f"I don't follow “{got.get('lost', meaning)}”. Can you say that part another way?")
         words, body = portable(asked, mine), []
@@ -1230,15 +1375,30 @@ class Dialogue:
             effect = describe(got["steps"]) if got["used"] else ", then ".join(told(p) for p in got["parts"])
             prompt = f"{notice}“{plain(asked, mine)}” means {effect}."
         context = request_context(pending, self.ref, mine)
-        if len(context) > 1 and None in context and all(c is None or c[0] for c in context):
+        trial_fuel = ()
+        steps = []
+        if prefix and len(context) > 1:
+            # The new pattern can give meaning to other clauses in this same turn.
+            def read_request(grammar):
+                return read(heard(pending.request), self.ref, mine, everyday=True, grammar=grammar)
+
+            with WORLD.lock:
+                trial = SPARK.read_proposed(words, body, self.ref, read_request)
+            steps = trial.get("steps", [])
+        elif None in context and all(c is None or c[0] for c in context):
             steps = [s for c in context for s in (got["steps"] if c is None else c[0])]
-            prompt += f" For the whole request I'll {describe(steps)}."
+        if steps:
+            if len(context) > 1:
+                prompt += f" For the whole request I'll {describe(steps)}."
+            if not pending.memory:  # Naming a demonstration never repeats it.
+                _, _, trial_fuel = forecast(mine, steps, time.time())
         if parents:
             prompt += " This follows changes to " + ", ".join(f"“{plain(p, mine)}”" for p in parents) + "."
         if not pending.interrupted_by:
             prompt += " Shall I remember?"
         lesson = Lesson(form=words, body=body, steps=got["steps"], original=original, definition=meaning,
-                        revisions=revisions, context=context, prompt=prompt)
+                        revisions=revisions, context=context, prompt=prompt, trial_fuel=trial_fuel,
+                        trial_steps=steps if len(context) > 1 else None)
         self.question = replace(pending, lesson=lesson)
         return self.question.review()
 
@@ -1251,7 +1411,7 @@ class Dialogue:
         if proposal != pending.version:
             if pending.interrupted_by:
                 return pending.review()
-            return {**pending.review(), "reply": "The lesson has changed. " + lesson.prompt}
+            return pending.review("The lesson has changed. ")
         mine = WORLD.of(self.ref)
         if problem := self._check_name(pending, mine):
             return problem
@@ -1260,7 +1420,7 @@ class Dialogue:
             if color_examples(color, tail, self.ref, mine) != lesson.examples:
                 self.cancel()
                 return {"stale": True, "reply": "Those words have changed. Ask me again."}
-        current = read(lesson.definition, self.ref, mine, everyday=True)
+        current = read(lesson.definition, self.ref, mine, teaching=True)
         if (current.get("steps") != lesson.steps or
                 lesson_revisions(lesson.form, current["used"]) != lesson.revisions or
                 request_context(pending, self.ref, mine) != lesson.context):
@@ -1269,7 +1429,7 @@ class Dialogue:
                 return self.question.ask("Those words have changed. What should I do now?")
             revised = self.teach(lesson.original)
             if revised.get("confirm"):
-                revised["reply"] = "Those words have changed. " + revised["reply"]
+                return self.question.review("Those words have changed. ")
             return revised
         with WORLD.batch():
             if pending.memory:
@@ -1298,7 +1458,8 @@ class Dialogue:
             self.question = None
             self.about = plain(asked, mine)
             return {"learned": True, "sprig": bloom, "reply": f"I’ll remember “{self.about}” wherever I grow."}
-        reply = self.say(request, "confirmation", learned=lesson.form)
+        reply = self.say(request, "confirmation", learned=lesson.form, reviewed_fuel=lesson.trial_fuel,
+                         reviewed_steps=lesson.trial_steps)
         return {**reply, "learned": True, "sprig": bloom, "reply": "I’ll remember. " + reply["reply"]}
 
     def listen(self):

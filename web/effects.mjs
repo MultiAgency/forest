@@ -6,7 +6,7 @@ import { sound } from "./sound.mjs";
 // Keep a fixed touch target around the spirit's resting point as it bobs.
 export function spiritPosition(c) {
   const view=$("view");
-  const scale=Math.max(view.clientWidth/390,view.clientHeight/480);
+  const scale=view.clientWidth/390;
   const [x,y]=spiritHome(c, $("scene").matches(".familiar,.learning"));
   const top=view.clientHeight-(480-y)*scale;
   return {scale,left:view.clientWidth/2+(x-195)*scale,
@@ -18,9 +18,14 @@ export function clearSparks() {
   for (const spark of document.querySelectorAll(".memory-spark")) spark.remove();
 }
 motionPreference.addEventListener("change",clearSparks);
-export function memorySparks(seed, home) {
-  const view=$("view");
+// The flower still identifies a dangerous spell. Let the spirit hesitate
+// without the usual spores or opening notes.
+export function recall(sprig, home, prompt) {
+  if (prompt.forest_loss) return;
+  if (prompt.mode === "preview") sound?.spell(sprig, "preview");
   if (!home || document.hidden || motionPreference.matches) return;
+  const seed = sprig[1];
+  const view=$("view");
   const {scale,left,top}=spiritPosition(home);
   for (let i=0;i<13;i++) {
     const k=seed%65521+i, side=rand(k)-.5, size=(1.5+rand(k+47)*1.8)*scale;
@@ -38,9 +43,10 @@ export function memorySparks(seed, home) {
 }
 
 let lessonTimer;
-export function celebrate(seed) {
+export function celebrate(seed, casting = false) {
   if (document.hidden) return;
-  sound?.spell(seed);
+  // A trial gets its one phrase only if the clearing actually changes.
+  if (!casting) sound?.spell(seed, "learn");
   spiritCue({learning:true});
   clearTimeout(lessonTimer);
   lessonTimer = setTimeout(() => { spiritCue({learning:false}); }, 1400);
@@ -49,11 +55,12 @@ export function celebrate(seed) {
 // Each real use sends one pulse through the roots. Pixi has its own version.
 export function echoLight() {
   const spirit=$("spirit");
-  if (!$("scene").classList.contains("on") || motionPreference.matches) return;
+  if (!$("scene").matches(".on:not(.hesitating)") || motionPreference.matches) return;
   spiritCue({echo:performance.now()});
   if (!spirit) return;
   const {e:x,f:y}=new DOMMatrix(getComputedStyle(spirit).transform);
   const group=document.createElementNS("http://www.w3.org/2000/svg","g");
+  group.classList.add("echo");
   group.setAttribute("aria-hidden","true");
   group.style.cssText="pointer-events:none;filter:drop-shadow(0 0 3px #ffb64c)";
   spirit.before(group);

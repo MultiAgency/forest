@@ -40,6 +40,96 @@ async function startupAndRecovery(browser) {
   await page.close();
 }
 
+async function visitor(browser) {
+  const guest = await browser.newPage({viewport:{width:320,height:568},hasTouch:true,reducedMotion:"reduce"});
+  guest.setDefaultTimeout(12000);
+  await guest.goto(url);
+  await ready(guest,"enter");
+  return guest;
+}
+
+// A different browser knows the place name alone. The owner has just lit
+// the fire, cleared brush and gathered logs together with one spell.
+async function visitFern(browser) {
+  const guest = await visitor(browser);
+  const posts = [];
+  guest.on("request", r => { if (r.method()==="POST") posts.push(new URL(r.url()).pathname); });
+  const greeting = await speak(guest,"Fern");
+  assert.match(greeting,/^Someone lit the fire here\. I remember the words they used\..*Flames leap above the logs\.$/);
+  assert.equal(greeting.match(/remember the words/g).length,1);
+  assert.doesNotMatch(greeting,/light a fire|stacked|cleared/i);
+  assert.equal(await guest.inputValue("#text"),"");
+  assert.equal(await guest.innerText("#send"),"Ask");
+  assert.equal(await guest.locator("#picks button").count(),0);
+  assert.deepEqual(posts,["/api/enter"]);
+  await guest.waitForResponse("**/api/forest?*");
+  assert.equal(await guest.innerText("#line"),greeting);
+  assert(await guest.locator("#line").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+  await guest.screenshot({path:out+"/arrival.png"});
+
+  assert.equal(await speak(guest,"What words did they use?"),"Someone lit the fire here. They said “light a fire”.");
+  assert.equal(await guest.inputValue("#text"),"");
+  assert.equal(await guest.innerText("#send"),"Ask");
+  await speak(guest,"What does that mean?","preview");
+  assert.equal(await guest.inputValue("#text"),"light a fire");
+  await guest.getByRole("button",{name:"Cancel",exact:true}).tap();
+  await guest.fill("#text","leave the lantern");
+  await guest.tap("#folio");
+  await guest.locator("#paper .word").filter({hasText:"light a fire"}).tap();
+  await ready(guest,"preview");
+  await guest.getByRole("button",{name:"Cancel",exact:true}).tap();
+  assert.equal(await guest.inputValue("#text"),"leave the lantern");
+  assert.deepEqual(posts,["/api/enter","/api/say","/api/say","/api/book","/api/preview"]);
+  await guest.waitForResponse("**/api/forest?*");
+  assert.equal(await guest.innerText("#line"),"I’ll be here.");
+
+  await speak(guest,"pine rest means build a bench","confirm");
+  await guest.reload();
+  await ready(guest,"teach");
+  assert.match(await guest.innerText("#line"),/You were teaching me “pine rest”/);
+  assert.doesNotMatch(await guest.innerText("#line"),/remember the words/);
+  assert.equal(await guest.inputValue("#text"),"build a bench");
+  await guest.close();
+}
+
+// Undo can uncover an older spell without changing the latest turn number.
+async function arrivalAcrossUndo(browser) {
+  const owner = await visitor(browser);
+  await speak(owner,"Golden Hollow","create");
+  await owner.tap("#send");
+  await ready(owner,"say");
+  for (const lesson of ["golden hour means build a bench", "mist garden means bring in the mist"]) {
+    await speak(owner,lesson,"confirm");
+    await speak(owner,"Yes, try it");
+  }
+  const answered = await visitor(browser), waiting = await visitor(browser);
+  for (const page of [answered,waiting]) {
+    assert.match(await speak(page,"Golden Hollow"), /brought in this mist/);
+    await page.waitForSelector("#weather.misty");
+  }
+  const question = "What words did they use?";
+  assert.match(await speak(answered,question), /They said “mist garden”/);
+  const hold = Promise.withResolvers();
+  await waiting.route("**/api/say", async route => {
+    await hold.promise;
+    await route.continue();
+  }, {times:1});
+  const asked = waiting.waitForRequest("**/api/say");
+  try {
+    await submit(waiting,question);
+    assert.ok((await asked).postDataJSON().arrival);
+    await owner.tap("#undo");
+    await ready(owner,"say");
+    await answered.waitForSelector("#weather:not(.misty)");
+  } finally { hold.resolve(); }
+  await ready(waiting,"say");
+  assert.match(await waiting.innerText("#line"), /can’t tell which words/);
+  assert.doesNotMatch(await answered.innerText("#line"), /this mist|mist garden|golden hour/);
+  assert.match(await speak(answered,"What does that mean?"), /Which words do you mean/);
+  assert.match(await speak(answered,question), /built this bench.*“golden hour”/);
+  for (const page of [owner,answered,waiting]) await page.close();
+}
+
 async function journey(browser) {
   const errors = [], posts = [];
   async function player(name, width, height) {
@@ -71,21 +161,45 @@ async function journey(browser) {
     await p.screenshot({path:out+"/"+name+".png"});
   };
   assert.equal(await p.locator("#picks button").count(),0);
+  assert.doesNotMatch(await p.innerText("#line"),/remember the words/);
   const composition = "One spell can hold several steps.";
   await shot("opening");
+  const ideas = p.getByRole("button",{name:"Ideas",exact:true});
+  assert.equal(await ideas.getAttribute("aria-expanded"),"false");
+  const beforeIdeas = posts.length;
+  await p.fill("#text","wear copper");
+  await ideas.tap();
+  await tap("bring in the mist");
+  await p.press("#text","Escape");
+  assert.equal(await p.inputValue("#text"),"wear copper, then bring in the mist");
+  assert(await p.locator("#ideas").isHidden());
+  assert.equal(posts.length,beforeIdeas);
+  for (const question of ["What can we do?", "Any ideas?", "Ideas", "How do I make a spell?"]) {
+    assert.match(await speak(p,question),/Ideas/);
+    assert(await ideas.isVisible());
+  }
   await tap("Ask the lichen spirit what it sees");
   await ready(p, "say");
   assert.equal(await p.locator("#picks button").count(), 0);
   assert.doesNotMatch(await p.innerText("#line"), /light a fire/i);
   await submit(p, "light a fire");
   await p.waitForSelector("#send:has-text('Review')");
-  const steps = await p.locator("#picks button").allTextContents();
-  for (const label of ["Hint","Cancel","build a fire pit","clear the brush"]) assert(steps.includes(label));
+  const question = await p.innerText("#line");
+  assert.match(question,/“light a fire”/);
+  assert.deepEqual(await p.locator("#picks button").allTextContents(),["Ideas","Cancel"]);
+  assert(await p.locator("#ideas").isHidden());
   const beforeHint = posts.length;
-  await tap("Hint");
-  assert.equal(await p.innerText("#line"),composition);
+  await ideas.tap();
+  assert.equal(await ideas.getAttribute("aria-expanded"),"true");
+  assert.equal(await p.innerText("#hint"),composition);
+  assert.equal(await p.innerText("#line"),question);
+  const steps = await p.locator("#steps button").allTextContents();
+  for (const label of ["build a fire pit","clear the brush"]) assert(steps.includes(label));
   assert.equal(await p.inputValue("#text"),"");
   await shot("first-hint");
+  await p.locator("#steps button").first().press("Escape");
+  assert.equal(await ideas.getAttribute("aria-expanded"),"false");
+  assert(await ideas.evaluate(el=>el===document.activeElement));
   assert.equal(posts.length,beforeHint);
   const draft = "clear the brush, then sing starlight";
   await submit(p, draft);
@@ -95,8 +209,11 @@ async function journey(browser) {
   await shot("repair");
   const meaning = "clear the brush, then build a fire pit";
   await p.fill("#text","");
+  await ideas.press("Enter");
   await tap("clear the brush");
   await tap("build a fire pit");
+  await ideas.tap();
+  assert(await p.locator("#ideas").isHidden());
   assert.equal(await p.inputValue("#text"),meaning);
   await p.tap("#send");
   await p.waitForSelector('#form[data-mode="confirm"]');
@@ -111,7 +228,7 @@ async function journey(browser) {
   assert.equal(await p.locator("#scene [data-logs]").getAttribute("data-logs"),"0");
   await shot("short-review");
   assert.equal(await p.evaluate(()=>document.activeElement.id), "text");
-  assert.equal(await p.locator("#picks button").count(),0);
+  assert.deepEqual(await p.locator("#picks button").allTextContents(),["Share","Share and cast","No thanks"]);
   assert(await p.locator("#text").isEditable());
   await p.setViewportSize({width:844,height:390});
   await shot("review");
@@ -125,8 +242,11 @@ async function journey(browser) {
   await p.setViewportSize({width:1024,height:600});
   await p.locator("#undo").waitFor();
   await shot("learned");
+  await visitFern(browser);
   await p.reload();
   await p.waitForSelector("#line:has-text('Welcome back')");
+  assert.match(await p.innerText("#line"),/The fire’s warm\. Come sit with me\. Someone lit the fire here\./);
+  await shot("return");
   assert(await p.locator("#undo").isHidden());
   await submit(p, "add a log");
   await p.waitForSelector('#scene [data-logs="2"]');
@@ -165,11 +285,16 @@ async function journey(browser) {
   assert.equal(await peer.locator("#paper .seal, #paper a").count(),0);
   await peer.screenshot({path:out+"/chronicle.png"});
   await peer.tap("#shut");
+  const watching = await visitor(browser);
+  assert.match(await speak(watching,"Moss"),/Someone lit the fire here\. I remember the words/);
   await peer.getByRole("button",{name:"Undo",exact:true}).tap();
   await peer.waitForSelector('#scene [data-heat=""][data-logs="0"]');
   await peer.waitForSelector('#form[data-mode="say"][aria-busy="false"]');
   assert(await peer.locator("#undo").isHidden());
   assert.match(await peer.innerText("#line"),/still remember the words/);
+  await watching.waitForSelector('#scene [data-heat=""][data-logs="0"]');
+  assert.doesNotMatch(await watching.innerText("#line"),/remember the words/);
+  await watching.close();
   await borrow();
   await peer.waitForSelector("#send:has-text('Cast')");
   await submit(peer, "Daybreak means light a fire, then hang a lantern");
@@ -191,8 +316,28 @@ async function journey(browser) {
   await shot("witness");
   await p.locator("#paper .word").filter({hasText:"light a fire"}).first().tap();
   await p.waitForSelector("#send:has-text('Cast')");
-  await tap("Cancel");
+  assert.equal(await p.evaluate(()=>document.activeElement.id),"line");
+  await p.keyboard.press("Tab");
+  assert.equal(await p.evaluate(()=>document.activeElement.textContent),"Cancel");
+  await p.keyboard.press("Escape");
+  assert.equal(await p.evaluate(()=>document.activeElement.id),"text");
   assert.equal(await p.inputValue("#text"),unfinished);
+
+  // Editing closes the preview. Even an empty edit still has a draft behind it.
+  await p.tap("#folio");
+  await p.locator("#paper .word").filter({hasText:"light a fire"}).first().tap();
+  await ready(p,"preview");
+  await p.fill("#text","light a fire, then ");
+  await p.fill("#text","");
+  await p.tap("#where");
+  await p.fill("#query","Moss");
+  await p.tap("#find");
+  await p.waitForSelector(".glade.selected");
+  assert(await p.locator("#visit").isHidden());
+  await p.tap("#where");
+  await tap("Back to draft");
+  assert.equal(await p.inputValue("#text"),unfinished);
+  assert.equal(await p.evaluate(()=>document.activeElement.id),"text");
 
   // Separate tabs at a shared clearing keep their own reviews.
   const idle = page => page.locator('#form[aria-busy="false"]').waitFor();
@@ -208,8 +353,9 @@ async function journey(browser) {
   await submit(p, "blue dawn");
   await p.waitForSelector("#send:has-text('Review')");
   await p.fill("#text","build a bench");
-  await tap("Hint");
-  assert.equal(await p.innerText("#line"),composition);
+  await ideas.tap();
+  assert.equal(await p.innerText("#hint"),composition);
+  assert.match(await p.innerText("#line"),/blue dawn/);
   assert.equal(await p.inputValue("#text"),"build a bench");
   await submit(p, "build a bench");
   await p.waitForSelector("#line:has-text('build a bench')");
@@ -310,13 +456,21 @@ async function journey(browser) {
   await third.tap("#where");
   await third.setViewportSize({width:320,height:568});
   await third.screenshot({path:out+"/shared-map.png"});
-  for (const control of ["#visit", "#borrow", "#query"]) {
-    const box = await third.locator(control).boundingBox();
-    assert(box && box.y >= 0 && box.y+box.height <= 569 && box.x >= 0 && box.x+box.width <= 321, control);
+  // A bounding box can be on screen but clipped by the notes, under Enter.
+  // Check the first view before Playwright scrolls a requested button into view.
+  for (const control of ["#memoryUse", "#visit", "#borrow", "#query"]) {
+    assert(await third.locator(control).evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const clip = el.closest("#mapNotes")?.getBoundingClientRect();
+      return box.top >= (clip?.top ?? 0) && box.bottom <= (clip?.bottom ?? innerHeight) + 1 &&
+        box.left >= 0 && box.right <= innerWidth + 1 &&
+        el.contains(document.elementFromPoint(box.left + box.width/2, box.top + box.height/2));
+    }), control);
   }
   await third.tap("#borrow");
   await third.setViewportSize({width:390,height:844});
   await third.waitForSelector('#form[data-mode="preview"]');
+  assert.equal(await third.evaluate(()=>document.activeElement.id),"line");
   assert.equal(await third.inputValue("#text"),"light a fire");
   await third.getByRole("button",{name:"Cancel",exact:true}).tap();
   assert.equal(await third.inputValue("#text"),"");
@@ -558,6 +712,15 @@ async function interruptedTurns(browser) {
   assert.equal(await second.inputValue("#text"),"an unfinished idea");
   assert.deepEqual(undos, []);
 
+  // Escape leaves a rename the way Cancel does, without renaming anything.
+  const title = await second.innerText("#placard span");
+  await submit(second,"name this clearing Fir Hollow");
+  await second.waitForSelector('#form[data-mode="place"]');
+  await second.press("#text","Escape");
+  await second.waitForSelector('#form[data-mode="say"]');
+  assert.equal(await second.inputValue("#text"),"");
+  assert(await second.locator("#text").evaluate(field => field === document.activeElement));
+  assert.equal(await second.innerText("#placard span"),title);
   await submit(second,"name this clearing Fir Hollow");
   await second.getByRole("button",{name:"Rename",exact:true}).click();
   await page.waitForSelector("#placard:has-text('Fir Hollow')");
@@ -626,7 +789,7 @@ async function unfinishedLessons(browser) {
     await ready(p, mode);
     if (mode === "confirm") {
       assert(await p.locator("#text").isEditable());
-      assert.equal(await p.locator("#picks button").count(),0);
+      assert.deepEqual(await p.locator("#picks button").allTextContents(),["Share","Share and cast","No thanks"]);
     }
   };
   const reload = async (mode, value) => {
@@ -780,6 +943,27 @@ async function unfinishedLessons(browser) {
   await tap("Cancel");
   await lessonReady("say");
   await reload("say","");
+
+  // A long question and an open list of steps must leave the draft and
+  // Review in view before any click can scroll them into reach.
+  await speak(p, "call a private storm ".repeat(8).trim(), "teach");
+  const longDraft = "gather wood, then ".repeat(10) + "plant flowers";
+  await p.fill("#text",longDraft);
+  await tap("Ideas");
+  for (const [width,height] of [[320,568],[560,320],[840,501],[1440,740]]) {
+    await p.setViewportSize({width,height});
+    await p.waitForFunction(() => {
+      const field = document.querySelector("#text");
+      return field.scrollHeight - field.scrollTop <= field.clientHeight + 1;
+    });
+    assert(await p.evaluate(()=>["#line","#steps","#text","#send"].every(selector=>{
+      const box = document.querySelector(selector).getBoundingClientRect();
+      return box.height >= 44 && box.top >= 0 && box.bottom <= innerHeight + 1;
+    })), "Lesson controls clipped at "+width+"×"+height);
+  }
+  await p.press("#text","Escape");
+  assert(await p.locator("#ideas").isHidden());
+  assert.equal(await p.inputValue("#text"),longDraft);
   await context.close();
 }
 
@@ -879,6 +1063,14 @@ async function spokenLessons(browser) {
   const willow = await enter("Pale Willow",1200);
   await speak(willow,"Hello!");
   assert((await view(willow)).here.includes("flowers"));
+  const guest = await visitor(browser);
+  const greeting = await speak(guest,"Pale Willow");
+  assert.match(greeting,/^Someone planted flowers here\. I remember the words they used\./);
+  assert.match(greeting,/It’s cold tonight\. Dry brush/);
+  assert.doesNotMatch(greeting,/hello/i);
+  assert(await guest.locator("#line").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+  await guest.screenshot({path:out+"/flowers.png"});
+  await guest.close();
   assert.match(await speak(willow,"Why did you do that?"),/plant flowers/);
   await speak(willow,"Hang a lantern.");
   const line = await speak(willow,"Call that lantern greeting","confirm");
@@ -905,6 +1097,9 @@ async function spokenLessons(browser) {
   const vale = await enter("Vale");
   await speak(vale,"Hearthside gathering means put stones round the fire, then build a bench","confirm");
   assert.match(await speak(vale,"Yes."),/remember/);
+  await vale.reload();
+  await ready(vale,"say");
+  assert.doesNotMatch(await vale.innerText("#line"),/remember the words/);
   await vale.click("#folio");
   await vale.getByRole("button",{name:"Spells",exact:true}).click();
   await vale.locator("#paper .story > summary").click();
@@ -914,7 +1109,10 @@ async function spokenLessons(browser) {
   await speak(brook,"Embersong means build a fire pit","confirm");
   await speak(brook,"Yes.");
   const fir = await enter("Still Fir");
-  assert.match(await speak(fir,"Embersong","enter"),/forest is gone/);
+  assert.match(await speak(fir,"Embersong","preview"),/lose the forest/);
+  await fir.click("#send");
+  await ready(fir,"enter");
+  assert.match(await fir.innerText("#line"),/forest is gone/);
   const ash = await enter("New Ash",1100);
   assert.match(await speak(ash,"Do you remember embersong?"),/Still Fir.*forest fell/);
   assert.equal((await view(ash)).last,null);
@@ -999,5 +1197,6 @@ async function spokenLessons(browser) {
     await seasonalDelivery(browser);
     await namingMemory(browser);
     await spokenLessons(browser);
+    await arrivalAcrossUndo(browser);
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

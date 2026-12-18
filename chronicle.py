@@ -168,28 +168,92 @@ def echoes(issues, home_name, mark, since):
             yield [issue["id"], f'Someone {action} {names} {location(issue)}.']
 
 
-def place_memory(world, place, candidates):
-    """Favor an enduring trace at this place, breaking ties by most recent use."""
+def _arrival_change(issue, effect, trace, weaving=""):
+    """Describe only the surviving part of a cast, never its full instructions."""
+    who = "An agent" if issue.get("agent") else "Someone"
+    if weaving:
+        who += f" {weaving} and"
+    if trace == "fire pit":
+        action = "fed" if effect.fed else "rekindled" if effect.rekindled else "lit"
+        return f"{who} {action} the fire here."
+    if trace == "lichen":
+        return f"{who} turned my lichen {effect.lichen}."
+    action = {"flowers": "planted flowers here", "stones": "laid these stones",
+              "bench": "built this bench", "lantern": "hung this lantern",
+              "log pile": "stacked this firewood", "bunting": "hung this bunting",
+              "mist": "brought in this mist", "aurora": "called this aurora"}.get(trace, f"added this {trace}")
+    return f"{who} {action}."
+
+
+def _visible_trace(place, visible, effect):
+    if "fire pit" in visible and (effect.fed or effect.rekindled or "fire pit" in effect.added):
+        return "fire pit"
+    if "lichen" in visible and effect.lichen == place.get("lichen", "green"):
+        return "lichen"
+    for key, on in effect.sky.items():
+        if on and key in visible: return key
+    return next((item for item in effect.added if item in visible), None)
+
+
+def _weaving(issue, words, parents):
+    # Only the dependencies recorded in this exact cast count. Today's
+    # grammar and other phrases spoken alongside it cannot establish lineage.
+    for part in issue.get("inside", []):
+        parent = parents.get(part.get("revision"))
+        if parent:
+            if issue.get("source") == "confirmation":
+                return f"wove “{parent}” into “{words}”"
+            return f"cast “{words}”, woven from “{parent}”,"
+    return ""
+
+
+def place_memory(world, place, candidates, *, enduring=False, after=None):
+    """Favor a lit hearth unless a new trace carries an earlier local lesson."""
+    history = lessons(world)
+    # A mark identifies a clearing, never a speaker. Name the shared words
+    # without guessing who taught them. Skip patterns with unbound slots.
+    parents = {r["revision"]: r["words"] for r in history
+               if r.get("revision") and r.get("mark") == place["mark"]
+               and (after is None or r.get("after_issue", 0) <= after)
+               and "{X}" not in r["form"] and "{C}" not in r["form"]} if enduring else {}
+    visible = set(place["things"]) | {key for key in SKY if place.get(key)} | {"lichen"}
+    if not place["lit"]:
+        visible.discard("fire pit")
     best, priority = None, 0
     for words, issue in candidates:
-        effect = Change.recorded(issue)
-        # Ties keep the newest use. A fire changing state can change the choice.
-        if place["lit"] and (effect.fed or effect.rekindled or "fire pit" in effect.added):
-            score = 3
-        elif (effect.lichen and effect.lichen == place.get("lichen", "green") or
-              any(on and place.get(key) for key, on in effect.sky.items()) or
-              any(item != "fire pit" and item in place["things"] for item in effect.added)):
-            score = 2
-        else:
-            score = 1
+        if not enduring and not words: continue
+        if not (effect := witnessed_change(issue)): continue
+        trace = _visible_trace(place, visible, effect) if words else None
+        if enduring:
+            # Walk backwards through *all* changes. Rebuilding an object or
+            # relighting a cold hearth cannot revive credit for its old spell.
+            visible.difference_update(effect.added, effect.removed, effect.sky)
+            if effect.lichen: visible.discard("lichen")
+            if effect.fed or effect.rekindled: visible.discard("fire pit")
+            if effect.logs > 0: visible.discard("log pile")
+            if effect.sign_changed: visible.discard("sign")
+            if not trace: continue
+        fresh = enduring and after is not None and issue["id"] > after
+        weaving = _weaving(issue, words, parents) if fresh or after is None and enduring else ""
+        if fresh and weaving:
+            best = words, issue, effect, trace, weaving
+            break
+        score = 3 if trace == "fire pit" else 2 if trace else 1
         if score > priority:
-            best, priority = (words, issue, effect), score
-            if score == 3: break
+            best, priority = (words, issue, effect, trace, weaving), score
+        if not fresh and (priority == 3 or (enduring and "fire pit" not in visible)):
+            break
     if not best: return None
-    words, issue, effect = best
-    art = sprigs(lessons(world))
+    words, issue, effect, trace, weaving = best
+    sprig = sprigs(history).get(issue["phrase"]["revision"])
+    if enduring:
+        # Undo can expose an older cast without changing the latest turn ID.
+        # Even a single cast can leave several different traces.
+        return {"mark": place["mark"], "words": words, "trace": f"{issue['id']}:{trace}",
+                **({"woven": _arrival_change(issue, effect, trace, weaving)} if weaving else {}),
+                "change": _arrival_change(issue, effect, trace), "sprig": sprig}
     return {"mark": place["mark"], "words": words, "meaning": describe(issue["steps"], relight=effect.rekindled),
-            "change": passage(issue, effect), "sprig": art.get(issue["phrase"]["revision"])}
+            "change": passage(issue, effect), "sprig": sprig}
 
 
 def book(world, ref, live, example, ending):

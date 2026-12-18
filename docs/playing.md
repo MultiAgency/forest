@@ -102,11 +102,15 @@ The memory belongs to the clearing. Another visitor may have helped.
 Open **Living Chronicle → Spells** to review recent steps. Give them a name by speaking to the spirit.
 
 You can also start with a definition such as “Moonlichen means wear silver, then bring in the mist”.
-Once the spirit checks the meaning, “yes” shares it and “yes, try it” also tries it here.
+Once the spirit checks the meaning, choose **Share** (“yes”) or **Share and cast** (“yes, try it”).
+If the cast is blocked, the spirit still remembers the spell. Your earlier change stays in place.
 When the spirit asks to remember a color pattern **and cast it now**, “yes” does both.
 
 A visitor can find it in this clearing’s **Spells**, hear its meaning and choose **Cast**.
 Someone who learns the words from a sign or another player can speak them anywhere.
+If typing a spell would cost the forest, the spirit pauses and tells you what
+would catch fire. Choose **Cast** again to go ahead. **Cancel**, **Edit** or
+**Escape** brings your words back without casting.
 
 Want to add a lantern? There are two ways to teach the same look.
 
@@ -120,14 +124,24 @@ The same pattern works with useful routines such as “gather wood, then add a l
 
 Tap the floating lichen spirit to hear what it sees. Listening spends nothing.
 Ask “Is there a bench here?” or “What do you see?” The answer follows the clearing.
-Speak freely. If the spirit asks what you mean, type a definition or tap
-the steps in order. You can include a spell you know by typing its name.
+Ask “What can we do?” or open **Ideas** in the clearing. Tap steps in order
+to add them to your draft. Nothing happens until you send it.
+**Ideas** also helps when the spirit asks you to teach a spell. Try “light a fire”
+for a fire pit, or include a spell you know by typing its name.
 
 Each recorded expression grows a little flower in **Spells**. A woven phrase
 inherits its first recorded ancestor’s stem and leaves, with a new bloom and a side bud.
 Look for the same flower when you teach a spell, preview it or change the clearing with it.
-With **Forest sounds** on, listen for two notes as you preview the spell.
-When the spirit learns it or casts it to change a place, you’ll hear the rest.
+
+Turn on **Forest sounds** with the speaker button. Your browser can remember
+the setting. After a reload, sound waits for your first tap, click or keypress.
+Tap the speaker again for silence.
+
+Listen for two notes as you preview a spell. If the spirit hesitates over a
+spell that would cost the forest, the preview stays quiet. A new lesson ends
+on a soft, short note. When a cast changes the clearing, that note rings longer.
+When you share and cast together, the melody plays once if the clearing
+changes. An unchanged or refused trial stays silent.
 Woven spells carry the opening notes of their family wherever they travel.
 
 Try “wear green” to restore the lichen or “clear the mist” to change just the sky.

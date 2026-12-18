@@ -114,7 +114,8 @@ export function createMap({conversation, refresh, invalidate, preview, enter, su
     map.inert=near || !!data.over;
     if (!near && !data.over) showMap();
     showClearing(near); map.classList.toggle("on", !near);
-    $("where").hidden = !!data.over; $("where").textContent = near ? "Forest" : "Back";
+    $("where").hidden = !!data.over;
+    $("where").querySelector("span").textContent = near ? "Forest" : "Back";
     if (!changed || data.over) return;
     if (near) {
       if (searching) { invalidate(); ++mapRevision; setSearching(false); }
@@ -261,7 +262,7 @@ export function createMap({conversation, refresh, invalidate, preview, enter, su
     // draft or a preview makes the map a read-only detour until it is closed.
     $("visit").hidden = !canMove || !(place || missing) || place?.name === data.you;
     $("visit").textContent = place ? "Enter " + place.title : "Start a new clearing";
-    $("borrow").textContent = mine()?.title ? "Preview at " + mine().title + " →" : "Preview here →";
+    $("borrow").textContent = mine()?.title ? "Preview at " + mine().title : "Preview here";
     const memory=place && data.memory?.mark===selected ? data.memory : null;
     const canBorrow=!!(memory && data.you && conversation.idle && place.name!==data.you);
     if (!canBorrow && document.activeElement===$("borrow")) $("mapNotes").focus({preventScroll:true});
@@ -280,11 +281,9 @@ export function createMap({conversation, refresh, invalidate, preview, enter, su
     const title = selectedPlace()?.title || missing;
     if (title) enter(title);
   };
-  $("borrow").onclick=async()=>{
+  $("borrow").onclick=()=>{
     if ($("borrow").hidden || searching || !selected || data.memory?.mark!==selected) return;
-    const words=data.memory.words;
-    await preview(words);
-    if (near && conversation.prompt.mode === "preview") $("send").focus({preventScroll:true});
+    return preview(data.memory.words);
   };
   function setSearching(busy) {
     searching=busy;

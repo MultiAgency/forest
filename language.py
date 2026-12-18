@@ -7,7 +7,7 @@ language. These rules know the vocabulary but never look up or teach a phrase.
 import re
 from typing import NamedTuple
 
-from world import BUILDABLE, BUILT, ECOLOGY, FURTHER, LICHEN, SKY, TERRAIN, WILD, place_name
+from world import BUILDABLE, BUILT, ECOLOGY, FIRE_TEXT, FURTHER, LICHEN, SKY, TERRAIN, WILD, ecology, fire, place_name
 
 
 class Command(NamedTuple):
@@ -73,6 +73,22 @@ def command(text):
         return Command("spell", spell[1].strip(' “”.!?"'))
     if text.lower() in ("what do we need", "what does this clearing need"):
         return Command("needs")
+    if re.fullmatch(
+        r"(?:what (?:(?:has )?changed|is new)|what['’]s (?:changed|new)|anything new|has anything changed)"
+        r"(?: here| in (?:this|the|our) clearing)?"
+        r"(?: while (?:i was|we were) (?:away|gone)| since (?:my|our) last visit|"
+        r" since (?:i|we) (?:left|last visited)| since i was last here| since last time)?",
+        text, re.I,
+    ):
+        return Command("changes")
+    # Visitors name what they're looking at: "...to build the bench", "What words built it?"
+    # The answer names the remembered change, so the object only has to be heard.
+    if re.fullmatch(r"(?:(?:what|which) (?:words|spell)(?: did they (?:use|say|cast))?|"
+                    r"what did they (?:say|cast)|what were the words)"
+                    r"(?: (?:to|for|on|in|about|with|when|here|there)\b.*)?|"
+                    r"(?:what|which) (?:words|spell) (?:made|built|planted|brought|lit|hung|put|pitched|laid|"
+                    r"added|grew|changed|cast) .+", text, re.I):
+        return Command("arrival")
     if text.lower() in ("what happened last time", "what happened the last time"):
         return Command("last", "that")
     if text.lower() == "why did you do that":
@@ -107,6 +123,14 @@ HOW = {
 KNOWN = BUILDABLE | WILD.keys()
 OBJECT_PREFIX = r"(?:(?:me|us) )?((?:an?|the) )?"
 THING = "(" + "|".join(sorted(KNOWN)) + r")\b"
+FLOWER_QUESTION = re.compile(
+    r"(?:what about|tell me about|why) (?:the |these |our )?flowers|what are (?:the |these )?flowers for|"
+    r"(?:why )?(?:do we|does this clearing|does the map(?: say we)?) (?:still )?(?:need|ask for) (?:more )?flowers"
+    r"(?: (?:if|when) we (?:already )?have (?:them|some|flowers)(?: here)?)?|"
+    r"why (?:is the map (?:still )?asking for flowers|are flowers (?:still )?needed)|"
+    r"why (?:don't|won't) (?:these|our|the) flowers(?: here)? count|"
+    r"don't we (?:already )?have flowers"
+)
 # Apply aliases in order, before adding the location or splitting a request.
 HEARD = [
     (re.compile(said, re.I), meant)
@@ -191,9 +215,13 @@ def _ordinary_clause(clause):
     return re.sub(r"^(?:(?:can|could) you[, ]+)?(?:please[, ]+)?", "", line)
 
 
-def ordinary_action(clause):
+def ordinary_action(clause, *, teaching=False):
     """Retry only complete, local requests the kernel didn't already understand."""
     line = _ordinary_clause(clause)
+    # A visitor can still name a spell “light a fire”. An existing lesson
+    # takes precedence when another visitor weaves it into a definition.
+    if teaching and re.fullmatch(r"(?:light|start|kindle) (?:a|the|our|my) fire(?: here)?", line):
+        return HOW["fire pit"]
     if re.fullmatch(r"build (?:the )?flowers (?:along|by|beside) (?:the )?(?:open )?path", line):
         return "build flowers"
     if re.fullmatch(
@@ -221,7 +249,7 @@ def clarification(text, lost, preceding=0):
         return "I’m not sure how to do that. Can you say it another way?"
 
 
-def conversation(text, *, mine=None, observation=None):
+def conversation(text, *, mine=None, observation=None, about=None):
     """Only for unresolved whole utterances. Explicit invention stays available."""
     line = place_name(text).casefold().strip(" .!?").replace("’", "'")
     if re.fullmatch(r"(?:hi|hello|hey|good (?:morning|evening))(?:,? (?:there|(?:little |forest |lichen )?spirit))?", line):
@@ -236,14 +264,45 @@ def conversation(text, *, mine=None, observation=None):
         return "I’m a lichen spirit. Wherever I grow, I remember the same words."
     if line in ("how are you", "how are you doing"):
         return "A little taller since the rain. How good to see you."
+    if re.fullmatch(r"how (?:do|can) (?:i|we) (?:teach(?: you)?(?: a (?:new )?spell)?|"
+                    r"(?:make|create|invent) a (?:new )?spell)", line):
+        return "Whisper a name and what it means, like “dewbell means plant flowers”. Ideas can help you choose the steps."
+    if re.fullmatch(r"how (?:do|can) (?:i|we) (?:build on|add to|adapt|weave) "
+                    r"(?:(?:their|this|that|another|a) (?:spell|phrase)|(?:their|those) words)", line):
+        # Give a whole lesson as the example. Quoting just the steps could invite a cast.
+        if about and phrase_name(about) not in (None, "silverwing"):
+            return (f"Give your spell a new name. You could say “silverwing means {about}, then wear silver”. "
+                    f"If “{about}” changes, yours will follow.")
+        return ("Give your spell a new name. Use their words as one step, then add your own. "
+                "If their spell changes, yours will follow.")
+    if re.fullmatch(r"(?:any |show me (?:some )?|give me (?:some )?)?ideas|"
+                    r"what (?:can|shall|could|should) (?:we|i) do(?: here| next)?", line):
+        return "Shall we call the aurora or plant flowers? Open Ideas to see what else we could do."
     if line in ("help", "what can you do", "what do you know", "how do i play"):
-        return "Tell me what you’d like to change here. If we like what happens, we can give it a name."
+        return "Tell me what you’d like to change here, or open Ideas. If we like what happens, we can give it a name."
     if line in ("yes", "no", "okay", "ok", "great", "oh", "nice", "beautiful") or line.startswith("that's "):
         return "I’m listening."
     if mine:
+        # An unanswered question can point to a familiar step without taking it.
+        if re.fullmatch(r"(?:(?:can|could) you,? (?:please )?|how (?:do|can) (?:i|we) )"
+                        r"(?:light|start|kindle) (?:a|the|our|my) fire(?: here| for (?:us|me))?", heard(line)):
+            heat = fire(mine)
+            if heat == "cold":
+                return "The ashes are cold. You can ask me to relight the fire."
+            if heat:
+                return FIRE_TEXT[heat] + " Come closer."
+            return "I can build a fire pit for us. You’ll find those words in Ideas."
         question = re.fullmatch(
             rf"(?:do we have|is there|are there|can you see) (?:a |an |any |the |some )?{THING}(?: here)?", line
         )
+        sees_flowers = question and question[1] == "flowers" and "flowers" in mine["things"]
+        if mine.get("terrain") == "pines" and (sees_flowers or FLOWER_QUESTION.fullmatch(line)):
+            local = ecology(mine)
+            if source := local["supplied_by"]:
+                return f"{source} brought us flowers for the path this season."
+            if "flowers" in mine["things"]:
+                return "These flowers grow here. Each season, the path asks for flowers brought from a meadow."
+            return local["line"]
         if question:
             item = question[1]
             present = item in mine["things"] or (item in SKY and mine.get(item))

@@ -16,6 +16,15 @@ a different choice makes sense. What should we change or keep, and why?
 Separate observations from interpretations and open questions.
 ~~~
 
+~~~text
+Use $spark-forest and docs/metaprompt.md. Playtest only.
+
+In a disposable forest, give the player [a goal] without suggesting words.
+Record their first unassisted choice, what they expect and what happens.
+Use the playtest record in docs/roadmap.md. Keep scripted, agent and human
+observations separate. Leave source and real saves untouched.
+~~~
+
 For a claim about adoption, use the [independent forest protocol](research.md#independent-forests).
 Which populations had a real chance to encounter the words, and what did they choose?
 
@@ -26,6 +35,12 @@ observation, two possible explanations and the smallest check that separates the
 Omit private drafts, identifying details and real saves. For a question about
 human preference, give the observer a [neutral goal](roadmap.md#try-it-without-giving-away-the-words).
 
-> Use $spark-forest and docs/metaprompt.md. Review only. [Two definitions](research.md#two-ways-to-keep-a-look)
-> produced the same look. Only one follows later corrections. Can the player
-> tell which is which before sharing? Compare both reviews and preserve both choices.
+> Use $spark-forest and docs/metaprompt.md. Prototype locally.
+> The [woven review](research.md#two-ways-to-keep-a-look) already names the
+> spell it follows. The plain review leaves that choice implicit. Does adding
+> “I’ll keep these steps if other spells change.” help players predict the
+> next cast, or make the spell sound permanent? Give each person one
+> [first encounter](roadmap.md#trust-in-a-shared-language) with the current
+> or prototype wording. Record their prediction before approval and before
+> showing the correction. Preserve both choices. If no one takes part,
+> report player understanding as unknown.

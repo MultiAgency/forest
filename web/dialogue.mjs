@@ -1,6 +1,7 @@
 import { $ } from "./dom.mjs";
 import { createControls, fireLine } from "./controls.mjs";
-import { celebrate, clearSparks, memorySparks } from "./effects.mjs";
+import { celebrate, clearSparks, recall } from "./effects.mjs";
+import { rememberSpell } from "./clearing.mjs";
 import { sprig } from "./art.mjs";
 import { logCount } from "./clearing-model.mjs";
 import { data, mine, post, arrive, loadLesson } from "./session.mjs";
@@ -25,17 +26,30 @@ function homecoming(c) {
 }
 
 export function createDialogue(conversation, map, {refresh, entered}) {
-  const {panel, pending, updateInput} = createControls(
-    conversation, map, {act, tell, namePlace, dismiss}
+  const {panel, pending, updateInput, escape} = createControls(
+    conversation, map, {act, tell, namePlace, approve, dismiss}
   );
-  let describedFire = null;
-  function tell(line, seed) {
+  let describedFire = null, arrivalTrace = null;
+  function tell(line, seed, trace = null, warning = "") {
     clearSparks();
-    describedFire = null; $("line").textContent = line; $("line").scrollTop = 0;
+    arrivalTrace = trace;
+    describedFire = null;
+    const reply = $("line");
+    // Keep the full spoken reply intact, even with an older server. Only
+    // separate a warning supplied as the exact prefix of this reading.
+    const loss = conversation.prompt.forest_loss && warning && line.startsWith(warning);
+    reply.textContent = loss ? line.slice(warning.length) : line;
     if (seed) {
-      $("line").insertAdjacentHTML("afterbegin",sprig(seed));
-      if (map.near) memorySparks(seed[1], mine());
+      reply.insertAdjacentHTML("afterbegin",sprig(seed));
+      recall(seed, map.near ? mine() : null, conversation.prompt);
     }
+    if (loss) {
+      const caution = document.createElement("b");
+      caution.className = "warning";
+      caution.textContent = warning;
+      reply.prepend(caution);
+    }
+    reply.scrollTop = 0;
   }
 
   function writeSign(pointing) {
@@ -64,6 +78,12 @@ export function createDialogue(conversation, map, {refresh, entered}) {
     $("text").focus();
   }
 
+  function approve(proposal, tryNow) {
+    if (conversation.canApprove && conversation.prompt.proposal === proposal) {
+      return act("confirm", "", "button", {tryNow});
+    }
+  }
+
   function dismiss() {
     conversation.dismiss();
     tell("I’ll be here.");
@@ -77,20 +97,20 @@ export function createDialogue(conversation, map, {refresh, entered}) {
     return `You were teaching me “${prompt.question.words}”. You can edit the meaning before review.`;
   }
 
-  async function act(action, text, source, lookup) {
+  async function act(action, text, source, options = {}) {
     if (!data || !$("connection").hidden || map.burning || (action !== "enter" && (!data.you || data.over))) return;
     if (action === "undo" && !conversation.canUndo(data.last)) return;
     const fromButton = document.activeElement?.matches("button:focus-visible");
-    const request = conversation.begin(action, text, source);
+    const request = conversation.begin(action, text, source, options);
     if (!request) return;
     pending();
     if (!map.near) map.look(true);
     const reply = await post(action, request.text, request.extra);
     if (!conversation.receive(request, reply)) return;
     if (fromButton && document.activeElement === document.body) $("line").focus({preventScroll:true});
-    if (reply.lookup && lookup) {
+    if (reply.lookup && options.lookup) {
       panel();
-      return map.findPlace(lookup);
+      return map.findPlace(options.lookup);
     }
     if (reply.failed) {
       tell(reply.reply);
@@ -117,18 +137,27 @@ export function createDialogue(conversation, map, {refresh, entered}) {
       tell(draftLine(prompt));
     } else {
       // A cast gets its flower with the settled effect, never twice.
-      tell(reply.reply || "", reply.issue ? null : reply.sprig);
-      if (reply.reading && reply.sprig) sound?.spell(reply.sprig, true);
+      tell(reply.reply || "", reply.issue ? null : reply.sprig, reply.arrival, reply.warning);
     }
     panel();
+    // A borrowed reading starts at the words, before any action. Leave
+    // keyboard focus in place when the player asked by typing.
+    if (action === "preview" && prompt.mode === "preview" && map.near &&
+        !document.querySelector("dialog[open]")) $("line").focus({preventScroll:true});
     if (action === "name") { $("text").blur(); sound?.chime(); }
-    if (reply.learned) celebrate(reply.sprig);
+    if (reply.learned) celebrate(reply.sprig, !!reply.issue);
     if (action === "listen") describedFire = mine()?.fire;
     await refresh();
   }
 
   // A held Enter must not submit the next turn when the spirit replies.
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !e.repeat && !e.isComposing && !e.defaultPrevented &&
+        map.near && !document.querySelector("dialog[open]") && escape()) {
+      e.preventDefault();
+      $("text").focus();
+      return;
+    }
     if (e.key !== "Enter" || e.isComposing) return;
     if (e.repeat) e.preventDefault();
     else if (e.target === $("text")) {
@@ -149,6 +178,10 @@ export function createDialogue(conversation, map, {refresh, entered}) {
     }
     const {action, text, source} = command;
     if (text && [...text].length > 200) {
+      if (conversation.prompt.mode === "confirm") {
+        conversation.edit();
+        panel();
+      }
       tell("Please shorten that to 200 characters or fewer.");
       return;
     }
@@ -164,36 +197,45 @@ export function createDialogue(conversation, map, {refresh, entered}) {
       $("text").focus();
       return;
     }
-    if (action === "find") return act("say", conversation.prompt.value, "lookup", text);
+    if (action === "find") return act("say", conversation.prompt.value, "lookup", {lookup:text});
     return act(action, text, source);
   };
 
   function greet(again = false) {
     const c = mine();
-    if (again) {
-      tell(`Welcome back to ${c.title}. ${homecoming(c)}`);
-      describedFire = c.fire;
+    if (conversation.resumeLesson(data.mark, loadLesson(data.mark))) {
+      tell(draftLine(conversation.prompt));
     } else {
-      const need = c.fire ? "" : " It’s cold tonight. A hearth would warm us both.";
-      tell(`${c.look}${need} What shall we do?`);
+      const memory = data.arrival_memory;
+      const welcome = again ? `Welcome back to ${c.title}. ${homecoming(c)}` : "";
+      if (memory?.words && memory.mark === c.mark && memory.change) {
+        const note = again && memory.woven || `${memory.change} I remember the words they used.`;
+        tell(again ? `${welcome} ${note}` : `${note} ${memory.conditions ?? c.look}`, null, memory.trace);
+        if (map.near) rememberSpell(memory.sprig, memory.trace.slice(memory.trace.indexOf(":")+1));
+      } else if (again) {
+        tell(welcome);
+      } else {
+        const need = c.fire ? "" : "A fire would warm us both.\n";
+        tell(`${c.look.replace(". ", ".\n")}\n${need}What shall we do?`);
+      }
+      if (again || arrivalTrace) describedFire = c.fire;
     }
-    if (conversation.resumeLesson(data.mark, loadLesson(data.mark))) tell(draftLine(conversation.prompt));
     panel(); map.look(true);
   }
 
-  function update(was) {
+  function update(was, finished) {
     const c = mine(), prior = was?.clearings.find(o => o.name === data.you);
     const {mode} = conversation.prompt;
+    conversation.forgetStaleAttribution(data.arrival_memory?.trace);
     $("job").textContent = fireLine(c, conversation.prompt);
     updateInput();
-    const finished = conversation.complete(data.receipt || data.last, data.last);
     if (finished) {
       tell(finished.line, finished.sprig);
       if (finished.spell) {
         const name = document.createElement("strong");
         name.textContent = (finished.learned ? "I learned " : "") + `“${finished.spell}”`;
         $("line").prepend(name);
-        if (!finished.learned) sound?.spell(finished.sprig);
+        sound?.spell(finished.sprig);
       }
       panel();
       return;
@@ -212,6 +254,10 @@ export function createDialogue(conversation, map, {refresh, entered}) {
     } else if (changed && prior.fire && prior.fed === c.fed &&
         (describedFire === prior.fire || $("line").textContent === was.last?.line || $("line").textContent.endsWith(prior.look))) {
       tell(c.fire === "cold" ? "The ashes are cold. I’ll curl up here awhile." : c.look);
+    } else if (arrivalTrace && arrivalTrace !== data.arrival_memory?.trace) {
+      // A withdrawal or undo can erase the trace while we're still here.
+      // Never introduce a second memory on a background poll.
+      tell(c.look);
     }
     if (changed || newTurn || was.last?.undoable !== data.last?.undoable) panel();
   }

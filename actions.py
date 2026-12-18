@@ -1,6 +1,6 @@
 """Preview and apply the same rules to a single clearing."""
 import time
-from world import BUILDABLE, SKY, CannotTend, Change, fire, lit, logs, tend
+from world import BUILDABLE, SKY, CannotTend, Change, fire, fire_hazards, lit, logs, tend
 
 
 def _perform(clearing, steps, now, effects):
@@ -69,6 +69,11 @@ def apply(issue, before):
         if effects is not None:
             issue["blocked_step"] = len(effects) + 1
         raise
+    # Another turn can land between review and execution. Check the whole
+    # draft before recording effects, even for a newly taught first trial.
+    reviewed = issue.pop("reviewed_fuel", None)
+    if reviewed is not None and fire_hazards(after, now) != reviewed:
+        raise CannotTend("The clearing changed. Ask me again before we light the fire.")
     if effects is not None:
         issue["step_changes"] = effects
     if performed: issue["performed"] = performed

@@ -9,8 +9,12 @@ from unittest.mock import patch
 
 import chronicle
 import game
+from language import describe
 from research.common.forest import founder, trial
 from world import World
+
+WORDS = "hearthside gathering"
+MEANING = "put stones round the fire, then build a bench"
 
 
 def replay():
@@ -20,21 +24,45 @@ def replay():
         for r in csv.DictReader(f):
             if r["run"] == "C1" and int(r["turn"]) <= 12:
                 move = dict(actor=int(r["actor"]), move=r["move"], text=r["text"])
-                if r["move"] == "invent":
-                    move["sequence"] = r["draft"]
+                # C1 named just the last two actions. Today's draft includes all four.
+                if r["turn"] == "5":
+                    assert r["home"] == "Vale" and r["move"] == "invent"
+                    assert r["text"] == WORDS and r["draft"] == MEANING
+                    move.update(move="say", text=f"{WORDS} means {MEANING}")
+                elif r["turn"] == "6":
+                    assert r["home"] == "Vale" and r["move"] == "confirm"
+                    assert r["meaning"] == MEANING and r["learned"] == "1"
+                    move["move"] = "save"
                 yield move
 
 
 def forest(root, commands):
     rows = trial(root, "T", chain(replay(), commands), arrivals={6:"Vale", 12:"Brook", 18:"Dale"})
-    opening = next(rows)
-    for _ in range(18):
+    next(rows)
+    for _ in range(6):
+        next(rows)  # Founder
+    vale = [next(rows)["event"] for _ in range(4)]
+    stones, bench = vale[-2:]
+    assert all(e["home"] == "Vale" and e["outcome"] == "changed" for e in (stones, bench))
+    assert describe(stones["steps"] + bench["steps"]) == MEANING
+
+    before = len(game.WORLD.issues)
+    review = next(rows)["reply"]
+    assert review["confirm"] and review["definition"] == MEANING
+    assert not chronicle.lessons(game.WORLD)
+    saved = next(rows)["event"]
+    assert saved["learned"] and len(game.WORLD.issues) == before
+    assert len(chronicle.lessons(game.WORLD)) == 1
+
+    for _ in range(6):
         opening = next(rows)
     event = opening["event"]
     book = game.book("Brook")
     page = book["pages"][0]
     memory = game.forest("Dale", find="Brook")["memory"]
     lesson, = chronicle.lessons(game.WORLD)
+    assert lesson["revision"] == saved["revision"]
+    assert lesson["words"] == WORDS and lesson["meaning"] == MEANING
     assert event["used"] == [lesson["revision"]] and event["outcome"] == "changed"
     assert set(event["after"]) - set(event["before"]) == {"stones"}
     assert page["words"] == memory["words"] == lesson["words"]

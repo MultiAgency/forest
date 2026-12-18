@@ -28,6 +28,34 @@ A preview exposes ordered `steps` with just `tool` and `thing` for inspection.
 The caller submits the words and the reviewed `reading`. The server reinterprets
 the words and checks that reading before acting. Clients never submit executable steps.
 
+## Reviewing a new lesson
+
+[Dialogue.teach](../game.py) keeps the clauses to teach in `Lesson.body` and the
+actions they resolve to today in `Lesson.steps`. It gets the learned phrases from
+the reading’s `used` list, excluding the form being defined. When a definition
+uses “moonlichen”, the review adds *This follows changes to “moonlichen”.*
+Writing out the same actions gives the same first effect without calling that
+spell. The current plain review goes straight to “Shall I remember?” Both
+definitions enter the shared grammar on approval. Each can receive a correction
+of its own.
+
+`Dialogue.preview`, `Dialogue.teach` and direct requests share
+`forecast()`. The spirit tries the whole request on a copy using `actions.resolve`.
+If every step succeeds, `fire_hazards` checks what a lit fire would catch.
+When a direct cast risks the forest, the caller gets a preview with
+`forest_warning()` naming the fuel. The next cast must match that reading.
+Players and agents get the same review. Only an in-process study replay sets
+`Dialogue.scripted` to cast without it, so recorded runs keep their outcomes.
+The worker checks the fuel again, even for a direct cast that looked safe.
+The [controls](../web/controls.mjs) use `forest_loss` to make the spirit
+hesitate while leaving the choice open.
+
+`Question.review` puts the warning before any notice and the lesson prompt.
+The server rebuilds the review on approval. The proposal covers the prompt,
+steps, request context, fuel at risk and relevant lesson revisions. A correction
+to a woven phrase can require fresh approval even if its steps later change back.
+An unrelated correction leaves the plain proposal valid.
+
 ## Learning a color pattern
 
 A visitor can try a familiar color followed by one word of their choosing.
@@ -67,13 +95,19 @@ elsewhere cannot take this path. Confirmation still checks the complete reading.
 
 ## When a routine feels familiar
 
-The spirit can notice the same unnamed sequence on its third occasion in the
-current forest. The steps must be effective ordinary actions, spoken together
-or in two nearby turns at the same clearing. Use the same public wording as
-the naming review. Different clearings count separately. At one clearing,
-wait at least the first cooling interval (two minutes) between repetitions.
-The observation replaces the usual extra hint on the receipt. It creates
-no draft, publishes no words and supplies no place names.
+On the third occasion in this forest, the spirit can notice an unnamed routine.
+`_routine()` compares effective ordinary actions spoken together or in two
+nearby turns at the same clearing. Different clearings count separately.
+At one clearing, repetitions must be at least two minutes apart to count.
+The observation replaces the usual hint on the receipt. It creates no draft
+and supplies no name.
+
+Players can name a demonstration on the first occasion. `recent_sequence()`
+can span many uninterrupted turns here, each less than two minutes after
+the previous one. It works backward from the latest change, keeping as many
+whole, effective clauses as fit in 200 characters, then restores their order.
+“Call that” can name a single change. An unfamiliar word alone needs a
+sequence. Approval shares the reviewed steps without repeating them.
 
 ## What the Living Chronicle remembers
 
@@ -134,6 +168,8 @@ The [HTML](../web/index.html) holds the page structure and [game.css](../web/gam
 - [Dialogue](../web/dialogue.mjs) connects the model to [controls](../web/controls.mjs) and the
   [session](../web/session.mjs). The [map](../web/map.mjs), [book](../web/book.mjs) and [news](../web/news.mjs)
   all use the same preview path. A late reply from a superseded request is ignored.
+  With `?review=visual`, `Question.demonstration` supplies a private preview
+  only for a standalone lesson made entirely of lichen or sky actions.
 - [The clearing](../web/clearing.mjs) coordinates the drawing, [effects](../web/effects.mjs)
   and [sound](../web/sound.mjs). Rendering never submits a turn.
 
@@ -155,8 +191,10 @@ which fires are lit, which clearing matches a name and how much wood remains. Th
 stable internal place name to seed the landscape and lichen. Renaming the sign preserves both.
 
 The [PixiJS stage](../web/grove.mjs) draws [procedural textures](../web/procedural.mjs) and animates
-[the spirit and hearth](../web/watercolor.mjs). A shared lesson can grow a filament without
-interrupting a trip to the woodpile. The threads intertwine when the latest turn used a woven phrase and changed the clearing.
+[the spirit and hearth](../web/watercolor.mjs). It tracks changes in device pixel ratio
+even at a fixed CSS size, capping the drawing resolution at 2×.
+A shared lesson can grow a filament without interrupting a trip to the woodpile.
+The threads intertwine when the latest turn used a woven phrase and changed the clearing.
 The [SVG drawing](../web/art.mjs) appears while PixiJS loads and takes over if WebGL fails.
 Both renderers share the same model, spirit shape, touch positions and tending path.
 The map, weather overlay and Chronicle illustrations remain vector art.
@@ -190,11 +228,9 @@ only visible places from the cached map, recomputes fire stages and counts, and
 uses the lesson history loaded at startup. A clearing write or regrowth invalidates
 the map. Confirmation replaces the in-memory history with the journaled edition.
 
-A naming draft keeps the public words of effective clauses. Repeated actions
-count separately when both change the clearing. A stale draft needs manual review.
-An explicit “call that” can name one change. Guessing a name from an unfamiliar
-word still requires a sequence. A review of a demonstration is bound to the
-observed turn and can only save the lesson.
+When [naming recent steps](#when-a-routine-feels-familiar), the draft keeps
+each effective clause in its public wording. Repeated actions count separately
+when both change the clearing. A review is bound to the observed turn.
 Confirmation links the new lesson to the expressions in the reviewed definition.
 An ambiguous mixed turn never earns direct credit for its whole effect.
 
@@ -209,6 +245,23 @@ can show a witnessed change there for a fixed expression whose revisions
 are still current. A pattern such as “make a cozy …” can match many objects.
 The book groups its casts under the latest local example. The map omits
 patterns so one example cannot stand in for every variation.
+
+For `arrival_memory`, `place_memory(..., enduring=True)` follows local changes
+backward to find a surviving trace of a direct cast. Rebuilding a bench
+cannot restore credit to the spell that built the old one. Only the map
+lookup can fall back to a purely historical use.
+
+The memory includes the spell’s `words`, `sprig` and `trace`. On a first visit,
+the greeting describes the change without naming the spell. Asking “What
+words did they use?” reveals the phrase with the same sprig.
+
+The spirit usually favors a still-lit hearth. On return, the
+[session](../web/session.mjs) sends the previous visit’s turn ID as `after`.
+A newer cast with a surviving trace takes priority if its recorded
+dependencies include a spell taught here by the previous visit. The greeting
+then uses `arrival_memory.woven` to name both spells. “What changed?” uses
+the same `after` to recount the latest local change, even if it came from
+a different action.
 
 The spirit describes the clearing and teaching controls offer basic actions.
 Players supply spell names.

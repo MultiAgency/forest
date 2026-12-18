@@ -52,7 +52,7 @@ def act(move, prev, home=HOME):
         body["reading"] = prev.get("reading")
     if op == "say" and text in (prev.get("action"), prev.get("words")):
         body["hearth"] = prev.get("hearth")
-    reply = game.Dialogue(home, agent=True).respond(op, body)
+    reply = game.Dialogue(home, agent=True, scripted=True).respond(op, body)
     game.PENDING.join()
     if "issue" in reply:
         turn = game.WORLD.issues[-1]

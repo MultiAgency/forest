@@ -43,9 +43,31 @@ async function check(browser) {
       assert.equal(await page.inputValue("#text"),"tend the fire");
       await page.fill("#text","");
       assert(quiet.equals(await shot()),"Recognition permanently changed the clearing");
+    } else {
+      await toggle("SVG");
+      await toggle("PixiJS");
     }
   }
+  // Chromium refreshes resolution media queries on a viewport change. Vary
+  // the outer margin by a pixel while the clearing stays sized by height.
+  await page.setViewportSize({width:1100,height:540});
+  const session=await page.context().newCDPSession(page);
+  const original=await canvas.elementHandle();
+  const size=await canvas.evaluate(n=>[n.clientWidth,n.clientHeight]);
+  for (const deviceScaleFactor of [1,2,3,1]) {
+    await session.send("Emulation.setDeviceMetricsOverride",{
+      width:1100+deviceScaleFactor,height:540,mobile:false,deviceScaleFactor
+    });
+    await page.waitForFunction(({el,dpr})=>{
+      const scale=Math.min(2,dpr);
+      return devicePixelRatio===dpr && el.isConnected && el.clientWidth>0 && el.clientHeight>0 &&
+        el.width===Math.round(el.clientWidth*scale) && el.height===Math.round(el.clientHeight*scale);
+    },{el:original,dpr:deviceScaleFactor});
+    assert.deepEqual(await canvas.evaluate(n=>[n.clientWidth,n.clientHeight]),size);
+  }
+  await session.detach();
   await page.setViewportSize({width:390,height:844});
+  assert(first.equals(await shot()),"Returning to 1× changed the clearing");
   const stages=new Set();
   for(const stage of ["Cold","Embers","Blazing","Burning"]) {
     await page.getByText(stage,{exact:true}).click();

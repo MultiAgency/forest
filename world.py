@@ -5,14 +5,14 @@ from contextlib import contextmanager
 
 # name and what you see
 TERRAIN = {
-    "pines": ("pine clearing", "Old pines stand all round, tall and quiet."),
-    "birch": ("birch clearing", "Soft moss, and pale birches leaning in to listen."),
-    "meadow": ("meadow", "Open ground under a great many stars."),
-    "river": ("river clearing", "The river runs past, cold and loud."),
-    "barn": ("old barn", "A tumbledown barn, leaning but still up."),
-    "ridge": ("ridge", "Bare rock and a big sky. You can see the whole forest from here."),
+    "pines": ("pine clearing", "The old pines are still."),
+    "birch": ("birch clearing", "Pale birches lean in to listen."),
+    "meadow": ("meadow", "The stars come low over the meadow."),
+    "river": ("river clearing", "The river runs cold and loud."),
+    "barn": ("old barn", "Moonlight slips through the boards."),
+    "ridge": ("ridge", "Bare rock. The whole forest below us."),
 }
-WILD = {"brush": "Dry brush has grown up everywhere.", "branches": "Low branches lean in close, heavy with resin.", "hay": "The barn is still half full of last year's hay."}  # what any fire catches
+WILD = {"brush": "Dry brush rustles underfoot.", "branches": "Low branches drip resin.", "hay": "Last year’s hay fills half the barn."}
 CAUGHT = {"brush": "The dry brush went up.", "branches": "The resin in those low branches went up.", "hay": "The hay went up."}
 FURTHER_IN = {"pines": (1, "branches"), "barn": (2, "hay")}  # what else grows there, from which stretch of the forest on
 ORDER = list(TERRAIN)
@@ -29,13 +29,18 @@ ECOLOGY = {
 }
 
 
-def ecology(c, now):
+def ecology(c, now=None):
     offer, need, purpose, _ = ECOLOGY[c["terrain"]]
-    season = int(now // SEASON)
+    season = int((time.time() if now is None else now) // SEASON)
     gift = c.get("delivery", {})
     source = gift.get("source") if gift.get("season") == season else None
-    line = f"We have {offer}. " + (f"{source} supplied {need} this season." if source
-                                   else f"Bring {need} to {purpose}.")
+    if source:
+        request = f"{source} supplied {need} this season."
+    elif need == "flowers":
+        request = "Bring flowers from a meadow this season to mark the path."
+    else:
+        request = f"Bring {need} to {purpose}."
+    line = f"We have {offer}. {request}"
     return dict(offer=offer, need=need, purpose=purpose, supplied_by=source, renews=(season+1)*SEASON, line=line)
 FURTHER = ["far", "little", "high", "low", "quiet"]  # each new stretch of forest names its clearings with the next of these
 COLUMNS = 2
@@ -175,6 +180,10 @@ def tend(clearing, step, now):
     return True
 
 def catches(things): return [t for t in things if t in WILD]
+
+def fire_hazards(clearing, now):
+    """Wild growth a lit fire would catch after all steps have resolved."""
+    return catches(clearing["things"]) if lit(clearing, now) else []
 
 def sign_line(sign):
     return f'The sign points to {sign["to"]}.' if "to" in sign else "Someone left a sign."
@@ -478,8 +487,7 @@ class World:
             issue.update(status="merged", before=before["things"], after=built["things"],
                          hearth_before=snapshot(before), hearth_after=snapshot(built))
             now = time.time()
-            fuel = catches(built["things"])
-            if fuel and lit(built, now):
+            if fuel := fire_hazards(built, now):
                 every = self.clearings()
                 issue.update(caught=CAUGHT[fuel[0]], stood=now - every[0]["since"],
                              places=len(every), fires=sum(lit(c, now) for c in every))

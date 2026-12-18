@@ -29,15 +29,29 @@ export function saveLesson(mark, draft) {
 
 export let here = inTab() || recall("spark-here") || "";
 export let seen = recall("spark-seen-"+here) || 0;
+// Keep the previous visit fixed for follow-up questions. A restored tab or
+// background refresh must not consume a return before the visitor can ask.
+let after = recall("spark-visit-"+here);
 export let data = null;
 export const mine = () => data?.clearings.find(c => c.name === data.you);
-export function accept(next) { data = next; }
+function noteVisit(turn) {
+  if (!here || here !== data?.mark || data.over || ["open","building"].includes(turn?.status)) return;
+  const key = "spark-visit-"+here;
+  const previous = recall(key);
+  if (previous === null || turn?.id > previous) remember(key, turn?.id ?? 0);
+}
+export function accept(next) {
+  const first = next.mark !== data?.mark && after === null;
+  data = next;
+  if (first || next.receipt) noteVisit(next.receipt ?? next.last);
+}
 export function discover(id = seen) {
   seen = id;
   remember("spark-seen-"+here, seen);
 }
 export function arrive(mark) {
   here = mark;
+  after = recall("spark-visit-"+mark);
   // Zero marks a visit even when there has never been an echo.
   const previous = recall("spark-seen-"+mark);
   seen = previous || 0;
@@ -49,6 +63,7 @@ export function arrive(mark) {
 
 export async function snapshot({focus, find, issue}) {
   const params = new URLSearchParams({at:here, since:seen});
+  if (Number.isSafeInteger(after)) params.set("after", after);
   if (issue) params.set("issue",issue);
   if (find) params.set("find", find);
   else if (focus) {
@@ -66,9 +81,14 @@ export async function snapshot({focus, find, issue}) {
 
 export async function post(action, text = "", extra = {}) {
   const at = here;
+  noteVisit(data?.last);
   try {
     const body = {at, text, ...extra};
-    if (action === "say") body.observed = data?.last?.id ?? 0;
+    if (action === "say" || action === "command") {
+      body.observed = data?.last?.id ?? 0;
+      body.arrival = data?.arrival_memory?.trace ?? "";
+      if (Number.isSafeInteger(after)) body.after = after;
+    }
     if (["say","teach","invent","confirm"].includes(action) && new URLSearchParams(location.search).get("review") === "visual") {
       body.visual = true;
     }
@@ -80,6 +100,10 @@ export async function post(action, text = "", extra = {}) {
     if (!response.ok) return {failed:true, reply:result.reply || "I couldn't do that."};
     if (action === "enter" && result.mark || action === "book" && result.pages) return result;
     if (typeof result.reply !== "string") throw Error();
+    // A newer poll can reach the tab before an earlier answer arrives.
+    if (result.arrival && result.arrival !== data?.arrival_memory?.trace) {
+      return {reply:"The clearing has changed. Ask me again."};
+    }
     if ((action === "enter" && !result.missing) || (action === "name" && !result.title)) return {...result, failed:true};
     return result;
   } catch {

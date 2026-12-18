@@ -5,7 +5,7 @@ RUN python scripts/prepare_pixi.py
 
 FROM python:3.12-slim AS kernel
 RUN apt-get update && apt-get install -y --no-install-recommends git make ca-certificates \
-    && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir uv
+    && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir uv==0.13.17
 # Bonfires Memory Kernel v2.4.0, pinned to the commit behind the release tag.
 # The build extra includes the matching pyfcg bridge.
 RUN uv pip install --system --no-cache \

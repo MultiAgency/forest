@@ -1,5 +1,5 @@
 import { $, motionPreference } from "./dom.mjs";
-import { clearingModel, memoryModel, carryPose, freshFire, hasFlames } from "./clearing-model.mjs";
+import { added, clearingModel, memoryModel, carryPose, freshFire, hasFlames } from "./clearing-model.mjs";
 import { scene } from "./art.mjs";
 import { sound } from "./sound.mjs";
 
@@ -10,8 +10,10 @@ const vector = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 vector.setAttribute("viewBox", "0 0 390 480");
 vector.setAttribute("preserveAspectRatio", "xMidYMax slice");
 vector.setAttribute("aria-hidden", "true");
-const cues = {near:true, reduced:motionPreference.matches, familiar:false, learning:false, mood:""};
+const cues = {near:true, reduced:motionPreference.matches, familiar:false, learning:false, mood:"",
+              hesitating:false, tuck:0, filamentScale:1};
 let grove, loading, painted = true, drawing, displayed, signature, tripFrame;
+let previewingSky = false;
 
 function fallback(error) {
   const failed = grove;
@@ -46,10 +48,39 @@ function refresh() {
   } catch (error) { fallback(error); }
 }
 
+// One easing curve gathers the tips, folds the rosette and quiets its halo.
+// Reversals and renderer changes keep the current pose.
+let filamentFrame;
+function moveFilaments() {
+  cancelAnimationFrame(filamentFrame);
+  const from = cues.tuck, tucked = cues.hesitating;
+  const to = tucked ? 1 : 0, duration = tucked ? 240 : 360;
+  const start = performance.now();
+  function step(now) {
+    const u = cues.reduced || from === to ? 1 : Math.min(1, Math.max(0, (now-start)/duration));
+    const ease = tucked ? u*u*(3-2*u) : 1-(1-u)**3;
+    cues.tuck = u === 1 ? to : from+(to-from)*ease;
+    cues.filamentScale = 1 - .25*cues.tuck;
+    view.style.setProperty("--tuck", cues.tuck);
+    view.style.setProperty("--filament-scale", cues.filamentScale);
+    if (u < 1) filamentFrame = requestAnimationFrame(step);
+  }
+  step(start);
+}
+
 export function spiritCue(change) {
   if (Object.keys(change).every(key => cues[key] === change[key])) return;
+  const wasHesitating = cues.hesitating;
   Object.assign(cues, change);
-  for (const key of ["familiar","learning"]) view.classList.toggle(key, !!cues[key]);
+  // A fast follow-up can arrive while the last lesson or echo is still glowing.
+  if (cues.hesitating) {
+    cues.learning = false;
+    cues.wake = cues.echo = null;
+    view.querySelector(".waking")?.classList.remove("waking");
+    view.querySelector(".echo")?.remove();
+  }
+  if (wasHesitating !== cues.hesitating) moveFilaments();
+  for (const key of ["familiar","learning","hesitating"]) view.classList.toggle(key, !!cues[key]);
   view.dataset.mood = cues.mood;
   refresh();
 }
@@ -63,42 +94,40 @@ export function showClearing(near) {
 document.addEventListener("visibilitychange", refresh);
 motionPreference.addEventListener("change", () => {
   cues.reduced = motionPreference.matches;
+  if (cues.reduced) moveFilaments();
   refresh();
 });
 
-// Both renderers crop the sides on tall screens. Keep the whole board in view.
-let boardShift = 0;
-function placeBoard() {
-  const w=view.clientWidth, h=view.clientHeight, scale=Math.max(w/390,h/480);
-  if (!scale) return 0;
-  const center=w/2+(84-195)*scale;
-  const left=Math.max(66*scale,center);
+// Fit the full width of the camp. On tall screens only the distant
+// landscape zooms to fill the extra sky above the bottom-aligned stage.
+function frameClearing() {
+  const scale=view.clientWidth/390;
+  if (!scale) return;
+  const height=Math.max(480,view.clientHeight/scale);
+  const box=`0 ${480-height} 390 ${height}`;
+  vector.setAttribute("viewBox",box);
+  vector.style.setProperty("--landscape-scale",height/480);
   const board=$("board");
-  board.style.left=left+"px";
+  board.style.left=84*scale+"px";
   board.style.bottom=141*scale+"px";
   board.style.width=120*scale+"px";
   board.style.height=Math.max(44,36*scale)+"px";
-  return (left-center)/scale;
 }
-new ResizeObserver(() => {
-  if (drawing?.things.includes("sign") && placeBoard() !== boardShift) draw(drawing);
-}).observe($("view"));
+new ResizeObserver(frameClearing).observe(view);
 
-function draw(c, was) {
+function draw(c, was, opening) {
   drawing = c;
   const active = painted && grove;
   $("view").classList.toggle("pixi", !!active);
   document.body.classList.toggle("painted", !!active);
   if (!c) { view.replaceChildren(); refresh(); return; }
-  boardShift=c.things.includes("sign") ? placeBoard() : 0;
-  if (boardShift) c={...c,boardShift};
   const sheet = active ? grove.canvas : vector;
   if (active) {
-    try { grove.paint(c, was); }
+    try { grove.paint(c, was, opening); }
     catch (error) { fallback(error); return; }
     vector.replaceChildren();
   } else {
-    vector.innerHTML = scene(c, was);
+    vector.innerHTML = scene(c, was, opening);
     if (cues.carry) {
       vector.insertAdjacentHTML("beforeend", `<g id="carried">
         <rect x="-21" y="16" width="42" height="16" rx="6" fill="#945933" stroke="#412918" stroke-width="2"/>
@@ -113,6 +142,11 @@ function draw(c, was) {
   refresh();
 }
 
+// A returning visitor sees the remembered spell open over what it made.
+export function rememberSpell(spell, thing) {
+  if (spell && displayed && !cues.carry) draw(displayed, undefined, {spell, things:[thing]});
+}
+
 function moveLog(pose) {
   cues.carry = pose;
   if (painted && grove) return; // The ticker samples the same pose.
@@ -121,10 +155,18 @@ function moveLog(pose) {
   $("carried").style.transform = at(pose.log) + ` rotate(${pose.tilt}rad)`;
 }
 
-export function renderClearing(data, near, prompt) {
+// A spell names the sprig of the cast that produced this snapshot, if any.
+export function renderClearing(data, near, prompt, spell) {
   if (!loading) load();
   const c = clearingModel(data, prompt);
   const memory = memoryModel(data);
+  // Even an identical drawing can enter or leave a private review. Fade
+  // shared weather changes only, never the return to the live sky.
+  const weather = $("weather");
+  const demo = prompt?.demonstration;
+  const privateSky = demo?.mist != null || demo?.aurora != null;
+  weather.classList.toggle("fade", !previewingSky && !privateSky);
+  previewingSky = privateSky;
   const key = JSON.stringify(c);
   if (signature === key) {
     spiritCue(memory);
@@ -137,8 +179,8 @@ export function renderClearing(data, near, prompt) {
   cancelAnimationFrame(tripFrame);
   cues.carry = null;
   view.classList.remove("carrying");
-  $("weather").classList.toggle("misty", !!c?.mist);
-  $("weather").classList.toggle("northern", !!c?.aurora);
+  weather.classList.toggle("misty", !!c?.mist);
+  weather.classList.toggle("northern", !!c?.aurora);
   view.dataset.fire = c?.fire || "";
   view.dataset.lichen = c?.lichen === "green" ? "" : c?.lichen || "";
   view.classList.toggle("with-kettle", !!c?.things.includes("kettle"));
@@ -155,9 +197,9 @@ export function renderClearing(data, near, prompt) {
   function finish() {
     cues.carry = null;
     view.classList.remove("carrying");
-    const waking = fresh && was.fire === "cold" && hasFlames(c);
+    const waking = fresh && was.fire === "cold" && hasFlames(c) && !cues.hesitating;
     cues.wake = waking && !cues.reduced ? performance.now() : null;
-    draw(c, active ? was : undefined);
+    draw(c, active ? was : undefined, active && spell ? {spell, things:added(c, was)} : undefined);
     if (feed && !document.hidden) sound?.land();
     if (waking) {
       $("spirit")?.classList.add("waking");

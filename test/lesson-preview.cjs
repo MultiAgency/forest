@@ -4,8 +4,14 @@ const assert = require("node:assert/strict");
 const [url, out] = process.argv.slice(2);
 assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url));
 
-const {ready, speak} = require("./browser.cjs");
+const {ready, speak, submit} = require("./browser.cjs");
 const click = (p, name) => p.getByRole("button", {name, exact:true}).click();
+
+async function waitForCopper(p) {
+  const session = await p.evaluateHandle(() => import("/session.mjs"));
+  await p.waitForFunction(s => s.mine()?.lichen === "copper", session);
+  await session.dispose();
+}
 
 async function compare(browser) {
   const errors = [];
@@ -43,7 +49,7 @@ async function compare(browser) {
   await speak(other,"No","say");
   await speak(other,"wear copper","say");
   await other.waitForSelector("#scene[data-lichen=copper]");
-  await p.waitForFunction(async () => (await import("/session.mjs")).mine().lichen === "copper");
+  await waitForCopper(p);
   assert.equal(await p.locator("#scene").getAttribute("data-lichen"), "silver");
   await speak(p,"Edit","teach");
   await p.waitForSelector("#scene[data-lichen=copper]");
@@ -74,7 +80,8 @@ async function compare(browser) {
       return start.apply(this,args);
     };
   });
-  await speak(p,"Yes","say");
+  await click(p, "Share");
+  await ready(p, "say");
   await p.waitForSelector("#scene[data-lichen=copper]");
   const saved = await state();
   assert.deepEqual(saved.last, prior.last);
@@ -113,7 +120,8 @@ async function compare(browser) {
     assert.match(line, /Shall I remember the pattern and cast the spell now\?/);
     assert.doesNotMatch(await page.innerText("#job"), /yes|cast|pattern/i);
     assert.equal((await state()).last.id, turns);
-    await speak(page, page === p ? "No, thanks." : "Yes");
+    await click(page, page === p ? "No thanks" : "Share and cast");
+    await ready(page, "say");
   }
   assert.equal((await state()).last.id, turns + 1);
   assert((await state()).phrases.includes("green drift"));
@@ -130,28 +138,197 @@ async function compare(browser) {
 
   // A visitor changes the clearing during naming. Keep the original steps private
   // through a stale Yes and a reload, then save them without replaying either turn.
+  await speak(p, "clear the mist"); // Unchanged work ends the previous routine.
   await speak(p, "wear silver");
   await speak(p, "bring in the mist");
   await speak(p, "call that moonlichen", "confirm");
   await speak(other, "plant flowers");
   const interrupted = await state();
-  const again = await speak(p, "Yes", "confirm");
+  await click(p, "Share");
+  await ready(p, "confirm");
+  const again = await p.innerText("#line");
   assert.match(again, /clearing changed.*moonlichen.*silver.*mist/i);
   assert.doesNotMatch(again, /flowers/);
   assert(!(await state()).phrases.includes("moonlichen"));
   await p.reload();
   await ready(p, "teach");
+  assert.equal(await p.getByRole("button", {name:"Share", exact:true}).count(), 0);
   assert.equal(await p.inputValue("#text"), meaning);
   await speak(p, meaning, "confirm");
-  await speak(p, "Yes");
+  await click(p, "Share");
+  await ready(p, "say");
   const learned = await state();
   assert.equal(learned.last.id, interrupted.last.id);
   assert(learned.phrases.includes("moonlichen"));
+  await p.emulateMedia({reducedMotion:"no-preference"});
+  for (const painted of [true,false]) await handoff(p, other, state, painted);
   assert.deepEqual(errors, []);
 }
 
+// A normal-motion review must restore the actual sky on the first frame.
+// Check the rendered opacity as well as the model's color and weather flags.
+async function handoff(p, other, state, painted) {
+  await p.evaluate(async enabled => (await import("/clearing.mjs")).useWatercolor(enabled), painted);
+  const sheet = painted ? "#grove" : "svg";
+  await p.waitForSelector("#scene > "+sheet);
+  const name = painted ? "silverveil" : "moonfall";
+  const meaning = "wear silver, then bring in the mist";
+  const review = () => speak(p, name+" means "+meaning, "confirm");
+  const polls = /\/api\/forest\?.*\bissue=\d+/;
+  const check = async (color, mist) => {
+    assert.deepEqual(await p.evaluate(() => [
+      document.querySelector("#scene").dataset.lichen,
+      document.querySelector("#weather").classList.contains("misty"),
+      getComputedStyle(document.querySelector("#weather .fog")).opacity
+    ]), [color, mist, mist ? "1" : "0"]);
+    assert(await p.locator("#scene > "+sheet).isVisible());
+  };
+  await speak(other,"wear green, then clear the mist");
+  await p.waitForSelector('#scene[data-lichen=""] + #weather:not(.misty)');
+  await review();
+  await check("silver",true);
+  await speak(other,"wear copper");
+  await waitForCopper(p);
+  const shared = await state();
+  await check("silver",true);
+  await click(p,"No thanks");
+  await check("copper",false);
+  assert(await p.locator("#text").isEditable());
+  assert.deepEqual(await state(),shared);
+
+  // A lost poll ends the private drawing while the receipt is still pending.
+  // The retry must finish the original request without reapplying the preview.
+  if (painted) {
+    await review();
+    const issue = shared.last.id+1;
+    await p.route("**/api/confirm",route => route.fulfill({json:{issue,reply:"Watch."}}),{times:1});
+    const receipt = {id:issue,status:"refused",line:"I couldn't finish that."};
+    await p.route(polls,route => route.fulfill({json:{...shared,last:receipt,receipt}}),{times:1});
+    await p.route(polls,route => route.abort(),{times:1});
+    await submit(p,"Yes, try it");
+    await p.waitForSelector('#scene[data-lichen=copper]');
+    assert.equal(await p.getAttribute("#form","aria-busy"),"true");
+    await check("copper",false);
+    await ready(p,"say");
+    assert.equal(await p.innerText("#line"),receipt.line);
+    await check("copper",false);
+  }
+
+  await review();
+  await speak(p,"Edit","teach");
+  await check("copper",false);
+  assert.equal(await p.inputValue("#text"),meaning);
+  await speak(p,meaning,"confirm");
+  await click(p,"Share");
+  await ready(p,"say");
+  await check("copper",false);
+  assert.deepEqual((await state()).last,shared.last);
+
+  await speak(p, name+" glow means "+meaning, "confirm");
+  await check("silver",true);
+  // Return a pending receipt first, then hold the next real poll. Neither
+  // closing the prompt nor painting a pending snapshot may flash copper.
+  let release, first = true;
+  const hold = new Promise(resolve => { release = resolve; });
+  await p.route(polls, async route => {
+    if (first) {
+      first = false;
+      const id = Number(new URL(route.request().url()).searchParams.get("issue"));
+      const receipt = {id,status:"building",line:null};
+      return route.fulfill({json:{...shared,last:receipt,receipt}});
+    }
+    await hold;
+    await route.continue();
+  }, {times:2});
+  await p.evaluate(() => {
+    window.flashes = [];
+    function sample() {
+      const color = document.querySelector("#scene").dataset.lichen;
+      const fog = getComputedStyle(document.querySelector("#weather .fog")).opacity;
+      if (color !== "silver" || fog !== "1") window.flashes.push([color,fog]);
+      window.sampleFrame = requestAnimationFrame(sample);
+    }
+    sample();
+  });
+  let seen = 0;
+  const next = p.waitForRequest(r => polls.test(r.url()) && ++seen === 2);
+  try {
+    await submit(p,"Yes, try it");
+    await next;
+    await check("silver",true);
+    assert.equal(await p.getAttribute("#form","aria-busy"),"true");
+  } finally { release(); }
+  await ready(p,"say");
+  await check("silver",true);
+  assert.deepEqual(await p.evaluate(() => {
+    cancelAnimationFrame(window.sampleFrame);
+    return window.flashes;
+  }),[]);
+  assert.equal((await state()).last.id,shared.last.id+1);
+  await speak(other,"wear copper");
+  await p.waitForSelector("#scene[data-lichen=copper]");
+}
+
+async function nameRoutine(browser) {
+  const p = await browser.newPage({viewport:{width:375,height:667},hasTouch:true,reducedMotion:"reduce"});
+  p.setDefaultTimeout(15000);
+  await p.goto(url);
+  await ready(p, "enter");
+  await speak(p, "Birch Hollow", "create");
+  await click(p, "Create");
+  await ready(p, "say");
+  const at = await p.evaluate(()=>sessionStorage.getItem("spark-here"));
+  const state = async () => (await p.request.get(url+"/api/forest?at="+at)).json();
+  const draft = () => p.evaluate(()=>sessionStorage.getItem("spark-lesson-"+sessionStorage.getItem("spark-here")));
+  const steps = ["clear the brush", "build a fire pit", "gather wood", "add a log",
+                 "wear silver", "bring in the mist"];
+  for (const step of steps) await speak(p,step);
+  const before = await state();
+  assert.equal(before.sequence, steps.join(", then "));
+  const approvals = [];
+  p.on("request", r => {
+    if (r.url() === url+"/api/confirm") approvals.push(r.postDataJSON());
+  });
+  const share = p.getByRole("button",{name:"Share",exact:true});
+  const decline = p.getByRole("button",{name:"No thanks",exact:true});
+  const line = await speak(p, "Call that emberveil", "confirm");
+  assert(line.includes(before.sequence));
+  assert.equal(await p.getByRole("button",{name:"Share and cast"}).count(),0);
+  await decline.tap();
+  await ready(p, "say");
+  assert.equal(await draft(),null);
+  assert.deepEqual(await state(),before);
+  assert.equal(approvals.length,0);
+
+  await speak(p, "Call that emberveil", "confirm");
+  await share.tap();
+  await ready(p, "say");
+  const saved = await state();
+  assert.equal(approvals.length,1);
+  assert.equal(approvals[0].try_now,false);
+  assert.equal(approvals[0].question.memory,before.last.id);
+  assert.equal(approvals[0].definition,before.sequence);
+  assert.equal(saved.last.id,before.last.id);
+  assert(saved.phrases.includes("emberveil"));
+  assert.equal(await draft(),null);
+
+  await speak(p, "Call that mistveil", "confirm");
+  await p.fill("#text","Just the mist.");
+  assert(await share.isDisabled());
+  assert(await decline.isEnabled());
+  await p.press("#text","Enter");
+  await ready(p, "confirm");
+  assert.doesNotMatch(await p.innerText("#line"), /silver|log|brush/);
+  assert.equal(approvals.length,1);
+  await share.tap();
+  await ready(p, "say");
+  assert.equal(approvals[1].definition,"bring in the mist");
+  assert.equal((await state()).last.id,before.last.id);
+  await p.close();
+}
+
 (async () => {
-  const browser = await chromium.launch();
-  try { await compare(browser); }
+  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+  try { await compare(browser); await nameRoutine(browser); }
   finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

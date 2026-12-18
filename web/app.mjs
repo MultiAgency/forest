@@ -61,6 +61,10 @@ async function refresh(find = "") {
     const now = await request;
     if (request !== active) return;
     if (!now) {
+      if (conversation.castingPreview) {
+        conversation.clearCastingPreview();
+        renderClearing(data, map.near);
+      }
       failures++;
       if (!data || failures >= 2) {
         $("connection").hidden = false;
@@ -88,10 +92,17 @@ async function render(now, was) {
   else board.removeAttribute("aria-label");
   $("folio").hidden = !now.you;
   if (book.open && (was?.over?.score !== now.over?.score || !now.you)) book.close();
-  if (!now.over) renderClearing(now, map.near, conversation.prompt);
-
   const ending = now.over;
   const changed = !!now.over !== !!was?.over;
+  const staying = !ending && now.you && !arrival && now.mark === was?.mark;
+  // Settle the turn before painting, so a refused or superseded cast cannot
+  // cover the shared snapshot that tells us its outcome.
+  const receipt = now.receipt || now.last;
+  const finished = staying && conversation.complete(receipt, now.last);
+  // Color the arrival only when the cast is still the latest change here.
+  const spell = finished?.sprig && now.last?.id === receipt.id ? finished.sprig : undefined;
+  const drawing = conversation.castingPreview || conversation.prompt;
+  if (!ending || drawing.demonstration) renderClearing(now, map.near, staying ? drawing : undefined, spell);
   if (ending && (arrival || changed)) {
     map.resetLookup();
     conversation.reset(true);
@@ -102,17 +113,17 @@ async function render(now, was) {
   }
   map.render();
   if (!ending && now.you) {
-    if (arrival || !was?.you) {
+    if (!staying) {
       conversation.reset();
       dialogue.greet(arrival?.returning ?? true);
-    } else dialogue.update(was);
+    } else dialogue.update(was, finished);
   } else if (!ending && (arrival || !was || was.you || changed)) {
     conversation.reset(true);
     dialogue.panel();
     map.look(true);
     dialogue.tell(here
       ? "The trees are young again. I still know the old words. Where shall we meet?"
-      : "I’m a lichen spirit. Whisper the name of a clearing and I’ll meet you there.");
+      : "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.");
   }
   arrival = null;
   showNews(map, conversation, dialogue);

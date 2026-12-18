@@ -5,10 +5,69 @@ from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 from unittest.mock import patch
 import language
+import world
 
 
 class Language(unittest.TestCase):
     meadow = {"terrain": "meadow", "name": "far meadow"}
+
+    def test_inspiration_questions_point_to_ideas(self):
+        for words in ("Ideas", "Any ideas?", "What can we do?", "How do I make a spell?"):
+            self.assertIn("Ideas", language.conversation(words))
+        self.assertIsNone(language.conversation("bright ideas"))
+
+    def test_lighting_a_fire_is_a_fallback_for_lesson_steps_only(self):
+        for words in ("light a fire", "light the campfire", "please start a small fire", "kindle our fire"):
+            clause = language.heard(words)
+            self.assertEqual(language.ordinary_action(clause, teaching=True), "build a fire pit")
+            self.assertIsNone(language.ordinary_action(clause))
+        for words in ("light a lantern", "light a fire at the ridge", "never light a fire"):
+            self.assertIsNone(language.ordinary_action(words, teaching=True))
+
+    def test_asking_how_to_teach_gets_one_example(self):
+        for words in ("How do I teach?", "How can we teach you?", "How do I teach a spell?",
+                      "how can I teach you a new spell"):
+            self.assertIn("dewbell means plant flowers", language.conversation(words))
+        self.assertIsNone(language.conversation("dewbell means plant flowers"))
+
+    def test_weaving_help_uses_a_lesson_example_only_with_a_topic(self):
+        for words in ("How can I build on their spell?", "How do we weave those words?"):
+            reply = language.conversation(words, about="mothlight")
+            self.assertIn("silverwing means mothlight, then wear silver", reply)
+            self.assertIn("If “mothlight” changes, yours will follow", reply)
+            for topic in (None, "silverwing", "trace mothlight"):
+                self.assertNotIn("silverwing means", language.conversation(words, about=topic))
+        self.assertIsNone(language.conversation("weave their words"))
+
+    def test_unresolved_fire_questions_follow_the_hearth(self):
+        empty = {"things":[]}
+        pit = {"things":["fire pit"], "fed":100}
+        for words in ("Could you light a little fire for us?", "How can we start a campfire?"):
+            self.assertIn("build a fire pit", language.conversation(words, mine=empty))
+            with patch("world.time.time", return_value=101):
+                self.assertIn("Flames", language.conversation(words, mine=pit))
+            with patch("world.time.time", return_value=2000):
+                self.assertIn("relight", language.conversation(words, mine=pit))
+        self.assertIsNone(language.conversation("light a fire", mine=empty))
+        for words in ("Could you light a fire at the ridge?", "Could you light a lantern?"):
+            self.assertNotIn("fire pit", language.conversation(words, mine=empty))
+
+    def test_flowers_can_outlast_the_seasons_gift(self):
+        pines = world.unsettled(0)
+        pines["things"].append("flowers")
+        need = world.ecology(pines, 100)
+        self.assertIn("Bring flowers from a meadow this season", need["line"])
+        why = "Why do we still need flowers?"
+        with patch("world.time.time", return_value=100):
+            for words in (why, "Do we have flowers?", "Do we still need flowers?",
+                          "Why does the map still ask for flowers?", "Why do we need flowers if we already have them?"):
+                reply = language.conversation(words, mine=pines)
+                self.assertIn("grow here", reply)
+                self.assertIn("from a meadow", reply)
+            world.tend(pines, dict(tool="supply", thing="flowers", source="Fern", until=need["renews"]), 100)
+            self.assertIn("Fern", language.conversation(why, mine=pines))
+        with patch("world.time.time", return_value=need["renews"]):
+            self.assertIn("from a meadow", language.conversation(why, mine=pines))
 
     def test_local_words_travel_without_a_fixed_address(self):
         sentence = language.whole(language.heard("please gather wood"), self.meadow)
@@ -56,6 +115,34 @@ class Language(unittest.TestCase):
         for name in ("traces of spring", "trace", "bring flowers", "where the moss grows",
                      "bring starlight from afar", "not like that", "find the moon"):
             self.assertEqual(language.phrase_name(name), name)
+
+    def test_asking_for_remembered_words_can_name_what_they_made(self):
+        # Visitors ask about the thing they're looking at. The answer still
+        # names the remembered change, so a mismatched object can't mislead.
+        for text in (
+            "What words did they use?", "What words did they use to build the bench?",
+            "what words did they use for the bench", "Which words did they use on the lantern?",
+            "What did they say to light the fire?", "What were the words for the bench?",
+            "What words built the bench?", "which spell planted these flowers",
+            "What spell did they cast here?", "what words made this",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(language.command(text), language.Command("arrival"))
+                self.assertIsNone(language.phrase_name(text))
+        self.assertEqual(language.command("what words does moon glow use"), language.Command("parts", "moon glow"))
+        for text in ("what words do you know", "what spell should I use", "what words did they use means hang a lantern"):
+            with self.subTest(text=text):
+                self.assertNotEqual(getattr(language.command(text), "kind", None), "arrival")
+
+    def test_return_questions_are_whole_commands(self):
+        for words in ("What changed?", "What changed while I was away?", "What changed here?",
+                      "What's new in this clearing?", "What’s changed since my last visit?",
+                      "Has anything changed since I left?"):
+            with self.subTest(words=words):
+                self.assertEqual(language.command(words), language.Command("changes"))
+        self.assertIsNone(language.command("what changed, then hang a lantern"))
+        self.assertEqual(language.command("write a sign saying What changed?").kind, "message")
+        self.assertEqual(language.command("how has mothlight changed?").kind, "history")
 
     def test_a_pattern_has_to_build_the_named_object_first(self):
         example = "make a cozy bench at {P}"

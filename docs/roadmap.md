@@ -81,7 +81,7 @@ Choose a scene when the change touches it. The [playtest guide](../.agents/skill
 
 - In empty woods, ask someone to make a clearing they would like to revisit. Observe the first choice after lighting. Repeat with a rich vocabulary and watch for room to invent.
 - At embers with a last log, preview a taught way to tend. Spend exactly one log on use. With no wood, a blocked request leaves the clearing and the phrase's standing intact. At cold ash, relighting preserves wood and belongings.
-- Interrupt a lesson. Reload the same tab and review the restored draft. Change a dependency in a separate tab, then try the older review. Confirm that only the reviewed meaning can be published. A delayed reply must leave newer typing alone.
+- Interrupt a lesson. Reload the same tab and review the restored draft. In another tab, correct a spell woven into a pending lesson. The woven review should ask again. A review with the same steps written out should still accept approval. A delayed reply must leave newer typing alone.
 
 ### A name worth remembering
 
@@ -90,6 +90,19 @@ Choose a scene when the change touches it. The [playtest guide](../.agents/skill
 - Revisit after undo, a correction, renaming and regrowth. Retire misleading examples and stale markers. One new discovery merits one response.
 
 ### Trust in a shared language
+
+**Can someone predict the next cast before sharing?** The [scripted comparison](research.md#two-ways-to-keep-a-look) verified both outcomes. The woven cue is live. Keep the extra sentence for plain steps in a disposable prototype until we observe people using it.
+
+Give each person one goal without suggesting a command.
+
+- “You like how Fern changes the look. You’d like a lantern with it.”
+- “You’d like tonight’s silver and mist with a lantern for another evening.”
+
+Record the first unassisted choice, including a decision to leave things alone. Use separate first encounters for the current plain review, the proposed wording and the unchanged woven review. Balance the two goals across groups. If you supply a review, keep the spell name and starting scene fixed and record it separately from a player’s own invention.
+
+Before approval, ask what they expect. Then ask “Tomorrow ‘moonlichen’ means just ‘wear copper’. From green lichen, clear sky and no lantern, what would your spell do next time? What told you?” Record color, mist, lantern and reasoning before showing the result. Ask who could use the spell and what could still change it. Leave room to revise or decline.
+
+Look for more correct predictions for plain steps with the woven prediction intact. Rethink the sentence if people infer that a shared spell is private or permanent, or find it harder to edit or decline. Record preference separately.
 
 - Compare two uses while a teacher is away. Return with the conversation busy or the news hidden. Check that notices wait and that the next unread one survives reload. Exclude refused, unchanged, reversed and forest-ending actions from positive credit.
 - Replay the [correction comparison](research.md#when-a-correction-travels). Check a longer phrase before and after a nested correction. A lantern alone can look like success while the fire fades.
@@ -116,6 +129,7 @@ Keep observations anonymous. Use a fresh record for each comparison.
 
 | Record | Include |
 | --- | --- |
+| Source | Scripted / agent / human. Who chose the words and actions? |
 | Scene | Build, browser, device, clock, starting clearing, vocabulary and notice history |
 | Intention | Goal given, alternatives available and what would count as success |
 | First choice | What fit on screen, first hesitation, action and any assistance |

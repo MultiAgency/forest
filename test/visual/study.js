@@ -8,7 +8,7 @@ import { initSound } from "/sound.mjs";
 
 const tell = line => { $("line").textContent = line; };
 
-const c={name:"pine clearing",mark:"study",title:"Rowan",terrain:"pines",look:"Old pines stand all round, tall and quiet.",
+const c={name:"pine clearing",mark:"study",title:"Rowan",terrain:"pines",look:"The old pines are still.",
   things:["fire pit","kettle","log pile"],logs:3,fire:"burning",lit:true};
 initSound(() => ({hearth:c}));
 $("text").oninput = () => {
@@ -19,7 +19,6 @@ $("text").oninput = () => {
 $("where").hidden=true;
 $("news").textContent="Clearing study";
 $("scene").classList.add("on");
-$("more").hidden=true;
 $("choices").hidden=false;
 document.body.classList.add("study");
 

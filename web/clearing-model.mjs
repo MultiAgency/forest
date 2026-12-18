@@ -2,6 +2,13 @@
 // Fire stages and discoveries have already been decided by the server.
 export const hasFlames = c => c.lit && c.fire !== "embers";
 export const LOGS = [[301,424], [325,424], [313,404]];
+// Dry brush grows along the verge. Leave a break beneath the spirit
+// so even its finest threads have dark ground behind them.
+export const BRUSH = [
+  [15,382,47], [42,367,35], [62,378,27], [86,358,36], [108,361,22],
+  [125,373,28], [156,365,16], [286,364,21], [308,359,29], [339,373,43],
+  [354,379,30], [382,367,44]
+];
 export const logCount = c => c.things.includes("log pile") ? c.logs ?? 3 : 0;
 export const freshFire = (c, was) => c.fed > (was.fed || 0) && was.mark === c.mark;
 
@@ -52,11 +59,34 @@ export const filament = color => color === "silver" ? "#d6edff" : color === "cop
 
 const SPOT = { bench: [88, 392], lantern: [316, 282], stones: [195, 428], "fire pit": [195, 412], tent: [322, 330], rug: [195, 452], hammock: [84, 330], bunting: [195, 250], "log pile": [350, 440], kettle: [195, 340], flowers: [100, 455], sign: [84, 345] };  // where the spirit's magic shows
 
-export function glints(c, was) {
-  if (!was || was.mark !== c.mark) return [];
-  return c.things.filter(t => SPOT[t] && !was.things.includes(t)).flatMap(t =>
-    Array.from({length:10}, (_,i) => [SPOT[t][0]+rand(i)*90-45, SPOT[t][1]+rand(i+9)*50-30, 1.5+rand(i+3)*2, i*.07]));
+// A spell's blossom, the same on its Chronicle plate and where it lands.
+// Relatives share the leaf; the petals belong to the expression.
+export function blossom([stem, flower]) {
+  return {leaf:["#88bda1","#9bbcd1","#b8ca81","#6bbdb8"][stem % 4],
+    petal:["#ffb393","#bee7fa","#d3b3ff","#f4d081","#efacab"][flower % 5],
+    petals:5+(flower>>>5)%5, radius:10+(flower>>>10)%5, turn:flower%57};
 }
+export const petalPath = radius => `M0 1Q-8 -8 0 -${radius}Q8 -8 0 1`;
+
+// The things a change just made here. Entering a place makes nothing.
+export const added = (c, was) => !was || was.mark !== c.mark ? [] :
+  c.things.filter(t => SPOT[t] && !was.things.includes(t));
+
+// A spell that built something arrives in its own colors. Other changes keep the renderer's green.
+export function glints(c, was, spell) {
+  const colors = spell && blossom(spell);
+  return added(c, was).flatMap(t => Array.from({length:10}, (_,i) =>
+    [SPOT[t][0]+rand(i)*90-45, SPOT[t][1]+rand(i+9)*50-30, 1.5+rand(i+3)*2, i*.07,
+      colors && (i%3 === 2 ? colors.leaf : colors.petal)]));
+}
+
+// An opening names a spell and the things it is responsible for: what a cast
+// just made, or what a returning visitor finds. Its blossom opens just above
+// each. The hearth's opens in front of the flames, the flowers' beside their
+// bed, where the Chronicle button covers it on phones.
+const BLOOM = { "fire pit": [195, 446], flowers: [152, 448] };
+export const blooms = (c, opening) => !opening ? [] :
+  opening.things.filter(t => SPOT[t] && c.things.includes(t)).map(t => BLOOM[t] || [SPOT[t][0], SPOT[t][1]-22]);
 
 // The palette can change without replacing the individual spirit.
 export function rosette(name, color) {

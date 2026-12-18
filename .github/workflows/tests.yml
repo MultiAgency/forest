@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Keep Docker and Railway packaging rules in sync
         run: diff -u .dockerignore .railwayignore
       - run: node --test test/*.test.mjs
@@ -32,7 +32,6 @@ jobs:
           done
       - run: python .agents/skills/spark-forest/scripts/check_hearth.py
   production-image:
-    # Playwright 1.56.1 has no Chromium build for Ubuntu 26.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -61,11 +60,11 @@ jobs:
         run: python3 -B research/ten/run.py
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Install browser checks
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
-          ./node_modules/.bin/playwright install --with-deps chromium
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Check startup, discovery, confirmation and recovery
         run: |
           docker run -d --name smoke --tmpfs /forest/state -e PORT=9134 -p 127.0.0.1:9134:9134 "$SPARK_TEST_IMAGE"
@@ -98,3 +97,9 @@ jobs:
         run: |
           node .agents/skills/spark-forest/scripts/check_return.cjs
           node test/discovery-study.cjs
+      - name: Check spell endings, ember crackles and sound preferences
+        run: node test/sound.cjs
+      - name: Check forest-loss warnings during lesson review and spell preview
+        run: node test/hesitation.cjs
+      - name: Keep a blocked spell trial from undoing an earlier change
+        run: node test/blocked-trial.cjs

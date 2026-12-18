@@ -104,6 +104,7 @@ class Handler(BaseHTTPRequestHandler):
             return int(value) if value.isdecimal() and len(value) < 20 else 0
         if url.path == "/api/forest":
             return self.reply(200, game.forest(mark=mark, since=number("since"), issue=number("issue"),
+                                               after=number("after") if "after" in query else None,
                                                known=query.get("known", [""])[0].split("."), find=find,
                                                focus=query.get("focus", [""])[0]))
         if url.path == "/api/look": return self.reply(200, game.look(mark=mark, find=find, issue=number("issue")))

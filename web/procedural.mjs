@@ -1,5 +1,5 @@
 import { Filter, GlProgram } from "./pixi.min.mjs";
-import { rosette, signLines } from "./clearing-model.mjs";
+import { BRUSH, rosette, signLines } from "./clearing-model.mjs";
 export { clearingSeed, paperFilter, clearingWash, campTextures };
 
 // One seed per named place. A new visit, build or renderer switch uses the
@@ -182,6 +182,8 @@ function clearingWash(paint,seed,terrain) {
       }
       g.restore();
     }
+    // The trunks reach the top of the painting, including the extra sky on tall phones.
+    if(terrain==="birch") birches(g,washRandom(seed+3));
   });
 }
 
@@ -280,20 +282,23 @@ export function lichenTexture(paint,c) {
   });
 }
 
+function birches(g,r) {
+  const {oval,line}=brushes(g);
+  for(const [x,w] of [[19,24],[59,11],[334,14],[374,22]]) {
+    const bark=g.createLinearGradient(x-w/2,0,x+w/2,0);
+    bark.addColorStop(0,"#344667"); bark.addColorStop(.6,"#a7b6c8"); bark.addColorStop(1,"#657388");
+    g.fillStyle=bark; g.fillRect(x-w/2,0,w,338);
+    for(let i=0;i<60;i++){
+      const y=r()*336;
+      line(x-w/2+r()*w*.45,y,x+r()*w*.47,y-r()*3,"#152741aa",.4+r()*2);
+    }
+    oval(x,338,w*.85,4,"#102338");
+  }
+}
+
 function landmark(g,c,r) {
   const {shape,oval,line}=brushes(g);
-  if(c.terrain==="birch") {
-    for(const [x,w] of [[19,24],[59,11],[334,14],[374,22]]) {
-      const bark=g.createLinearGradient(x-w/2,0,x+w/2,0);
-      bark.addColorStop(0,"#344667"); bark.addColorStop(.6,"#a7b6c8"); bark.addColorStop(1,"#657388");
-      g.fillStyle=bark; g.fillRect(x-w/2,0,w,338);
-      for(let i=0;i<60;i++){
-        const y=r()*336;
-        line(x-w/2+r()*w*.45,y,x+r()*w*.47,y-r()*3,"#152741aa",.4+r()*2);
-      }
-      oval(x,338,w*.85,4,"#102338");
-    }
-  } else if(c.terrain==="river") {
+  if(c.terrain==="river") {
     shape("M-10 313 Q100 293 201 312 T400 308V345Q310 329 200 346T-10 353Z","#385f81");
     for(let i=0;i<120;i++) {
       const x=r()*390,y=317+r()*24;
@@ -349,16 +354,15 @@ function wildGrowth(g,c,seed) {
   }
   if(!has("brush")) return;
   const r=washRandom(seed+5);
-  // Clumps follow the edge of the clearing, leaving room around the spirit.
-  for(let i=0;i<19;i++){
-    const x=i*22+r()*16, y=358+r()*22, h=18+r()*28;
+  for(const [x,y,h] of BRUSH){
     oval(x,y,23,4,"#10182b66");
     for(let j=0;j<13;j++) {
       const dx=r()*38-19, top=y-h*(.42+r()*.68)+Math.abs(dx)*.42;
       const color=["#b89264","#92634e","#d5b17c","#87625a"][j%4];
-      line(x+dx*.42,y,x+dx,top,color,.65+r()*.6);
-      line(x+dx*.68,(y+top)/2,x+dx-7,top+5,color,.75);
-      if(j%3===0) oval(x+dx,top,1.1,1.9,"#f0c88f");
+      const base=x+dx*.45, tip=x+dx+4;
+      shape(`M${base} ${y}Q${base} ${top+9} ${tip} ${top}Q${base+2} ${top+12} ${base+1.5} ${y}`,color+"ab");
+      if(j%3===0) oval(tip,top,.9,1.7,"#e8c28fc9");
+      else line(base+dx*.14,(y+top)/2,tip-7,top+5,color+"8c",.75);
     }
   }
 }
@@ -434,7 +438,6 @@ export function surroundings(paint,c,seed) {
     }
     if(has("sign")) {
       g.save();
-      g.translate(c.boardShift || 0,0);
       line(84,383,84,339,"#745033",8);
       shape("M26 325l76-2 40 2-2 8 3 12-4 8-110 1-5-5 3-14z","#86522e","#38271d",2);
       shape("M29 329q61-5 108 0M34 350l99-2",null,"#e7b47d88");

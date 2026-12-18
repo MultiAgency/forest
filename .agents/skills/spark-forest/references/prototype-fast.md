@@ -27,7 +27,7 @@ Capture the baseline, reset the scene and vary one condition. Check the alternat
 
 ## Example — keeping a look
 
-Should a lesson review mention a dependency? Recreate “Two ways to keep a look” in the [research notes](../../../../docs/research.md). Compare the current review with one short line naming the borrowed phrase. Keep the definitions, starting sky and controls fixed across builds.
+Does the independent review need a sentence of its own? Recreate “Two ways to keep a look” in the [research notes](../../../../docs/research.md). Vary only the wording for plain steps. Keep the existing woven cue, definitions, starting sky and controls fixed across builds.
 
 Check that only the linked review names the dependency, both definitions remain editable, and only the linked version follows a correction. Rethink the line if it implies the independent version can never change or pushes decline out of reach. If the question is whether people can predict the next use, ask for predictions before showing the correction’s effects. Use separate first encounters to avoid teaching the answer.
 

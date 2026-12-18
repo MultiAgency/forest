@@ -17,6 +17,7 @@ class Withdrawal(unittest.TestCase):
         self.assertFalse(moderation.update("hide", "blue moon", self.path))
         rule = moderation.load(self.path)
         data = dict(clearings=[dict(title="Blue Moon", aliases=["blue moon"], sign={"text":"BLUE MOON"})],
+                    arrival_memory={"words":"Blue moon", "change":"Someone fed the fire here."},
                     memory={"words":"Blue moon"}, words=[{"words":"blue moon"},{"words":"moonlight"}],
                     sprigs={"Blue Moon":[1,2],"moonlight":[3,4]}, sequence="blue moon, then gather wood",
                     echoes=[[3,"They said Blue Moon","Blue Moon"]], last={"line":"Blue moon!"},
@@ -24,6 +25,7 @@ class Withdrawal(unittest.TestCase):
         public = moderation.public(rule,data)
         self.assertNotIn("blue moon",json.dumps(public).lower())
         self.assertIsNone(public["memory"])
+        self.assertIsNone(public["arrival_memory"])
         self.assertIsNone(public["sequence"])
         self.assertIsNone(public["clearings"][0]["sign"])
         self.assertEqual(public["sprigs"],{"moonlight":[3,4]})

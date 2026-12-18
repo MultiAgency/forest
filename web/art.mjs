@@ -1,5 +1,5 @@
 // Vector fallback, map and Chronicle illustrations.
-import { hasFlames, freshFire, LOGS, filament, glints, rand, rosette, signLines } from "./clearing-model.mjs";
+import { hasFlames, freshFire, LOGS, BRUSH, filament, blooms, blossom, glints, petalPath, rand, rosette, signLines } from "./clearing-model.mjs";
 export {esc, tree, flame, coals, many, scene, sprig};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -49,16 +49,23 @@ function lichen(name, color) {
     <g class="blink" fill="#ebffd0"><ellipse cx="-4.4" cy="1" rx="1.55" ry="2.7"/><ellipse cx="4.4" cy="1" rx="1.55" ry="2.7"/></g>
   </g></g>`;
 }
-function coals(x, y, scale, warm) {
+function coals(x, y, scale, warm, closeUp = false) {
+  // Keep the high-value map symbols. Up close, let a few soft cores carry the heat.
+  const map = warm ? ["#ac351d","#ff702a","#ffca62"] : ["#41444b","#727374","#949293"];
+  const ash = warm ? ["#4c2824","#823c26","#a34826"] : ["#27242c","#48444a","#605a59"];
+  const palette = closeUp ? ash : map;
+  const cores = closeUp && warm ? [[-14,-5],[0,3],[14,0]].map(([cx,cy]) =>
+    `<ellipse cx="${cx}" cy="${cy}" rx="10" ry="6" fill="url(#light)"/>`).join("") : "";
   const smoke = many(3, i => `<circle class="smoke" style="animation-delay:-${i*1.12}s" cx="${i*13-13}" cy="-8" r="16" fill="url(#smoke)"/>`);
   return `<g transform="translate(${x} ${y}) scale(${scale})">
     <ellipse rx="46" ry="13" fill="#0c1620"/>
-    ${warm ? `<ellipse class="glow" rx="93" ry="42" fill="url(#light)"/>${smoke}` : ""}
-    ${many(17,i => `<ellipse cx="${rand(i+76)*72-36}" cy="${rand(i+4)*16-8}" rx="${4+rand(i)*6}" ry="4" fill="${warm ? ["#ac351d","#ff702a","#ffca62"][i%3] : ["#41444b","#727374","#949293"][i%3]}"/>`)}
+    ${warm ? `<ellipse class="glow" rx="${closeUp ? 72 : 93}" ry="${closeUp ? 26 : 42}" fill="url(#light)"/>${smoke}` : ""}
+    ${many(17,i => `<ellipse cx="${rand(i+76)*72-36}" cy="${rand(i+4)*16-8}" rx="${4+rand(i)*6}" ry="4" fill="${palette[i%3]}"/>`)}
+    ${cores}
     </g>`;
 }
 
-function scene(c, was) {
+function scene(c, was, opening) {
   const lit = hasFlames(c), ash = c.burned, has = t => c.things.includes(t), t = c.terrain, pick = (dark, warm, burnt) => ash ? burnt || "#17171a" : lit ? warm : dark;
   const open = t === "meadow" || t === "ridge", horizon = t === "ridge" ? 318 : 300;
   const moon = t === "birch" ? 178 : 213;
@@ -75,8 +82,7 @@ function scene(c, was) {
   const motes = ash ? "" : many(12, i => `<g class="mote" style="animation-delay:-${i*1.23}s"><circle cx="${rand(i+32)*380}" cy="${241+rand(i+85)*133}" r="1.5" fill="#daffae"/></g>`);
   const ground = `<path fill="${pick(t === "ridge" ? "#1c2730" : "#10241f", t === "ridge" ? "#4c4a48" : "#35452c", "#1d1c1f")}" d="M-10 ${horizon + 8}Q195 ${horizon - 14} 400 ${horizon + 8}V490H-10z"/>
     <ellipse cx="195" cy="353" rx="200" ry="145" fill="url(#pool)"/>
-    ${many(108, i => `<path stroke="${i%3 ? "#070f18" : "#a9dcc2"}" opacity=".17" stroke-width="${1+rand(i)*2}" stroke-linecap="round" d="M${rand(i)*390} ${317+rand(i+55)*162}l${3+rand(i+8)*12} -1"/>`)}
-    ${lit ? '<ellipse cx="195" cy="408" rx="185" ry="62" fill="url(#light)"/>' : ""}`;
+    ${many(108, i => `<path stroke="${i%3 ? "#070f18" : "#a9dcc2"}" opacity=".17" stroke-width="${1+rand(i)*2}" stroke-linecap="round" d="M${rand(i)*390} ${317+rand(i+55)*162}l${3+rand(i+8)*12} -1"/>`)}`;
   const back = {
     pines: [[34, 34], [352, 40]].map(([x, w]) => `<path fill="${pick("#14201d", "#4a3525")}" d="M${x - w / 2} -10h${w}l8 356q-${w / 2 + 8} 10-${w + 16} 0z"/><path stroke="${pick("#0d1614", "#2f2118")}" stroke-width="2" fill="none" d="M${x - 6} 20v60M${x + 5} 90v80M${x - 8} 180v70M${x + 4} 260v60"/>`).join(""),
     birch: [[26, 20], [74, 13], [322, 14], [368, 21]].map(([x, w], k) => `<path fill="${pick("#5e6b69", "#d9cdb4", "#3a3a3d")}" d="M${x - w / 2} -10h${w}l3 ${342 + k % 2 * 8}h-${w + 6}z"/>${many(9, i => `<path stroke="${pick("#1d2827", "#3d332a")}" stroke-width="3" d="M${x - w / 2 + rand(i + k) * 4} ${14 + i * 36 + k * 7}h${w * .55}"/>`)}`).join(""),
@@ -93,17 +99,17 @@ function scene(c, was) {
       </g>`)}
     </g>`).join("") : "";
   const stumps = t === "birch" ? [[112, 342], [268, 338], [306, 362]].map(([x, y]) => `<path fill="${pick("#2a2a24", "#5b4430")}" d="M${x - 15} ${y}l-4 24h38l-4-24z"/><ellipse cx="${x}" cy="${y}" rx="15" ry="5" fill="${pick("#4a493d", "#a5835a")}"/><path fill="${pick("#10241f", "#35452c")}" d="M${x - 4} ${y - 3}q6 9 12 0l-2 18q-5 3-8-1z"/>`).join("") : "";
-  const grass = (n, y, h, seed) => many(n, i => {
-    const x = rand(seed+i)*396, base = y + rand(seed+i+40)*25, size = h*(.46+rand(seed+i+80)*.64);
-    return `<g transform="translate(${x} ${base}) scale(${size/55}) rotate(${rand(i)*34-17})" fill="${pick(["#937349","#b99961","#887047"][i%3],"#d9ae4c")}">
+  const grass = () => BRUSH.map(([x,y,h],clump) => many(4, j => {
+    const i=clump*4+j, size=h*(.58+rand(i+80)*.54);
+    return `<g transform="translate(${x+rand(i)*26-13} ${y+rand(i+40)*6}) scale(${size/55}) rotate(${rand(i)*34-17})" fill="${pick(["#937349","#b99961","#887047"][i%3],"#d9ae4c")}" opacity=".82">
       <path d="M0 0Q-3-30-17-40Q-9-37 1-12Q2-31 0-53Q5-38 4-13Q9-31 18-32Q8-22 5 0Z"/>
       <path d="M1-38q-9-6-7-12l7 7q1-12 6-14l-3 12 6-6q-1 8-9 13" opacity=".85"/></g>`;
-  });
+  })).join("");
   const danger = { hay: has("hay") ? [[84, 344, 1], [124, 352, 1.15], [104, 324, .95], [300, 372, 1.3]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-24" y="-22" width="48" height="24" rx="5" fill="${pick("#85703a", "#d9ac48")}"/><path stroke="${pick("#5c4d27", "#9a742c")}" stroke-width="2" d="M-9-22v24M9-22v24"/><path stroke="${pick("#a38b4a", "#f0cc72")}" stroke-width="1.4" d="M-20-16l9 3M0-12l8-3M13-5l8 2M-27 4l-7 3M26 3l8 4M-4 3l-3 5"/></g>`).join("") : "",
-    brush: has("brush") ? grass(38, 357, 54, 3) : "", near: has("brush") ? grass(29, 490, 50, 300) : "",
+    brush: has("brush") ? grass() : "",
     branches: has("branches") ? [[-14, 96, 1], [404, 118, -1], [-14, 196, .8], [404, 214, -.8]].map(([x, y, k], n) => `<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})"><path fill="none" stroke="${pick("#2b221a", "#5d4029")}" stroke-width="9" stroke-linecap="round" d="M0 0Q90-6 182 44"/>${many(17, i => { const u = (i + 1) / 18, bx = 182 * u, by = 44 * u * u - 3; return `<path fill="${pick(i % 2 ? "#1f4a3c" : "#2a6150", i % 2 ? "#3f5c33" : "#57713a")}" d="M${bx - 9} ${by}q4 ${30 + rand(i + n) * 18} ${16 + rand(i) * 8} ${44 + rand(i + n) * 16}q3-28-1-44z"/>`; })}${[[30, 4, .8], [44, 6, 1.3], [78, 12, 1], [92, 16, 1.6], [126, 27, .9], [138, 32, 1.4], [166, 42, 1.1]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s} ${s})"><path fill="${pick("#d98a1f", "#ffb52e", "#3a2a1a")}" d="M-1-4h2q0 13 3 18 2 7-4 7t-4-7q3-5 3-18z"/><circle cx="-1.2" cy="16" r="1.2" fill="${pick("#ffdf9a", "#fff3cf", "#3a2a1a")}"/></g>`).join("")}</g>`).join("") : "" };
   const bench = has("bench") ? `<path fill="${pick("#2b2018", "#5f3f26")}" d="M40 398h14v28H40zM122 396h14v27h-14z"/><path fill="${pick("#4a3726", "#a9733f")}" d="M24 384q66-8 130-3l2 14q-66-4-131 4z"/><path fill="none" stroke="${pick("#35271b", "#7b5230")}" stroke-width="1.6" d="M34 391q58-7 112-4"/>` : "";
-  const lantern = has("lantern") ? `<path fill="none" stroke="${pick("#4a3a2b", "#6b4c30")}" stroke-width="7" stroke-linecap="round" d="M346 428V262q0-12-12-12h-20"/><path stroke="#2a2018" stroke-width="2" d="M316 251v14"/><circle class="glow" cx="316" cy="282" r="74" fill="url(#light)"/><rect x="305" y="266" width="22" height="30" rx="5" fill="#ffe0a0"/><path fill="none" stroke="#3a2a1c" stroke-width="3" d="M304 266h24M304 297h24M316 267v29"/>` : "";
+  const lantern = has("lantern") ? `<path fill="none" stroke="${pick("#4a3a2b", "#6b4c30")}" stroke-width="7" stroke-linecap="round" d="M346 428V262q0-12-12-12h-20"/><path stroke="#2a2018" stroke-width="2" d="M316 251v14"/><circle class="glow" cx="316" cy="282" r="50" fill="url(#light)" fill-opacity=".72"/><rect x="305" y="266" width="22" height="30" rx="5" fill="#ffe0a0"/><path fill="none" stroke="#3a2a1c" stroke-width="3" d="M304 266h24M304 297h24M316 267v29"/>` : "";
   const ring = front => has("stones") ? (front ? [[137, 424], [163, 435], [195, 439], [228, 435], [254, 424]] : [[142, 402], [170, 393], [221, 393], [249, 402]]).map(([x, y]) => rock(x, y + 6, 13, pick("#3b474c", "#7d766a"), pick("#59686e", "#c2a67c"))).join("") : "";
   // Each log leaves a little charcoal and wears a trail to the woodpile.
   const wear = Math.min(c.tended || 0, 16);
@@ -113,9 +119,10 @@ function scene(c, was) {
     ${has("fire pit") ? `<ellipse cx="195" cy="420" rx="${39+wear}" ry="${13+wear*.6}" fill="#1d120f" opacity=".62"/>
     ${many(wear*3,i => `<ellipse cx="${195+Math.cos(i*2.4)*(40+rand(i)*17)}" cy="${420+Math.sin(i*2.4)*(14+rand(i)*8)}" rx="${1+rand(i)*3}" ry="1.7" fill="#231512" opacity=".7"/>`)}` : ""}
   </g>`;
-  const pit = c.fire === "embers" || c.fire === "cold" ? coals(195,418,1,c.fire === "embers") : has("fire pit") ? `<path stroke="#2a1a10" stroke-width="15" stroke-linecap="round" d="M163 424l64-16M164 408l62 18"/><path stroke="${lit ? "#7a4526" : "#4b3526"}" stroke-width="9" stroke-linecap="round" d="M163 422l64-16M164 406l62 18"/>` : "";
+  const pit = c.fire === "embers" || c.fire === "cold" ? coals(195,418,1,c.fire === "embers",true) : has("fire pit") ? `<path stroke="#2a1a10" stroke-width="15" stroke-linecap="round" d="M163 424l64-16M164 408l62 18"/><path stroke="${lit ? "#7a4526" : "#4b3526"}" stroke-width="9" stroke-linecap="round" d="M163 422l64-16M164 406l62 18"/>` : "";
   const steady = c.fire === "burning";
-  const fire = lit ? `<g class="landscape" transform="translate(195 418) scale(${steady ? .63 : 1}) translate(-195 -418)"><ellipse cx="195" cy="429" rx="53" ry="8" fill="#291914" opacity=".5"/>
+  const pool = lit ? `<ellipse cx="195" cy="408" rx="${steady ? 126 : 185}" ry="${steady ? 44 : 62}" fill="url(#light)"/>` : "";
+  const fire = lit ? `<g class="landscape" transform="translate(195 418) scale(${steady ? .42 : .68}) translate(-195 -418)"><ellipse cx="195" cy="429" rx="53" ry="8" fill="#291914" opacity=".5"/>
     <circle class="glow" cx="195" cy="388" r="99" fill="url(#light)"/>${flame(174, 416, 2.1)}${flame(219, 417, 1.9)}${flame(195, 418, 3.5)}${many(steady ? 2 : 12, i => `<circle class="ember" style="animation-delay:${-i * .7}s;--x:${rand(i) * 80 - 40}px" cx="${178 + rand(i + 4) * 34}" cy="360" r="1.8" fill="#ffcf7a"/>`)}</g>` : "";
   const soft = { tent: `<path fill="${pick("#3b2a22", "#c9793f")}" d="M262 366l56-92 60 92z"/><path fill="${pick("#2b1f1a", "#a35c2d")}" d="M318 274l60 92h-34z"/><path fill="${pick("#140e0c", "#4a2916")}" d="M300 366l18-66 16 66z"/><path stroke="${pick("#241a14", "#6b4c30")}" stroke-width="3" d="M318 278v-12"/>`,
     hammock: `<path stroke="${pick("#2b221a", "#6b4c30")}" stroke-width="7" stroke-linecap="round" d="M22 372V286M150 372V286"/><path fill="${pick("#5a4b30", "#d8b26a")}" d="M22 298q64 72 128 0-64 42-128 0z"/><path fill="none" stroke="${pick("#75623f", "#f0d598")}" stroke-width="2" d="M30 305q56 52 112 0"/>`,
@@ -126,7 +133,7 @@ function scene(c, was) {
   const flowers = has("flowers") ? many(9, i => { const x = 62 + rand(i + 2) * 78, y = 446 + rand(i + 60) * 22; return `<path stroke="${pick("#1f3a2a", "#4f7a41")}" stroke-width="2" d="M${x} ${y}v-13"/><circle cx="${x}" cy="${y - 15}" r="4.5" fill="${pick(["#6b4450", "#6f6238", "#544a6b"][i % 3], ["#e88fa8", "#f2d16b", "#b9a2e6"][i % 3])}"/><circle cx="${x}" cy="${y - 15}" r="1.5" fill="${pick("#3a2f1c", "#7a4b1e")}"/>`; }) : "";
   // Balance long names over two lines so the lettering stays legible at phone size.
   const rows=signLines(c);
-  const sign = has("sign") ? `<g transform="translate(${c.boardShift || 0} 0)"><path stroke="${pick("#39291c","#745033")}" stroke-width="8" d="M84 383v-44"/>
+  const sign = has("sign") ? `<g><path stroke="${pick("#39291c","#745033")}" stroke-width="8" d="M84 383v-44"/>
     <path d="M26 325l76-2 40 2-2 8 3 12-4 8-110 1-5-5 3-14z" fill="${pick("#634832","#a06b3f")}" stroke="#38271d" stroke-width="2"/>
     <path d="M29 329q61-5 108 0M34 350l99-2" fill="none" stroke="#e7b47d" stroke-opacity=".5"/>
     ${rows.map((line,i)=>`<text x="84" y="${rows.length===1 ? 343 : 337+i*11}" text-anchor="middle"
@@ -135,24 +142,33 @@ function scene(c, was) {
   const made = t => has(t) ? soft[t] : "";
   const burnt = ash ? many(26, i => `<path stroke="#0c0c0e" stroke-width="2" d="M${rand(i) * 390} ${352 + rand(i + 12) * 120}l${rand(i + 5) * 8 - 4} -${6 + rand(i + 8) * 14}"/>`) + many(12, i => `<circle cx="${30 + rand(i + 3) * 330}" cy="${360 + rand(i + 33) * 100}" r="1.8" fill="#f0592b" opacity=".8"/>`) + `<g transform="translate(195 400) scale(3.4)">${[-32, 2, 34].map((x, i) => `<circle class="smoke" style="animation-delay:${i * 1.1}s" cx="${x}" r="18" fill="url(#smoke)"/>`).join("")}</g>` : "";
   const layer = (name, art) => art ? `<g data-layer="${name}">${art}</g>` : "";
-  return `<g>
+  return `<g class="backdrop">
     <g class="landscape"><rect width="390" height="480" fill="url(#night)"/>${stars}${sky}${far}</g>
     ${layer("trees", t === "river" || t === "ridge" ? "" : back)}<g class="landscape">${ground}</g>${layer("terrain", (t === "river" || t === "ridge" ? back : "") + canopy + stumps)}<g class="landscape">${motes}</g></g>
-    <g data-layer="grass" ${ash ? 'opacity=".35"' : ""}>${danger.hay}${danger.brush}</g>${lit ? `<circle class="landscape" cx="195" cy="372" r="${steady ? 185 : 250}" fill="url(#light)" opacity="${steady ? .5 : .7}"/>` : ""}
+    ${pool}<g data-layer="grass" ${ash ? 'opacity=".35"' : ""}>${danger.hay}${danger.brush}</g>${lit ? `<circle class="landscape" cx="195" cy="372" r="${steady ? 124 : 170}" fill="url(#light)" opacity="${steady ? .5 : .7}"/>` : ""}
     <g class="${lit && was && freshFire(c, was) ? "new" : ""}">${layer("bunting", made("bunting"))}${layer("tent", made("tent"))}${layer("hammock", made("hammock"))}
       ${layer("trail", history)}${layer("rug", made("rug"))}${layer("bench", bench)}${layer("lantern", lantern)}
       ${layer("stones", ring(false))}${layer("pit", pit)}${fire}${layer("kettle", kettle)}${layer("rim", ring(true))}
       ${layer("wood", made("log pile"))}${layer("flowers", flowers)}${layer("sign", sign)}${lit ? `<g transform="translate(195 392) scale(2.4)">${[-34, -14, 6, 22, 38].map(x => `<circle class="spark" style="--x:${x}px" cy="-12" r="2" fill="#ffd98a"/>`).join("")}</g>` : ""}</g>
-    <g data-layer="foreground">${burnt}<g ${ash ? 'opacity=".35"' : ""}>${danger.branches}${danger.near}</g>
+    <g data-layer="foreground">${burnt}<g ${ash ? 'opacity=".35"' : ""}>${danger.branches}</g>
     </g><g data-layer="fronds">${[0,390].map(x => `<path transform="translate(${x} 480) scale(${x?-1:1} 1)" fill="#06151a" d="M0 0v-76q17 15 16 39 5-29 26-32-3 23-17 36 23-12 36-9-6 16-25 23 24-6 45 1-14 6-22 7L102 0Z"/>`).join("")}</g>
-    ${glints(c,was).map(([x,y,r,delay]) => `<circle class="glint" style="animation-delay:${delay}s" cx="${x}" cy="${y}" r="${r}" fill="#c9f7a0"/>`).join("")}${lichen(c.name, c.lichen)}`;
+    ${blooms(c,opening).map(([x,y]) => `<g class="arrival" transform="translate(${x} ${y}) scale(.75) rotate(${blossom(opening.spell).turn})">${petalRing(opening.spell, 0)}</g>`).join("")}
+    ${glints(c,was,opening?.spell).map(([x,y,r,delay,color="#c9f7a0"]) => `<circle class="glint" style="animation-delay:${delay}s" cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`).join("")}${lichen(c.name, c.lichen)}`;
+}
+
+// Petals open one after another from the given delay, around a seed.
+function petalRing(spell, delay) {
+  const {petal, petals, radius} = blossom(spell);
+  return many(petals,i=>`<g transform="rotate(${360*i/petals})"><g class="petal" style="--delay:${delay+30*i}ms">
+    <path d="${petalPath(radius)}" fill="${petal}" fill-opacity=".76" stroke="${petal}" stroke-width=".65"/>
+    <path d="M0 -2L0 -${radius-2}" stroke="#fff6ce" stroke-width=".65"/></g></g>`) +
+    `<circle r="4.6" fill="#633e34" stroke="#fff1b8"/><circle r="2" fill="#ffd278"/>`;
 }
 
 // Original vector botanical plate, 64 × 76. Relatives share stem, foliage and curl.
 // The blossom belongs to the expression. Keep player text out of the SVG.
 function sprig([stem, flower]) {
-  const leaf = ["#88bda1","#9bbcd1","#b8ca81","#6bbdb8"][stem % 4];
-  const petal = ["#ffb393","#bee7fa","#d3b3ff","#f4d081","#efacab"][flower % 5];
+  const {leaf, petal, turn} = blossom([stem, flower]);
   const bend = stem % 2 ? 1 : -1, reach=12+stem%7, pairs=3+stem%3;
   const frond = many(pairs, i => [-1,1].map(side=>{
     const y=61-32*i/pairs+(side>0?3:0), length=side*(reach-i*1.2);
@@ -161,14 +177,9 @@ function sprig([stem, flower]) {
       <path d="M0 0Q${length*.3} -11 ${length} -10Q${length*.8} -1 0 0Z" fill="${leaf}" opacity="${.62+i*.08}"/>
       <path d="M0 0Q${length*.3} -4 ${length*.77} -8" fill="none" stroke="#e7f9ce" stroke-width=".65"/></g>`;
   }).join(""));
-  const petals=5+(flower>>>5)%5, radius=10+(flower>>>10)%5;
-  const bloom=many(petals,i=>`<g transform="rotate(${360*i/petals})"><g class="petal" style="--delay:${220+30*i}ms">
-    <path d="M0 1Q-8 -8 0 -${radius}Q8 -8 0 1" fill="${petal}" fill-opacity=".76" stroke="${petal}" stroke-width=".65"/>
-    <path d="M0 -2L0 -${radius-2}" stroke="#fff6ce" stroke-width=".65"/></g></g>`);
   return `<svg class="sprig" aria-hidden="true" viewBox="0 0 64 76"><g transform="translate(32 0)">
     <path d="M0 72Q${11*bend} 43 0 20" fill="none" stroke="#d4ddad" stroke-width="1.6" stroke-linecap="round"/>
-    ${frond}<g transform="translate(0 18) rotate(${flower%57})">${bloom}
-    <circle r="4.6" fill="#633e34" stroke="#fff1b8"/><circle r="2" fill="#ffd278"/></g>
+    ${frond}<g transform="translate(0 18) rotate(${turn})">${petalRing([stem, flower], 220)}</g>
     ${stem===flower?"":`<path d="M${bend*5} 49Q${bend*23} 41 ${bend*21} 26" fill="none" stroke="${leaf}" stroke-width="1.4"/>
       <circle cx="${bend*21}" cy="25" r="4" fill="${petal}" stroke="#ffe9c5"/>`}
   </g></svg>`;

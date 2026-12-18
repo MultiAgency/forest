@@ -120,18 +120,30 @@ cannot establish whether someone would think to look there or prefer either mode
 
 **Can two players get the same result today and choose different futures for it?**
 
-In a disposable forest we taught “moonlichen” to mean “wear silver, then bring in the mist”. Two other speakers taught the definitions below. Both reviews described the same sequence of actions. Only the phrase names differed in the spirit’s reply.
+**Observed.** In the original scripted kernel comparison, only the phrase names differed in the reviews. The [current game](../game.py) shows the same immediate steps for both spells. The woven review for Silver dusk already names the borrowed spell and tells the player that later corrections travel with it.
 
-| New expression | Definition submitted | First use | After “moonlichen” changed to “wear copper” |
+> This follows changes to “moonlichen”.
+
+The independent review for Still evening goes straight from the steps to “Shall I remember?” In a **disposable prototype only**, we added one sentence before that question for new, standalone definitions with several plain steps.
+
+> I’ll keep these steps if other spells change.
+
+Only the prompt changed. Woven lessons, corrections, patterns, named demonstrations, larger requests and reviews with forest-loss warnings kept their wording.
+
+We scripted two Chromium runs per build in fresh forests. **Share** taught the new spells without casting. Typing “Yes, try it” also cast them. At Fern we taught “moonlichen” as “wear silver, then bring in the mist”. We taught Silver dusk at Moss and Still evening at Ash. At Reed we restored green lichen, clear sky and no lantern before each preview and cast.
+
+| New expression | Definition submitted | First use at Reed | After “moonlichen” changed to “wear copper” |
 | --- | --- | --- | --- |
 | Silver dusk | moonlichen, then hang a lantern | Silver, mist, lantern | Copper, clear sky, lantern |
 | Still evening | wear silver, then bring in the mist, then hang a lantern | Silver, mist, lantern | Silver, mist, lantern |
 
-This was a scripted kernel comparison. We restored a fourth speaker’s clearing before each use, with green lichen, clear sky and no lantern. The correction changed which actions the woven phrase called. On the next use it left the sky alone. The independent phrase could still receive a correction of its own.
+We simulated a failed use to invite a repair, then taught and confirmed “wear copper” at Fern. Fresh previews and casts agreed in all four runs. Silver dusk left the clear sky alone. The Chronicle kept its earlier silver use and recorded the later copper use. Of two more reviews held open across the correction, only the woven one needed fresh approval.
 
-To repeat it, start with [`Spirit.test_invent_borrow_and_weave`](../test/kernel.py), which covers the woven case. Teach the direct definition under a separate name before correcting the parent. Compare each [review](../game.py), fresh preview and resulting clearing on both sides of the correction. Hold the starting sky fixed.
+At 375 × 812 and 1440 × 900, the extra sentence took one more line. Both reviews fit without scrolling, as did a separate plain review with a 57-character name. **Share**, **No thanks** and the reply field stayed visible. Typing “Edit” recovered the definition. Reload restored the draft for fresh review. The [hesitation checks](../test/hesitation.cjs) also passed with forest-loss warnings first. See the [replay steps](../.agents/skills/spark-forest/references/playtest.md#two-ways-to-keep-a-look).
 
-The open question is whether someone can predict the difference **before sharing**. Give one player a reason to preserve the look and another a reason to follow its inventor. Ask what each expects to happen if the borrowed words change. A correct prediction would support understanding in that scene. A preference for either kind of definition needs its own explanation.
+**Inferred.** Someone seeing only the plain review may have to guess what the silence means. Naming what stays the same could help them distinguish a correction to “moonlichen” from a correction to Still evening itself.
+
+**Unknown.** Do players need an explicit contrast in the independent review to predict the next cast **before sharing**, or does “keep” suggest a private or permanent spell? We have no human observations, physical phone keyboard checks or screen reader results for this comparison. Hold the change for [separate first encounters](roadmap.md#trust-in-a-shared-language).
 
 ## When a correction travels
 

@@ -1,18 +1,27 @@
 # Testing a choice in Spark Forest
 
+| Kind of check | Where to start |
+| --- | --- |
+| Fast automated smoke checks | `node --test test/*.test.mjs` and `python3 -B test.py` |
+| Deep boundary checks | Run `python -B test.py --kernel` in the kernel environment or choose a disposable browser journey below. |
+| Human observation | See **Hand the choice to a player** for `--play-guest` and `--play-return`. |
+
 Start from the repository root. For an observed problem, reproduce the first mismatch. For a design question, name one competing explanation and change a condition that would distinguish them. Use a disposable forest. A loopback URL can still point at a real save.
 
 Before testing a running build, verify the browser can load it. With PixiJS prepared, run `python3 -B scripts/check_startup.py http://127.0.0.1:8791 --mode regular` for the regular local game. It verifies the served assets, worker and public forest without entering a clearing. A stale process can serve the current HTML while returning 404 for its scripts. Keep scripted turns in the disposable journeys below.
-
-For the opt-in visual review, compare two visitors at one place with the [private lesson check](../../../../test/lesson-preview.cjs). Use a freshly started, empty disposable server. A preview changes only the reviewing tab. Cancel should reveal any changes made by the other visitor meanwhile. See “Private visual review” in the [baseline](../../../../research/baseline/README.md).
 
 ## Choose the nearest check
 
 | Player experience | Run first | Follow the decision |
 | --- | --- | --- |
 | A draft disappears, an answer arrives late or a review changes | `node --test test/conversation.test.mjs` | [Conversation](../../../../web/conversation.mjs) owns the prompt and turn. [Dialogue](../../../../web/dialogue.mjs) sends requests. [Controls](../../../../web/controls.mjs) display the result. |
+| A player wants to name several recent steps | [Private lesson check](../../../../test/lesson-preview.cjs) below | After six turns, say “Call that emberveil”. Decline, share and revise in separate attempts. Check that approval never repeats the steps. |
+| A preview or first trial could cost the forest | `node test/hesitation.cjs` | Compare the forest-loss warning and hesitation on **Preview** and at lesson review before “Yes, try it”. A blocked request gets no loss warning. **Share** alone leaves the clearing intact. |
+| Learning and casting sound alike or a sound setting is lost | `node test/sound.cjs` | Compare the last note of the same spell. Reload with sound on and off, then try a first gesture. |
+| The greeting recalls a change that no longer shows | `python -B test.py --kernel -k test_arrival`, then [discovery](../../../../test/discovery.cjs) below | Compare `arrival_memory` with a map lookup after undo, replacement or a fire going cold. The greeting needs a surviving trace and leaves the spell unnamed. |
 | The spirit misreads the hearth or interrupts typing | `dialogue` below | Compare `game.Dialogue.listen` with the visible stage. Check that listening leaves available actions in place, then type a new request. Check the [cost](../../../../actions.py) and the saved turn. |
 | A borrowed look changes too much or feels identical everywhere | **One phrase, two clearings** below | Compare the approved steps, the saved change and its appearance in each place. |
+| Can someone predict which spell will follow a correction? | **Two ways to keep a look** below | Record a prediction before approval. Then compare fresh previews, casts and the earlier record. |
 | An example works but a variation is missing | `pattern` | Compare [local words](../../../../game.py) and the Chronicle before and after the first effective cast. Recognition while typing reflects experience in this place. |
 | A visitor knows only a clearing’s name | **Hand the choice to a player** below, then `transfer` | Compare `game.place_memory` with the [map](../../../../web/map.mjs). Verify that the reported effect occurred there and that a partial name clears it. |
 | A teacher returns after someone adapts their words | `transfer` alone, then all scenarios | Follow the [notice](../../../../web/news.mjs), a deliberate lookup by name, the preview and the [book](../../../../web/book.mjs). |
@@ -27,7 +36,7 @@ For a controlled replay, use two browsers in separate clearings in a disposable 
 
 1. Fern teaches “moonlichen” as “wear silver, then bring in the mist”. Have Moss preview it at home. Can they predict what would change? Cancel and verify both clearings and any draft are intact.
 2. Compare “bring in the mist” with “moonlichen” followed by “wear copper”. Reset the sky and color between attempts. Both routes give Moss the same look. Start with green lichen and repeat. Which route preserves the current color?
-3. From green lichen and a clear sky, have Moss teach “copper veil” as “wear copper, then bring in the mist”. Let Fern preview both names. Open a second tab on Moss and verify that Undo is absent. Use Undo in the original tab, then reload. Check that green returns, the mist lifts and Fern’s clearing stays intact. Fern can still use the phrase or weave a variation. Check the Chronicle for the difference between teaching a meaning and keeping its effect.
+3. From green lichen and a clear sky, have Moss teach “copper veil” as “wear copper, then bring in the mist” and reply “Yes, try it”. Let Fern preview both names. Open a second tab on Moss and verify that Undo is absent. Use Undo in the original tab, then reload. Check that green returns, the mist lifts and Fern’s clearing stays intact. Fern can still use the phrase or weave a variation. Check the Chronicle for the difference between teaching a meaning and keeping its effect.
 
 Trace the first difference to its source.
 
@@ -35,19 +44,33 @@ Trace the first difference to its source.
 - **Saved effects.** Run `python3 -B test.py ActionSelection.test_lichen_is_a_reversible_effect Forest.test_sky_does_not_change_the_fire`. Trace [the actions](../../../../actions.py) through [world.tend and Change.recorded](../../../../world.py). Check unrelated belongings, fire stage and wood at a fixed time.
 - **Appearance.** Run `node --test test/clearing.test.mjs`. Follow [the clearing model](../../../../web/clearing-model.mjs) into [the drawing](../../../../web/clearing.mjs). Use **Visual study** below to compare PixiJS and SVG on phone and desktop. Check that the same choices remain legible with reduced motion. The study uses fixtures and cannot prove a lesson was shared.
 
+## Two ways to keep a look
+
+**For human observation**, use the goals under “Trust in a shared language” in the [roadmap](../../../../docs/roadmap.md). Give each person one first encounter. Record their first choice before help. Keep the scripted comparison and its answers out of sight.
+
+**For a scripted replay**, start with `python -B test.py --kernel Spirit.test_invent_borrow_and_weave` in the kernel environment. It covers the woven case. To compare both paths, use a fresh disposable forest with a fixed clock.
+
+1. At Fern, teach “moonlichen” as “wear silver, then bring in the mist” and try it. At Moss, submit “Silver dusk means moonlichen, then hang a lantern”. At Ash, submit “Still evening means wear silver, then bring in the mist, then hang a lantern”.
+2. Capture both [first views](game-ui-ux.md) before approval. Only Silver dusk should say it follows changes to “moonlichen”. To repeat the [prototype comparison](../../../../docs/research.md), reset the scene in a disposable copy and add only “I’ll keep these steps if other spells change.” to the plain review. Exercise **Share** and typed “Yes, try it” in separate runs.
+3. At Reed, preview and cast each phrase from green lichen, clear sky and no lantern. Both should give silver, mist and a lantern. Restore with “wear green, then clear the mist, then clear the lantern” between casts. Undo would remove the witnessed use from the Chronicle.
+4. As in `Spirit.repair` in [kernel.py](../../../../test/kernel.py), seed only the failed standing needed to invite a correction. At Fern, say “moonlichen”, teach “wear copper” and confirm it. Repeat both previews and casts at Reed. Silver dusk should give copper and a lantern, leaving the sky alone. Still evening should keep silver, mist and a lantern.
+5. Check that the Chronicle keeps the earlier silver use and credits “moonlichen” only in Silver dusk. In a separate check, hold two fresh proposals across the correction. Only the woven one should require another review.
+
 ## Visual study
 
 Run `./run.sh study` and open [the local clearing](http://127.0.0.1:8797/study). This mode needs Python 3. The [asset script](../../../../scripts/prepare_pixi.py) verifies the pinned PixiJS archive and caches it under `state/pixi`. Only the first download needs access to the npm registry. No Docker image, player or save is needed.
 
 The [study](../../../../test/visual/study.js) feeds local examples into [the game's clearing](../../../../web/clearing.mjs). Choose **Cold**, type “tend the fire” and switch between PixiJS and SVG. Check the draft, the spirit's response and the fire stage. **Learn** and **Echo** demonstrate memory gestures without teaching the forest.
 
-With Playwright and Chromium available, run `node test/visual/check.cjs` in a second terminal. The [browser check](../../../../test/visual/check.cjs) exercises phone and desktop layouts, six terrains, four fire stages, belongings, recognition, reload and WebGL loss while tending. For a different port, set `PREVIEW_PORT` in both terminals.
+With Playwright and Chromium available, run `node test/visual/check.cjs` in a second terminal. The [browser check](../../../../test/visual/check.cjs) exercises phone and desktop layouts, six terrains, four fire stages, belongings, recognition, reload and WebGL loss while tending. It changes the device pixel ratio (DPR) from 1 to 2 to 3 and back to 1. The same canvas should keep its CSS size and render at up to 2×. For a different port, set `PREVIEW_PORT` in both terminals.
 
 For real lessons, stop the study with Ctrl+C and run `./run.sh preview`. The preview uses the standalone Docker image described under “Run locally” in the [README](../../../../README.md). [The playable game](http://127.0.0.1:8797/) saves separately in `state/pixi/save/local`. The fixture at `/study` stays isolated. Ctrl+C stops the preview and preserves its save. Use a fresh disposable forest for scripted teaching.
 
 ## Browser journeys
 
-Use Node 22 or later, Playwright with Chromium, Docker and a compatible local image. See “Run locally” in the [README](../../../../README.md). Run `node -p 'require.resolve("playwright")'` to check module resolution. [CI](../../../../.github/workflows/tests.yml) pins the tested version. Interactive scenes also need the full Chromium browser, which `playwright install chromium` provides. If `web/pixi.min.mjs` is missing, run `python3 scripts/prepare_pixi.py` first. The [return check](../scripts/check_return.cjs) and [discovery study](../../../../test/discovery-study.cjs) share a [disposable forest](../../../../test/browser.cjs). It copies the game code and web assets, binds to loopback, verifies startup and keeps game time independent of the browser. The save disappears with the container.
+Use Node 22 or later, Playwright with Chromium, Docker and a compatible local image. See “Run locally” in the [README](../../../../README.md). Run `node -p 'require.resolve("playwright")'` to check module resolution. [CI](../../../../.github/workflows/tests.yml) pins the tested version. Interactive scenes also need the full Chromium browser, which `playwright install chromium` provides. If `web/pixi.min.mjs` is missing, run `python3 scripts/prepare_pixi.py` first.
+
+The [return check](../scripts/check_return.cjs), [discovery study](../../../../test/discovery-study.cjs), [hesitation check](../../../../test/hesitation.cjs) and [sound check](../../../../test/sound.cjs) each start a [disposable forest](../../../../test/browser.cjs). The setup copies the game code and web assets, binds to loopback, verifies startup and keeps game time independent of the browser. The save disappears with the container.
 
 ~~~sh
 node .agents/skills/spark-forest/scripts/check_return.cjs dialogue
@@ -65,6 +88,8 @@ The last command runs all three in one forest. Earlier lessons and existing clea
 **Follow the return.** Fern taught a way to relight. Moss added a lantern. Check that the notice names the variation without adding it to the local spell list. After reload, find the original in the Chronicle and the variation by looking up Moss. Compare a preview with a cast. Verify three logs remain, a lantern appears, one new turn lands and both places appear in the history.
 
 For two fresh visitors who each start without the inherited spell, run `node test/discovery-study.cjs`. One repeats a witnessed use and one builds on it. The scripted route supplies the place name. Human discovery needs separate observation.
+
+For the private lesson check, run `node test/lesson-preview.cjs <disposable-loopback-url>` on a fresh, empty server. Compare `/?review=visual` with the default verbal review at the same place. Only the reviewing tab should show the proposed lichen or sky. **No thanks** should reveal any changes the other visitor made meanwhile. See “Private visual review” in the [baseline](../../../../research/baseline/README.md).
 
 For first arrival, held Enter, draft recovery, two visitors at the last log, delayed requests, renames and map borrowing, run `node test/discovery.cjs <disposable-loopback-url> <new-screenshot-directory>` against a separate fresh world. The [journey](../../../../test/discovery.cjs) teaches public phrases. [CI](../../../../.github/workflows/tests.yml) shows the isolated setup.
 

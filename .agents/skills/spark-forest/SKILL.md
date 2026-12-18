@@ -113,7 +113,7 @@ Compare the receipt, the spirit’s line and the Chronicle against the same turn
 
 Keep the clearing quiet. Let players type, decline or invent. Give the spirit short lines. Reserve golden threads for memory.
 
-Leave forest loss out of unsolicited hints.
+Leave forest loss out of unsolicited hints. On a preview, a direct cast or a lesson review that offers “Yes, try it”, the spirit hesitates and warns if the whole request would end the forest here. The player can still go ahead.
 
 Preserve touch, keyboard, silence and reduced motion. Don't make animation, sound, visual effects or social participation prerequisites for understanding or acting.
 

@@ -5,6 +5,7 @@ Corrections travel through dependent expressions and reset their standing.
 """
 import asyncio, json, tempfile, threading
 from contextlib import ExitStack
+from copy import copy
 from dataclasses import replace
 from pathlib import Path
 
@@ -90,7 +91,6 @@ class Spark:
     def load_grammar(self, grammar: Path):
         """Replace the complete grammar on an idle engine, including phrase standing."""
         self.grammar = grammar
-        cat = parse_catalogue(json.dumps(CATALOGUE).encode(), f"{FOREST}-catalogue")
         # Each save owns one shared grammar. Its forest ID is metadata, not
         # part of the player's words or the links between learned phrases.
         rows = json.loads(grammar.read_text()) if grammar.exists() else []
@@ -99,12 +99,16 @@ class Spark:
             if row["kind"] == "taught" and row["provenance"].get("chat_id") != FOREST:
                 row["provenance"]["chat_id"] = FOREST
                 migrated = True
+        self._load_rows(rows)
+        if migrated:
+            self.persist(rows)
+
+    def _load_rows(self, rows):
+        cat = parse_catalogue(json.dumps(CATALOGUE).encode(), f"{FOREST}-catalogue")
         self.store = ConstructionStore(LocalGrammar(rows))
         self.rt = Runtime(FOREST, self.engine, EmptyReader(), default_registry(list(cat.tools)), store=self.store,
                           lexicon=Lexicon([], QuestionMap.load()), cards=cat.cards, record_standing=False)
         self.rt.start()
-        if migrated:
-            self.persist(rows)
 
     def read(self, text, player, apply):
         """Read a turn and walk its program, each step through ``apply(step) -> bool`` (the architect's dry run).
@@ -174,6 +178,20 @@ class Spark:
                 self.store.update(removes=[s.id for s in draft.specs], replacing_taught=True)
                 load_store(self.store, self.engine)
         return list(draft.problems)
+
+    def read_proposed(self, form, body, player, read):
+        """Read in a private store without saving. Restore the shared engine before releasing it."""
+        with LOCK:
+            trial = copy(self)
+            try:
+                trial._load_rows([row.to_json() for row in self.rows()])
+                draft = trial.draft(form, body, player)
+                if draft.problems:
+                    return {}
+                confirm(trial.store, trial.engine, draft.draft_id, by=player)
+                return read(trial)
+            finally:
+                load_store(self.store, self.engine)
 
     def confirm(self, form, body, player, *, verify=None):
         """The phrase is the forest's, in place of the one it had; what is built on it starts afresh too."""

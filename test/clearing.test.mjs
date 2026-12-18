@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  clearingModel, memoryModel, spiritHome, carryPose, rosette, signLines, spellNotes
+  clearingModel, memoryModel, spiritHome, carryPose, rosette, signLines, spellNotes, added, glints, blooms, blossom
 } from "../web/clearing-model.mjs";
-import { scene } from "../web/art.mjs";
+import { scene, sprig } from "../web/art.mjs";
 
 const home = {name:"ridge", terrain:"ridge", mark:"Fern", things:["fire pit","log pile"],
   lit:true, fire:"embers", title:"Night moss", mist:true};
@@ -95,4 +95,37 @@ test("a woven spell inherits the opening of its family's song", () => {
     assert.equal(notes.length,4);
     assert(notes.every(hz => hz >= 392 && hz <= 1047));
   }
+});
+
+test("a spell's new things arrive in the colors and blossom of its plate, and other changes stay green", () => {
+  const was = {...home, things:["fire pit"]}, now = {...home, things:["fire pit","flowers"]};
+  const plain = glints(now, was), original = glints(now, was, [12345,12345]), variation = glints(now, was, [12345,45678]);
+  assert.equal(plain.length, 10);
+  assert(plain.every(point => point[4] === undefined));
+  assert.deepEqual(original.map(p => p.slice(0,4)), plain.map(p => p.slice(0,4)));
+  const {leaf, petal, petals} = blossom([12345,12345]);
+  assert.deepEqual(new Set(original.map(p => p[4])), new Set([leaf, petal]));
+  // A relative keeps the family's leaf and shows its own petal.
+  const family = point => point[4] === leaf;
+  assert.deepEqual(variation.map(family), original.map(family));
+  assert.equal(variation.find(p => !family(p))[4], blossom([12345,45678]).petal);
+  assert(sprig([12345,12345]).includes(petal) && sprig([12345,12345]).includes(leaf));
+  const opening = {spell:[12345,12345], things:added(now, was)};
+  assert.deepEqual(opening.things, ["flowers"]);
+  assert.match(scene(now, was, opening), new RegExp(`class="glint"[^>]*fill="${petal}"`));
+  assert.doesNotMatch(scene(now, was), new RegExp(`fill="${petal}"`));
+  assert.deepEqual(glints(now, {...was, mark:"elsewhere"}, [12345,12345]), []);
+  // One blossom per thing the spell made, only for a spell, with the plate's petals.
+  assert.deepEqual(blooms(now), []);
+  assert.deepEqual(blooms(now, opening), [[152,448]]);
+  assert.deepEqual(added(now, {...was, mark:"elsewhere"}), []);
+  // A returning visitor's blossom needs the remembered thing to still be here, somewhere to stand.
+  assert.deepEqual(blooms(now, {spell:[12345,12345], things:["fire pit"]}), [[195,446]]);
+  assert.deepEqual(blooms(now, {spell:[12345,12345], things:["bench"]}), []);
+  assert.deepEqual(blooms(now, {spell:[12345,12345], things:["lichen"]}), []);
+  const arrival = scene(now, undefined, opening);
+  assert.equal(arrival.match(/class="arrival"/g).length, 1);
+  assert.equal(arrival.match(/class="petal"/g).length, petals);
+  assert.equal(sprig([12345,12345]).match(/class="petal"/g).length, petals);
+  assert.doesNotMatch(scene(now, was), /class="arrival"/);
 });

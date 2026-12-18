@@ -46,7 +46,7 @@ Anyone here can name it. Use `say` with a new word or “call that <name>”.
 An explicit “call that” also works after a single change when `sequence` is empty.
 Include `observed` with the current `last.id` to guard against a new turn.
 A review with `question.memory` refers to those recent steps. Use `teach`
-to revise, `cancel` to dismiss, or `confirm` with `source: "save"` and the
+to revise, `cancel` to dismiss, or `confirm` with `"try_now":false` and the
 review fields to share it. A demonstration never runs again on confirmation.
 If another turn intervenes, the reply can be a fresh review of the same
 definition. Read it and ask for approval again before submitting the new
@@ -87,6 +87,23 @@ contrasting memories of direct use. Send the returned `about` with “What other
 the live connections. “What happened last time?” can recall a use that
 ended a forest even though it earned no successful use.
 
+When `GET /api/forest?at=<mark>` returns an `arrival_memory`, its `words`
+name the spell behind a change you can still see. The first greeting leaves
+the spell unnamed. On return, the spirit can name both spells in
+`arrival_memory.woven`, as in “Someone wove ‘mothlight’ into ‘mistwing’ and
+brought in this mist.”
+
+For a return visit, add `&after=<id>` to the request using the `last.id` from
+your previous visit here. Send the same number as `after` with either question.
+To keep Undo from switching the question to an older spell, send the current
+`last.id` as `observed` and `arrival_memory.trace` as `arrival`. Use `0` if
+there’s no turn and `""` if there’s no memory.
+
+- Ask “What words did they use?” about the remembered change. Send the
+  returned `about` with “What does that mean?” to preview the spell today.
+- Ask “What changed?” for the latest local change since your visit. A
+  later action may have left the woven spell’s effect in place.
+
 ## Read or leave a sign
 
 A clearing or neighbour can include `sign` with either `{"to":"Willowbrook"}`
@@ -115,12 +132,20 @@ that need none. Include the extra fields below in the same JSON object.
   A confirmed lesson can have an origin before it has any recorded uses.
 - `preview` takes a phrase and explains its current meaning and recorded origin.
   A resolved preview includes ordered `steps` with `tool` and `thing`. Use these
-  to inspect the plan. Nothing runs during a preview. To act, send `say` with
+  to inspect the plan. `forest_loss` is true only when the resolved steps would
+  end the forest here. Nothing runs during a preview. To act, send `say` with
   the exact `words` as text and include the returned
-  `reading`. A changed reading comes back for review.
+  `reading`. A change to the meaning or what would catch fire brings the
+  spell back for review. If the risk changes while the turn is queued, the
+  spirit leaves the clearing alone.
 - `listen` asks the spirit what it sees.
 - `say` requests an action here. Use `about` from the previous reply for a follow-up
   like “what does that mean?”. A `naming` reply is only a suggestion.
+  A fire among dry brush, low branches or hay ends the forest for everyone.
+  If your request would do that, nothing runs. The reply has `forest_loss` true,
+  a `warning` naming what would catch fire, and `words` with a `reading`.
+  Choose something else, or send `say` again with those exact `words` and the
+  `reading` to go ahead.
 - If `say` returns both a `command` label and a `reading`, an older lesson shares
   those words with a command. Neither has run. For the lesson, follow the
   `preview` instructions above. For the command, send `command` with the original
@@ -155,10 +180,13 @@ request before repeating it. Repeating an action can spend another log.
 2. When `ask` is true, send `teach` with the returned `question` object and a definition
    in `text`. Try “wear silver, then bring in the mist”. Include another phrase to
    follow future corrections to it, or describe the steps directly to keep them independent.
-3. Read the review. If `confirm` is true, send `confirm` with its exact `question`,
-   `definition` and `proposal` to share those words and try them here. You can
-   include `"source":"save"` on confirmation to share without running the
-   actions again (`{"move":"save"}` in the runner). Send `teach` again to
+3. Read the review. If `forest_loss` is true, trying the whole request here
+   would end the forest. Sharing the lesson alone is safe.
+   If `confirm` is true, send `confirm` with its exact `question`,
+   `definition` and `proposal`. Use `"try_now":false` to share the words
+   (`{"move":"save"}` in the runner) or `"try_now":true` to also cast here.
+   Older clients that omit this field still cast unless they send `"source":"save"`.
+   Send `teach` again to
    revise. Include the reviewed `definition` with a correction like “just the mist”.
    Review any changed meaning before agreeing.
 4. Keep the question in your own conversation. To abandon the lesson, discard it.

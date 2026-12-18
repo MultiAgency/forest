@@ -14,10 +14,10 @@ understanding. Say **yes** to share the spell, **no** to let it go, or tell
 the spirit what you meant. Remembering a demonstration never repeats it.
 When someone says “hello” in another clearing, flowers can greet them.
 
-If the spirit asks for a definition, tap steps in order or type your own.
+If the spirit asks for a definition, type your own or open **Ideas** and tap steps in order.
 Say “yes” to share it or “yes, try it” to run a new lesson too.
 Now someone else can use those words, even in another clearing. Tap the spirit to
-hear what it sees or choose **Hint** while teaching. Open **Spells** in the
+hear what it sees. Open **Spells** in the
 Chronicle to explore what people taught or cast here. Tap a spell to hear what it
 would do here. **Cast** puts it to work.
 
@@ -94,7 +94,7 @@ Agents use the same public moves as players. See the [local move reference](web/
   shared goal. Offer a spell, see where it fails and bring back a variation.
 - [Study records](research/README.md) connect each research question to the protocol and evidence.
 - Run `python3 -B test.py` and `node --test test/*.test.mjs` for the offline game tests.
-  CI uses Python 3.12 and Node 22.
+  CI uses Python 3.12 and Node 26.
 
 ## Planning
 

@@ -56,7 +56,11 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
     const x=195+Math.sin(i*34)*43, y=419+Math.cos(i*29)*9;
     ash.ellipse(x,y,2+i%5,.8+i%3).fill({color:i%3?0x151522:0xb7a298,alpha:.55});
   }
-  const coals=Array.from({length:11},(_,i)=>shine(base,158+i*7,416+sin(i*4)*6,14,8,0xff530b));
+  // Three bright fissures among the charred logs survive a grayscale view.
+  const coals=Array.from({length:11},(_,i)=>{
+    const core=i===3 || i===5 || i===7;
+    return shine(base,160+i*7,416+sin(i*4)*6,core?19:13,core?11:7,core?0xffb856:0xff530b);
+  });
   let lessonStart, top=0, height=480, terrain;
   return {
     resize(visibleHeight) {
@@ -78,12 +82,12 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
         terrain=c.terrain;
       }
       lichen(c.name+"/"+c.lichen, () => lichenTexture(paint,c));
-      const key = JSON.stringify([seed,c.terrain,c.things,c.title,c.sign,c.boardShift,c.mark,c.tended,c.distant]);
+      const key = JSON.stringify([seed,c.terrain,c.things,c.title,c.sign,c.mark,c.tended,c.distant]);
       furnishings(key, () => surroundings(paint,c,seed));
       kettle.visible=copper.visible=c.things.includes("kettle");
     },
     animate(t,c,cues,pulse) {
-      const {reduced,learning,familiar,carry}=cues, level=c.fire;
+      const {reduced,learning,familiar,carry,tuck}=cues, level=c.fire;
       const heat=Math.min(1,pulse);
       cargo.visible=!!carry;
       kettle.tint=0x969bb7+Math.round(heat*102)*0x10000+Math.round(heat*83)*0x100;
@@ -102,7 +106,7 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
       }
       coals.forEach((s,i)=>{
         s.visible=level==="embers";
-        s.alpha=.72+sin(t*2+i)*.2;
+        s.alpha=.85+sin(t*2+i)*.13;
       });
 
       if(!learning) lessonStart=undefined;
@@ -110,7 +114,7 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
       const u=learning?(reduced ? .5 : Math.min(1,(t-lessonStart)/1.4)):0;
       const remembered=familiar || learning;
       const intertwined=cues.composed;
-      const attentive=remembered || cues.mood==="unsure";
+      const attentive=remembered || cues.mood==="unsure" || (cues.hesitating && level==="cold");
       const cold=level==="cold" && !attentive;
       const rise=sin(PI*u);
       const [x,y]=spiritHome(c,attentive);
@@ -122,13 +126,14 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
         spirit.scale.set(1);
       } else {
         const wake=cues.wake && !reduced ? Math.max(0,1-(performance.now()-cues.wake)/1150) : 0;
-        const bob=sin(t*1.24)*(cold?1:3.5)-rise*14;
-        spirit.position.set(x+(258-x)*wake+sin(t*.65)*2,Math.max(top+30,y+(411-y)*wake*wake+bob-16*sin(PI*wake)));
-        spirit.rotation=(cold ? .2 : attentive ? -.34 : -.12)+sin(t*.84)*.065+rise*.41+wake;
+        const bob=sin(t*1.24)*(cold?1:3.5)*(1-tuck)-rise*14;
+        spirit.position.set(x+(258-x)*wake+sin(t*.65)*2*(1-tuck),Math.max(top+30,y+(411-y)*wake*wake+bob-16*sin(PI*wake)));
+        spirit.rotation=((cold ? .2 : attentive ? -.34 : -.12)+sin(t*.84)*.065)*(1-tuck)+rise*.41+wake;
         spirit.scale.set(cold ? .74 : attentive ? 1.17 : 1);
       }
+      body.scale.set(1-.22*tuck,1-.1*tuck);
       body.alpha=cold ? .68 : 1;
-      halo.alpha=cold ? .05 : .25+rise*.27;
+      halo.alpha=(cold ? .05 : .25+rise*.27)*(1-.85*tuck);
       face.clear();
       for(const x of [-4.4,4.4]) {
         if(learning && u>.26 && u<.78) {
@@ -142,21 +147,22 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
       lines.clear();
       const strands=5+Math.min(4,cues.lessons);
       const color=remembered ? 0xffcb68 : filament(c.lichen);
+      const spread=1-.7*tuck;
       tips.forEach(({light,bead},i)=>{
         light.visible=bead.visible=i<strands;
         if(i>=strands)return;
-        const side=i*4/(strands-1)-2, sway=sin(t*1.46+i*.65+seed%13);
-        const x=side*(cold?3:8)+sway*3;
-        const y=(cold?22:37)-Math.abs(side)*4+cos(t*1.25+i)*2;
+        const side=i*4/(strands-1)-2, sway=sin(t*1.46+i*.65+seed%13)*(1-tuck);
+        const x=(side*(cold?3:8)+sway*3)*spread;
+        const y=((cold?22:37)-Math.abs(side)*4+cos(t*1.25+i)*2*(1-tuck))*cues.filamentScale;
         const mid=intertwined && !cold ? -x+side*2 : x*.6+sway*3;
         const forkX=.125*side*2-.75+.375*mid+.125*x;
         const forkY=.375+.375*13+.375*y*.53+.125*y;
         lines.moveTo(side*2,3).bezierCurveTo(-2,13,mid,y*.53,x,y)
-          .moveTo(forkX,forkY).quadraticCurveTo(mid+2,y*.65,x+4,y-4)
-          .stroke({width:remembered?1:.64,color,alpha:cold ? .26 : .86,cap:"round"});
+          .moveTo(forkX,forkY).quadraticCurveTo(mid+2*spread,y*.65,x+4*spread,y-4)
+          .stroke({width:(remembered?1:.64)+.3*tuck,color,alpha:cold ? .26 : .86,cap:"round"});
         light.position.set(x,y);
         bead.position.set(x,y);
-        light.alpha=remembered ? .88 : .12;
+        light.alpha=(remembered && !cues.hesitating ? .88 : .12)*(1-tuck);
         bead.tint=remembered?0xffefb5:color;
         bead.alpha=cold ? .18 : .86;
       });
