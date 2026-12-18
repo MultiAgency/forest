@@ -17,12 +17,15 @@ RUN mk setup --component fcg-go --component wordnet
 ENV MK_TURN_SPACY_MODEL=en_core_web_sm HF_HUB_OFFLINE=1
 WORKDIR /forest
 
-FROM kernel AS game
+FROM kernel AS checked
 COPY actions.py agents.py chronicle.py feedback.py game.py kernel_runtime.py language.py moderation.py stewardship.py provider.py residents.py server.py spark.py web_assets.py world.py ./
-RUN --mount=type=bind,source=test.py,target=/forest/test.py \
-    --mount=type=bind,source=test,target=/forest/test \
-    --mount=type=bind,source=scripts,target=/forest/scripts \
-    python -B test.py --kernel
+COPY test.py ./
+COPY test/*.py ./test/
+COPY scripts/*.py ./scripts/
+RUN python -B test.py --kernel && rm test.py
+
+FROM kernel AS game
+COPY --from=checked /forest/*.py ./
 COPY web/index.html web/play.md web/game.css web/*.mjs ./web/
 COPY --from=artwork /forest/web/pixi.min.mjs ./web/
 EXPOSE 8787
