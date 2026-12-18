@@ -1,4 +1,4 @@
-"""Exercise the 24-request ceiling and paired replay with an offline fake provider."""
+"""Exercise the opening ceiling and replay fresh paired studies without a provider."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,3 +25,9 @@ if __name__ == "__main__":
         assert all(v["events"][0]["consult"] for v in data["visits"])
         assert sum(a.get("reasoning_tokens") == 0 for a in data["attempts"].values()) == 12
         replay(root, opening=True)
+
+    with TemporaryDirectory() as temp:
+        root = Path(temp) / "fourteen-improved"
+        root.mkdir()
+        study(root, 192, ask=lambda *args, **kwargs: ({"move": "leave"}, {}))
+        replay(root, improved=True)

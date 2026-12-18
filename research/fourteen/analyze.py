@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from research.twelve.analyze import validate_attempts
+from world import FIRE_TEXT, PILE
 
 
 def score(visit):
@@ -37,6 +38,15 @@ def validate(data, *, opening=False):
         raise ValueError("Unmatched visits")
     starts = {}
     for v in visits:
+        for state in [v["initial"], *(e["after"] for e in v["events"] if "after" in e)]:
+            fire, logs, things = state["fire"], state["logs"], state["things"]
+            burning = fire in FIRE_TEXT and fire != "cold"
+            if ((fire is not None and fire not in FIRE_TEXT) or
+                    (fire is not None) != ("fire pit" in things) or state.get("lit") is not burning):
+                raise ValueError("Fire disagrees with clearing")
+            if (type(logs) is not int or not 0 <= logs <= PILE or
+                    (logs > 0) != ("log pile" in things)):
+                raise ValueError("Logs disagree with clearing")
         if starts.setdefault(v["branch"], v["initial"]) != v["initial"]:
             raise ValueError("Different starting states")
         previous = {}
@@ -45,6 +55,10 @@ def validate(data, *, opening=False):
                 raise ValueError("Action after departure")
             if i >= 6 and event["move"] not in ("teach", "save", "cancel"):
                 raise ValueError("Extra decision outside a lesson")
+            if "outcome" in event or "after" in event:
+                if (event["move"] not in ("say", "confirm") or "after" not in event or
+                        event.get("outcome") not in ("changed", "unchanged", "refused", "lost")):
+                    raise ValueError("Settlement disagrees with move")
             if event["saw_memory"] != (v["stage"] == "evidence" and bool(previous.get("consult"))):
                 raise ValueError("Memory exposure mismatch")
             previous = event

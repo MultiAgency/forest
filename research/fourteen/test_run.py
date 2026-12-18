@@ -22,6 +22,16 @@ class Reliability(unittest.TestCase):
         self.assertEqual((result["goals"], result["losses"]), (3, 2))
         self.assertEqual(result["consulted"] + result["direct"] + result["combined"], 0)
 
+    def test_rejects_contradictory_clearing_records(self):
+        from research.fourteen.analyze import summary
+        data = json.loads(Path(__file__).with_name("improved.json").read_text())
+        visit = next(v for v in data["visits"] if v["branch"] == "flowers-familiar" and v["stage"] == "language")
+        final = next(e["after"] for e in reversed(visit["events"]) if "after" in e)
+        for state, change in ((final, dict(lit=False)), (final, dict(fire=None)),
+                              (final, dict(logs=0)), (visit["initial"], dict(lit=True))):
+            with self.subTest(change=change), patch.dict(state, change), self.assertRaises(ValueError):
+                summary(data)
+
     def test_naming_opportunity_is_distinct_from_naming(self):
         from research.fourteen.naming import classify
         obs = dict(look={"sequence": ["a", "b"]}, response={}, lesson_only=False)

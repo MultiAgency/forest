@@ -223,11 +223,8 @@ def read(text, ref, mine, *, everyday=False):
     places = {s["place"] for s in got.get("steps", [])} & {c["name"] for c in WORLD.clearings()} - {mine["name"]}
     if places: return {"elsewhere": places.pop()}
     line = text.lower().strip(" .!?")
-    parts = split(line, everyday=everyday)
+    parts = split(line)
     if len(parts) < 2:
-        if everyday and len(parts) == 1 and line.startswith(("please,", "can you,", "could you,")):
-            # Retry the whole polite request without the courtesy comma.
-            return read(parts[0], ref, mine, everyday=True)
         if everyday and (action := ordinary_action(text)):
             return read(action, ref, mine)
         return {"lost": text}
@@ -325,7 +322,7 @@ def request_context(pending, ref, mine):
         # Confirmation repeats the original request through Dialogue.say.
         got = read(text, ref, mine, everyday=True)
         # A correction can already be read in full using its old meaning.
-        parts = split(text.lower().strip(" .!?"), everyday=True) if "lost" in got else got.get("parts", [])
+        parts = split(text.lower().strip(" .!?")) if "lost" in got else got.get("parts", [])
         if len(parts) > 1:
             for part in parts:
                 yield from clauses(part)
@@ -778,7 +775,7 @@ class Dialogue:
                 if (text.lower().startswith(("just ", "only ")) and
                         isinstance(previous, str) and 0 < len(previous) <= 200):
                     prior = definition(previous, plain(self.question.asked, here))
-                    text = correction(text, read(prior, self.ref, here).get("steps", []))
+                    text = correction(text, read(prior, self.ref, here, everyday=True).get("steps", []))
                 answer = self.teach(text)
         elif action in ("say", "command"):
             source = body.get("source")
@@ -1189,7 +1186,7 @@ class Dialogue:
             return problem
         original = meaning
         meaning = definition(original, plain(asked, mine))
-        got = read(meaning, self.ref, mine)
+        got = read(meaning, self.ref, mine, everyday=True)
         if "steps" not in got:
             return self.question.ask(f"I don't follow “{got.get('lost', meaning)}”. Can you say that part another way?")
         words, body = portable(asked, mine), []
@@ -1206,7 +1203,15 @@ class Dialogue:
             body[0] = "build {X} at {P}"
         elif any("{X}" in p["form"] and concrete(p["form"], words) == words for p in SPARK.known()):
             return self.question.ask("Start by building the thing you named. What should go with it?")
+        parents = [form for i in got["used"] if (form := SPARK.phrase(i)["form"]) != words]
         problems = SPARK.validate(words, body, self.ref)
+        if problems and any(clause in parents for clause in body) and all(
+                "does not read in the live grammar" in problem for problem in problems):
+            # The kernel can read “nightfall at the P” where “nightfall at P”
+            # fails. Keep the parent reference and validate the whole lesson again.
+            body = [clause.replace(" at {P}", " at the {P}") if clause in parents else clause
+                    for clause in body]
+            problems = SPARK.validate(words, body, self.ref)
         if any("already the live" in p for p in problems):
             return pending.ask("That's what I do already. What else could I do?")
         if problems:
@@ -1228,10 +1233,8 @@ class Dialogue:
         if len(context) > 1 and None in context and all(c is None or c[0] for c in context):
             steps = [s for c in context for s in (got["steps"] if c is None else c[0])]
             prompt += f" For the whole request I'll {describe(steps)}."
-        parents = [plain(SPARK.phrase(i)["form"], mine) for i in got["used"]
-                   if SPARK.phrase(i)["form"] != words]
         if parents:
-            prompt += " This follows changes to " + ", ".join(f"“{p}”" for p in parents) + "."
+            prompt += " This follows changes to " + ", ".join(f"“{plain(p, mine)}”" for p in parents) + "."
         if not pending.interrupted_by:
             prompt += " Shall I remember?"
         lesson = Lesson(form=words, body=body, steps=got["steps"], original=original, definition=meaning,
@@ -1257,7 +1260,7 @@ class Dialogue:
             if color_examples(color, tail, self.ref, mine) != lesson.examples:
                 self.cancel()
                 return {"stale": True, "reply": "Those words have changed. Ask me again."}
-        current = read(lesson.definition, self.ref, mine)
+        current = read(lesson.definition, self.ref, mine, everyday=True)
         if (current.get("steps") != lesson.steps or
                 lesson_revisions(lesson.form, current["used"]) != lesson.revisions or
                 request_context(pending, self.ref, mine) != lesson.context):

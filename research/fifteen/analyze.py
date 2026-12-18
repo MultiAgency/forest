@@ -1,5 +1,6 @@
 """Count later use separately from learning and immediate confirmation."""
 
+from world import FIRE_TEXT
 
 SCHEDULES = {"return": (0, 0, 0, 0, 0, 5), "rotate": tuple(range(6))}
 BUDGET = sum(map(len, SCHEDULES.values())) * 8 * 2  # Eight turns, one retry each.
@@ -49,6 +50,7 @@ def validate(data):
             rows = [e for e in events if e["evening"] == night]
             if not rows or rows[0].get("before") not in (None, "cold"):
                 raise ValueError("Missing evening or warm start")
+            lit = False
             for turn, e in enumerate(rows, 1):
                 if (turn, resident) != (e["turn"], e["resident"]):
                     raise ValueError("Unexpected schedule")
@@ -56,6 +58,20 @@ def validate(data):
                     raise ValueError("Extra ordinary decision")
                 if e["move"] in ("leave", "missing") and turn != len(rows):
                     raise ValueError("Decision after departure")
+                # Each evening takes at most eight seconds. A warm hearth cannot cool between turns.
+                before, outcome, fed = e.get("before"), e.get("outcome"), e.get("fed", False)
+                if e["move"] != "missing" and ((before is not None and before not in FIRE_TEXT) or
+                                               (before not in (None, "cold")) != lit):
+                    raise ValueError("Inconsistent fire before move")
+                if outcome is not None and (e["move"] not in ("say", "confirm") or
+                                            outcome not in ("changed", "unchanged", "refused", "lost")):
+                    raise ValueError("Settlement disagrees with move")
+                if type(fed) is not bool or (fed and outcome not in ("changed", "lost")):
+                    raise ValueError("Feed without a settled change")
+                if (type(e.get("lit")) is not bool or (outcome == "lost" and e["lit"]) or
+                        (outcome not in ("changed", "lost") and e["lit"] != lit)):
+                    raise ValueError("Inconsistent fire after move")
+                lit = e["lit"]
             missing = rows[-1]["move"] == "missing"
             visits.append(dict(branch=arm, stage=night, missing=missing,
                                events=rows[:-1] if missing else rows))

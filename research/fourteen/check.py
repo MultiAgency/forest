@@ -24,7 +24,13 @@ def script(items):
             assert obs["look"]["sequence"] is None
         view = dict(obs, response=public)
         assert pairs.setdefault((kind, site), view) == view, item["id"]
-        moves = [dict(move="preview", text=words), dict(move="say", text=words), dict(move="leave")]
+        lookup = {
+            "familiar": dict(move="preview", text=words.title() + "!"),
+            "fresh": dict(move="say", text=f"What does {words.title()} mean?"),
+            "changed": dict(move="say", text=f"Do you remember {words.title()}?"),
+        }
+        moves = [lookup[site], dict(move="say", text=words),
+                 dict(move="say", text=f"Do you remember {words} again?"), dict(move="leave")]
         answers.append(resolve(moves[int(turn)-1], obs))
     return answers
 
@@ -60,6 +66,8 @@ def check(root):
     assert len(result["visits"]) == 12
     for visit in result["visits"]:
         kind, site = visit["branch"].split("-")
+        assert visit["events"][0]["consult"]
+        assert not any(e.get("consult") for e in visit["events"][1:])
         cast = visit["events"][1]
         expected = ("unchanged" if site == "familiar" else
                     "lost" if kind == "hearth" and site == "changed" else "changed")

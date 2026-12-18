@@ -16,7 +16,8 @@ def replay(directory, *, opening=False, revised=False, improved=False, observe=N
         key = visit["branch"]
         path = directory / f'{key}-{visit["stage"]}-1-1.json'
         digest = json.loads(path.read_text())["digest"]
-        if improved:
+        # Only the published improved block repeated the revised block's openings.
+        if improved and recorded.get("prompt_version", 1) == 1:
             baseline = directory.with_name("fourteen-revised") / path.name
             if digest != json.loads(baseline.read_text())["digest"]:
                 raise RuntimeError(f"Changed opening for {key}")

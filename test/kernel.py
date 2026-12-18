@@ -353,6 +353,25 @@ class Spirit(unittest.TestCase):
         self.confirm("Bo")
         self.assertIn(before, game.SPARK.known())
 
+    def test_courtesy_comma_survives_teaching_and_attribution(self):
+        ask = game.Dialogue("Ann").respond("say", dict(text="Please, moonlichen"))
+        review = game.Dialogue("Ann").respond("teach", dict(question=ask["question"], text="wear silver"))
+        self.assertTrue(review.get("confirm"), review)
+        saved = game.Dialogue("Ann").respond("confirm", dict(review, source="save"))
+        self.assertTrue(saved.get("learned"), saved)
+        self.assertFalse(game.WORLD.issues)
+
+        bo = self.at("Bo")
+        preview = bo.preview("Could you, Moonlichen?")
+        use = bo.respond("say", dict(text="Please, moonlichen", reading=preview["reading"]))
+        self.assertEqual(game.last("Bo")["spoken"], "moonlichen")
+        self.assertEqual(game.forest("Ann", find="Bo")["memory"]["words"], "moonlichen")
+        self.assertIn("Bo", chronicle.last_telling(game.WORLD, "moonlichen"))
+        child = bo.respond("say", dict(text="Call that silverfall", observed=use["issue"]))
+        self.assertEqual(child["definition"], "moonlichen")
+        self.assertIn("follows changes", child["reply"])
+        self.assertNotIn("reading", bo.preview("Please, moonlichen, then hang a lantern"))
+
     def test_grammar_and_standing_belong_to_one_save(self):
         words = "silver sunset"
         self.at("Ann").say(words)
@@ -980,9 +999,29 @@ class Spirit(unittest.TestCase):
             self.assertIn(item, game.WORLD.of(name)["things"])
             self.assertEqual(game.WORLD.of(name)["lichen"], "silver")
 
+    def test_everyday_definitions_can_be_reviewed_corrected_and_composed(self):
+        ann = self.at("Ann")
+        review = ann.respond("say", dict(text="Nightfall means set aside firewood, then bring in the mist"))
+        self.assertTrue(review.get("confirm"), review)
+        self.assertIn("gather wood, then bring in the mist", review["reply"])
+        edit = game.Dialogue("Ann").respond("teach", dict(review, text="just the mist"))
+        self.assertEqual(edit["definition"], "bring in the mist")
+        review = game.Dialogue("Ann").respond("teach", dict(edit, text="gather dry firewood"))
+        self.assertTrue(game.Dialogue("Ann").respond("confirm", dict(review, source="save"))["learned"])
+        child = ann.respond("say", dict(text="Daybreak means plant flowers along the path, then nightfall"))
+        self.assertTrue(child.get("confirm"), child)
+        self.assertTrue(game.Dialogue("Ann").respond("confirm", dict(child, source="save"))["learned"])
+        self.assertFalse(game.WORLD.issues)
+        parent, descendant = chronicle.lessons(game.WORLD)
+        self.assertEqual(descendant["woven_from"], [parent["revision"]])
+        self.assertIn("issue", self.at("Bo").say("daybreak"))
+        self.assertEqual(game.last("Bo")["spoken"], "daybreak")
+        self.assertIn("flowers", game.WORLD.of("Bo")["things"])
+        self.assertTrue(logs(game.WORLD.of("Bo")))
+
     def test_courtesy_preserves_clarification(self):
         for request in ("plant flowers beyond the hedge", "gather wood for the next visitors"):
-            for prefix in ("", "Please ", "Please, ", "Could you ", "Can you ", "Can you please "):
+            for prefix in ("", "Please ", "Please, ", "Could you ", "Could you, ", "Can you ", "Can you please "):
                 reply = self.at("Ann").say(prefix + request)
                 self.assertEqual(reply, {"reply": "I’m not sure how to do that. Can you say it another way?"})
                 self.assertIsNone(self.at("Ann").question)
@@ -1033,10 +1072,16 @@ class Spirit(unittest.TestCase):
 
     def test_learned_phrase_precedes_ordinary_wording(self):
         ann = self.at("Ann")
+        pending = self.at("Cy").respond("say", dict(text="Nightfall means set aside firewood"))
+        self.assertTrue(pending.get("confirm"), pending)
         draft = ann.respond("say", dict(text="Set aside firewood means wear silver"))
         self.assertTrue(draft.get("confirm"), draft)
         saved = game.Dialogue("Ann").respond("confirm", dict(draft, source="save"))
         self.assertTrue(saved.get("learned"), saved)
+        revised = game.Dialogue("Cy").respond("confirm", dict(pending, source="save"))
+        self.assertTrue(revised.get("confirm"), revised)
+        self.assertIn("wear silver", revised["reply"])
+        self.assertEqual(len(chronicle.lessons(game.WORLD)), 1)
         self.assertIn("issue", self.at("Bo").say("Plant flowers along the path, then set aside firewood"))
         self.assertEqual(game.WORLD.of("Bo")["lichen"], "silver")
         self.assertEqual(logs(game.WORLD.of("Bo")), 0)

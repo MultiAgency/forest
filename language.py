@@ -111,6 +111,7 @@ THING = "(" + "|".join(sorted(KNOWN)) + r")\b"
 HEARD = [
     (re.compile(said, re.I), meant)
     for said, meant in (
+        (r"^(please|can you|could you), *", r"\1 "),
         (r"\b(?:bring in (?:the )?mist|make it misty)\b", "build the mist"),
         (r"\bcall (?:the )?(?:aurora|northern lights)\b", "build the aurora"),
         (
@@ -205,7 +206,7 @@ def ordinary_action(clause):
 
 def clarification(text, lost, preceding=0):
     """An unfinished list or an unfamiliar detail of a known task can be rephrased."""
-    parts = split(text.lower().strip(" .!?"), everyday=True)
+    parts = split(text.lower().strip(" .!?"))
     detail = re.match(
         rf"^(?:build|clear|remove|put|add) (?:a |an |the )?(?:{THING}|log)\s+"
         r"|^(?:gather|collect|stack|set aside|plant|place|leave)\b.*\b(?:flowers|wood|firewood|logs)\b",
@@ -330,15 +331,12 @@ def portable(text, mine):
     return text.removesuffix(place) + "{P}" if text.endswith(" " + place) else text
 
 
-def split(text, *, everyday=False):
+def split(text):
     """Split one level of a compound request. Carry the preceding verb over to bare objects."""
 
     def alone(part):
         return DETERMINER.sub("", part.split(" and ")[0]) in KNOWN
 
-    if everyday:
-        # Only after the kernel has tried the complete expression.
-        text = re.sub(r"^(please|can you|could you), *", r"\1 ", text)
     parts = [p for p in re.split(r"\s*(?:;|,|\.|\bthen\b)\s*(?:and |then )*", text) if p]
     if len(parts) == 1 and " and " in text:
         parts = text.split(" and ", 1)

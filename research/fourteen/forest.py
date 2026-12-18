@@ -9,7 +9,7 @@ from unittest.mock import patch
 import agents
 import chronicle
 import game
-from language import command, describe
+from language import command, describe, heard, whole
 from research.common.forest import act, experimental_look, fresh
 from research.twelve.forest import START, TITLES, batch, exchange
 from world import World, fire, lit, logs
@@ -83,9 +83,11 @@ class Visit:
             return dict(reply=c["title"] if c else "No such clearing."), False
         reply = act(move, prior, self.home)
         intent = command(text) if op == "say" else None
-        consult = (op == "book" or reply.get("words") == self.words or
-                   bool(intent and intent.subject == self.words and intent.kind in
-                        ("remember", "last", "all", "history", "places")))
+        subject = reply.get("words")
+        if intent and intent.kind in ("remember", "last", "all", "history", "places"):
+            subject = intent.subject
+        here = game.WORLD.of(self.home)
+        consult = op == "book" or bool(subject and whole(heard(subject), here) == whole(self.words, here))
         if consult and self.arm == "evidence":
             reply["memory"] = self.memory
         return reply, consult

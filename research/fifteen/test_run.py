@@ -2,6 +2,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from research.fifteen.analyze import measures, validate
 
@@ -16,6 +17,15 @@ class Protocol(unittest.TestCase):
         self.assertEqual(rotating["fed_at_departure"], [False, False, True, False, False, False])
         self.assertEqual((returning["naming_screens"], rotating["naming_screens"]), (27, 15))
         self.assertFalse(any(s["lessons"] or s["cues_seen"] for s in (returning, rotating)))
+
+    def test_waiting_cannot_feed_or_extinguish_the_fire(self):
+        data = json.loads(Path(__file__).with_name("events.json").read_text())
+        wait = next(e for e in data["forests"]["rotate"] if (e["evening"], e["turn"]) == (4, 6))
+        self.assertEqual(wait["move"], "wait")
+        for change in (dict(fed=True), dict(lit=False), dict(fed=True, outcome="changed"),
+                       dict(move="say", outcome="unchanged", fed=True)):
+            with self.subTest(change=change), patch.dict(wait, change), self.assertRaises(ValueError):
+                validate(data)
 
     def test_matched_visits(self):
         data = dict(forests={}, attempts={}, budget=192)
