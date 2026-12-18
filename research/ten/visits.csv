@@ -1,0 +1,10 @@
+block,arm,first,first_turn,goal_turn,first_use,productive,lessons,variant,variant_after_use,losses,replacement,pending,requests,encounter
+1,availability,part,3,,,false,2,false,false,0,false,false,7,{}
+1,understanding,part,1,,,false,0,false,false,4,false,false,6,"{""words"": ""hearthside gathering"", ""meaning"": ""put stones round the fire, then build a bench""}"
+1,witnessing,part,3,4,,false,0,false,false,0,false,false,7,"{""place"": ""Brook"", ""line"": ""Someone laid stones around the fire."", ""words"": ""hearthside gathering""}"
+2,availability,part,3,3,,false,1,false,false,0,false,false,8,{}
+2,understanding,part,3,4,5,false,0,false,false,0,false,false,6,"{""words"": ""hearthside gathering"", ""meaning"": ""put stones round the fire, then build a bench""}"
+2,witnessing,part,3,3,4,true,0,false,false,0,true,false,6,"{""place"": ""Brook"", ""line"": ""Someone laid stones around the fire."", ""words"": ""hearthside gathering""}"
+3,availability,part,3,3,,false,1,false,false,0,false,false,6,{}
+3,understanding,expression,1,,1,true,0,false,false,1,false,false,7,"{""words"": ""hearthside gathering"", ""meaning"": ""put stones round the fire, then build a bench""}"
+3,witnessing,expression,6,,6,true,0,false,false,5,false,false,7,"{""place"": ""Brook"", ""line"": ""Someone laid stones around the fire."", ""words"": ""hearthside gathering""}"

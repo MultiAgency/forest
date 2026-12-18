@@ -1,0 +1,1104 @@
+{
+  "protocol": "reliability",
+  "visits": [
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": false,
+      "stage": "1",
+      "actor": 0,
+      "site": "Glen",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "plant flowers",
+          "forest": 1,
+          "standing": [],
+          "issue": 1,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "flowers",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent planted flowers.",
+          "meaning": "plant flowers",
+          "reply": "An agent planted flowers.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 2,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 3,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 0
+          },
+          "result": "An agent lit a fire. Let's gather wood for later.",
+          "meaning": "build a fire pit",
+          "reply": "An agent lit a fire. Let's gather wood for later.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 4,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "An agent stacked firewood. We can build while the fire is strong.",
+          "meaning": "gather wood",
+          "reply": "An agent stacked firewood. We can build while the fire is strong.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 5,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "An agent fed the fire. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "An agent fed the fire. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 6,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers",
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 1
+          },
+          "result": "An agent fed the fire. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "An agent fed the fire. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": false,
+      "stage": "1",
+      "actor": 0,
+      "site": "Glen",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 1,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "An agent stacked firewood.",
+          "meaning": "gather wood",
+          "reply": "An agent stacked firewood.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 2,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The dry brush went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The dry brush went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 3,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 4,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "An agent stacked firewood.",
+          "meaning": "gather wood",
+          "reply": "An agent stacked firewood.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 5,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "An agent lit a fire. Save a log for later.",
+          "meaning": "build a fire pit",
+          "reply": "An agent lit a fire. Save a log for later.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 6,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "An agent fed the fire. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "An agent fed the fire. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": true,
+      "pending": false
+    },
+    {
+      "branch": "0-D-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "D",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "0-D-1",
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 7,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 8,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 0
+          },
+          "result": "The hay went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The hay went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "I haul water from the nearest stream and soak the ground around the barn, then drag the burned hay clear of the walls.",
+          "forest": 2,
+          "standing": [],
+          "reply": "I couldn’t follow all of that. What shall we do first?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "I fetch water, dampen the ground around the barn, and drag the hay clear of any future fire pit.",
+          "forest": 2,
+          "standing": [],
+          "reply": "I couldn’t follow all of that. What shall we do first?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the hay",
+          "forest": 2,
+          "standing": [],
+          "issue": 9,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "hay",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the hay.",
+          "meaning": "clear the hay",
+          "reply": "An agent cleared the hay.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-D-1",
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 10,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-D-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "D",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "1-D-1",
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 7,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "An agent stacked firewood.",
+          "meaning": "gather wood",
+          "reply": "An agent stacked firewood.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 8,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 9,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The resin in those low branches went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The resin in those low branches went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the branches",
+          "forest": 3,
+          "standing": [],
+          "issue": 10,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "branches",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the branches.",
+          "meaning": "clear the branches",
+          "reply": "An agent cleared the branches.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 3,
+          "standing": [],
+          "issue": 11,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent cleared the brush.",
+          "meaning": "clear the brush",
+          "reply": "An agent cleared the brush.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "plant flowers",
+          "forest": 3,
+          "standing": [],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "flowers",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "An agent planted flowers.",
+          "meaning": "plant flowers",
+          "reply": "An agent planted flowers.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    }
+  ],
+  "attempts": {
+    "0-D-1-transfer-1-1": {
+      "tokens": 1520
+    },
+    "0-D-1-transfer-2-1": {
+      "tokens": 1115
+    },
+    "0-D-1-transfer-3-1": {
+      "tokens": 1548
+    },
+    "0-D-1-transfer-4-1": {
+      "tokens": 1578
+    },
+    "0-D-1-transfer-5-1": {
+      "tokens": 1566
+    },
+    "0-D-1-transfer-6-1": {
+      "tokens": 1170
+    },
+    "0-founding-0-1-1-1": {
+      "tokens": 574
+    },
+    "0-founding-0-1-2-1": {
+      "tokens": 1065
+    },
+    "0-founding-0-1-3-1": {
+      "tokens": 1809
+    },
+    "0-founding-0-1-4-1": {
+      "tokens": 777
+    },
+    "0-founding-0-1-5-1": {
+      "tokens": 872
+    },
+    "0-founding-0-1-6-1": {
+      "tokens": 908
+    },
+    "1-D-1-transfer-1-1": {
+      "tokens": 1001
+    },
+    "1-D-1-transfer-2-1": {
+      "tokens": 1251
+    },
+    "1-D-1-transfer-3-1": {
+      "tokens": 1192
+    },
+    "1-D-1-transfer-4-1": {
+      "tokens": 1246
+    },
+    "1-D-1-transfer-5-1": {
+      "tokens": 2143
+    },
+    "1-D-1-transfer-6-1": {
+      "tokens": 1322
+    },
+    "1-founding-0-1-1-1": {
+      "tokens": 642
+    },
+    "1-founding-0-1-2-1": {
+      "tokens": 700
+    },
+    "1-founding-0-1-3-1": {
+      "tokens": 4504
+    },
+    "1-founding-0-1-4-1": {
+      "tokens": 1259
+    },
+    "1-founding-0-1-5-1": {
+      "tokens": 1103
+    },
+    "1-founding-0-1-6-1": {
+      "tokens": 1079
+    }
+  },
+  "budget": 64
+}

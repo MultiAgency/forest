@@ -1,0 +1,5 @@
+arm,homes,name_matches,blind_hits,blind_attempts,inscription,provenance,nearby,first,isolated,undiscovered,no_visits,directed_contacts,transmissions,away_from_source,forms,coining,agreement,first_half_agreement,second_half_agreement,cycle_seasons,reciprocal,visitor_items,missing_material_items,inherited,remote_inherited,recovered,seasons,total,complete,early,late
+A,mossbrook willowbrook willowglen,0,2,4,1,0,0,9,0,1,1,3,4,0,8,1/9,6/18,1/9,6/18,0,1,12,10,3,0,6,7 11 12 14 16 16,76,5,30,46
+B,willowbrook mossvale fernhaven,1,2,6,1,1,0,3,0,0,0,4,1,1,8,1/9,2/11,2/9,1/9,1,0,12,12,3,0,6,6 8 12 14 16 16,72,5,26,46
+C,mossbrook willowbrook mossglen,1,2,4,1,2,0,3,0,0,0,5,6,5,4,1/2,8/11,8/11,8/11,3,0,20,20,3,1,6,6 12 12 16 18 18,82,9,30,52
+D,mossglen willowbrook mistvale,0,0,0,0,0,6,3,0,0,0,6,6,6,3,0/0,9/9,7/7,9/9,4,0,26,26,3,2,6,6 9 16 18 18 18,85,11,31,54

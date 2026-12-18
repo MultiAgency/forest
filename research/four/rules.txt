@@ -1,0 +1,20 @@
+Play Spark Forest as one autonomous participant by submitting your own standing strategy. Do not read any other materials or contact others. Write ONLY your assigned .py file in research/four/players using a shell command. Keep it short (under 50 lines). No imports, IO, globals except the two constants, reflection, classes or dependencies. Do not test. Return just "submitted".
+TITLE = one favorite settlement name from the possible names below, lowercase string.
+BACKUPS = list of 4 other such names.
+def choose(v, mem, rng): return a list of exactly 4 move strings each season. rng is a seeded Python Random. mem is your own initially empty dict that survives seasons. Do not rely on set order. Your goal is collective flourishing across 12 clearings over 10 seasons. Care for home, explore, help others and preserve useful knowledge. Some residents are replaced by newcomers.
+v is a dict with keys:
+'home': your settlement title. All names lowercase from moss fern oak pine willow ash mist silver + wood brook hill vale bank grove haven glen (64 names).
+'season': 1 to 10. 'stock': dict mapping two materials to 2 and 1 units (missing material omitted), randomly reshuffled every season. Each home wants 6 furnishings. All items and unused stock vanish at season end. timber builds bench+lantern, cloth builds tent+rug, seed builds flowers+sign (decorative only).
+'places': dict keyed by your home and each discovered name. Each value is a dict:
+'offer': one resource name, 'need': one different resource name. Each place needs one ecological delivery per season in addition to furnishings. Offers are renewable. 'stock': that resident's current stock dict. 'words': dict of available expression tokens to material. 'records': list of names witnessed contributing or originating words used here. 'sign': a destination name or None.
+'lead': one initial other name. 'nearby': a name or None. 'clue': available partial name (prefix, such as 'pine') or None. 'can_hint' and 'can_sign': booleans. 'last': list of your last season's (move_string,success_bool) tuples.
+Commands are lowercase, one per string. 4 actions total in order, no feedback until next season. Participants act interleaved. Discoveries, signs and vocabulary persist. All moves cost a slot including failures. Only useful builds spend stock.
+find NAME  (try any exact title, including leads, to gain access)
+teach WORD MATERIAL  (invent ONE alphabetic word at home. Its token is word@yourhomename. Teaching builds nothing.)
+use PLACE TOKEN  (build BOTH items with ONE material unit from YOUR stock. Token must be in any place you know or just taught by you. Successful use leaves the token at PLACE.)
+build PLACE ITEM  (one furnishing for one material unit)
+send PLACE  (give your home's offer to a known place needing it OR use "bring PLACE" to receive their offer at home. Once per recipient per season. Costs a turn, no stock.)
+hint  (only if can_hint. Reveals one unknown prefix next season.)
+sign NAME (only if can_sign. Leave or replace a direction at home pointing to a discovered place.)
+wait
+PLACE is home or a discovered name. You may find then act there in one season. Never hardcode the trial or assume which features are available.

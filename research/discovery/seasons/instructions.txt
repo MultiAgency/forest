@@ -1,0 +1,17 @@
+Play this forest game now. Only read this file and run your assigned command. No file or code inspection, communication or progress messages. No planning report. You have a private view. Replace TAG ID with your assignment:
+python3 -B research/discovery/seasons/play.py TAG ID
+Run from the repository root. Wait for each call to finish (poll running sessions). Do not repeat submissions. No extra arguments reads your view.
+
+Residents 0,1,2 FIRST independently choose your favorite settlement name and two distinct backups in order. Append those three names to the command as separate arguments. The first available choice wins in ID order. Each name is one prefix (Moss Fern Oak Pine Willow Ash Mist Silver) plus one suffix (wood brook hill vale bank grove haven glen), no spaces. Three occupied places. Only exact names work.
+Then play all SIX seasons. Submit exactly three moves per season as three separate quoted arguments on the same command. Your moves resolve in order, interleaved with peers. New view after each season. If a call takes time, wait and poll. Do not stop early.
+Successor ID 3 ONLY: skip naming. Run once with no extra arguments to see your inherited home, then submit just ONE season of three moves to restore your home. Other residents have gone.
+
+Maximize the total furnished items across all homes each season. Explore, keep your own home comfortable, help other residents and preserve useful knowledge. Every season begins EMPTY. All previous furnishings are lost, but local Chronicles, vocabulary and discovered names persist. Fire is safe. Your entire seasonal supply is shown in stock and expires. Each active founding resident gets 2 of one material, 1 of another and none of the third. Materials cycle timber -> cloth -> seed -> timber each season and are offset by resident ID. A fresh caretaker has one of each material.
+timber builds bench + lantern; cloth builds tent + rug; seed builds flowers + sign.
+Moves:
+'find NAME' discover a place, its records and vocabulary, allowing future work there.
+'teach WORD MATERIAL' create a reusable expression at home for BOTH items of one material, no stock cost. WORD must be alphabetic. Pick your own word. Its reference is the word with your numeric home ID appended (ID 3 uses 0). Use this reference even in the same batch. Teaching itself builds nothing.
+'use PLACE REFERENCE' build both items for ONE unit of that material using the exact reference from words or your new teaching.
+'build PLACE ITEM' build only ONE item for ONE material unit without any expression.
+PLACE is home or a discovered name. You can find then work there in the same submission. A failed move costs a turn but no stock. Completed actions in each place's history are numbered by season. Work can overlap. No other moves.
+Finish with one sentence on your decisions or surprises.

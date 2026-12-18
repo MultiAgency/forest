@@ -1,0 +1,13 @@
+#compare { position:absolute; top:8px; left:10px; min-height:44px; padding:0 14px;
+  font-size:14px; border-radius:24px; background:#071529cc; border:1px solid #d6eaf64a; }
+#compare:disabled { cursor:default; }
+.study #placard { top:54px; }
+.study #listen { display:none; }
+.study #choices #picks { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; mask-image:none; padding:3px; }
+.study #choices #picks button { padding-inline:4px; min-height:44px; }
+.study #more { display:none; }
+@media (max-height:500px) {
+  .study #line { max-height:55px; min-height:42px; }
+  .study #keeper { padding-block:6px; }
+  .study #choices #picks button { padding-block:6px; min-height:36px; }
+}

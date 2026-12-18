@@ -1,0 +1,12 @@
+run,home,actor,author,revision,name,visible,together,first_choice,preview,invoked,changed,reproposed,adapted,returned_to_author
+C1,Brook,1,0,6,hearthside gathering,1,1,part,0,1,1,0,0,0
+C1,Dale,2,0,6,hearthside gathering,1,1,part,0,1,1,0,0,0
+C1,Grove,0,0,6,hearthside gathering,1,1,expression,0,1,1,0,0,0
+I1,Vale,0,-1,founder,bench-raising,1,1,part,0,1,0,0,0,0
+I1,Brook,1,-1,founder,bench-raising,1,1,part,0,0,0,0,0,0
+I1,Dale,2,-1,founder,bench-raising,1,1,part,0,1,0,0,0,0
+I1,Grove,0,-1,founder,bench-raising,1,1,part,0,1,1,0,0,0
+I2,Vale,0,-1,founder,bench-raising,1,1,part,0,0,0,0,0,0
+I2,Brook,1,-1,founder,bench-raising,1,1,part,0,0,0,1,0,0
+I2,Dale,2,-1,founder,bench-raising,1,1,part,0,0,0,0,0,0
+I2,Grove,0,-1,founder,bench-raising,1,1,,0,0,0,0,0,0

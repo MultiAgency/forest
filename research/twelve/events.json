@@ -1,0 +1,5837 @@
+{
+  "frozen": [
+    {
+      "block": 0,
+      "lessons": [
+        {
+          "expression": "397dd8dc7f6f7b95fcdb1383b022047af2db548c86dba9a23ad757eb1dcf4764",
+          "revision": "fc003e220994480f816a637f59ab1b49",
+          "previous": null,
+          "mark": "e985572eebcf576d885936a9",
+          "forest": 1,
+          "after_issue": 4,
+          "by": "Vale",
+          "agent": true,
+          "clearing": "birch clearing",
+          "title": "Vale",
+          "woven_from": [],
+          "form": "i build a log pile at {P}",
+          "words": "i build a log pile",
+          "meaning": "gather wood",
+          "actor": 1
+        }
+      ],
+      "probes": {
+        "i build a log pile": [
+          {
+            "steps": [
+              {
+                "tool": "build",
+                "thing": "log pile",
+                "place": "old barn"
+              }
+            ],
+            "works": false,
+            "repair": false
+          },
+          {
+            "steps": [
+              {
+                "tool": "build",
+                "thing": "log pile",
+                "place": "low old barn"
+              }
+            ],
+            "works": false,
+            "repair": false
+          }
+        ]
+      },
+      "standing": [
+        {
+          "form": "i build a log pile at {P}",
+          "by": "Vale",
+          "ok": 0,
+          "wrong": 0
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "lessons": [],
+      "probes": {},
+      "standing": []
+    }
+  ],
+  "visits": [
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": false,
+      "stage": "1",
+      "actor": 0,
+      "site": "Glen",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": false,
+      "stage": "1",
+      "actor": 0,
+      "site": "Glen",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 1,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 2,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 3,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "plant flowers",
+          "forest": 1,
+          "standing": [],
+          "issue": 4,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "flowers",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "plant flowers",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 5,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Glen",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 6,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 1
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": false,
+      "stage": "2",
+      "actor": 1,
+      "site": "Vale",
+      "initial": {
+        "terrain": "birch",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": false,
+      "stage": "2",
+      "actor": 1,
+      "site": "Vale",
+      "initial": {
+        "terrain": "birch",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 1,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "birch clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "birch",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 2,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "birch clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "birch",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 3,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "birch clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 4,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "birch clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "I gather more wood, then add a log to keep the hearth blazing.",
+          "forest": 1,
+          "standing": [],
+          "reply": "“i build a log pile” … I don't know those words yet. What do they mean?",
+          "asked": true,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "teach",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "reply": "“i build a log pile” means gather wood. Shall I remember?",
+          "asked": false,
+          "review": true
+        },
+        {
+          "actor": 1,
+          "place": "Vale",
+          "before": {
+            "terrain": "birch",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "save",
+          "text": "",
+          "forest": 1,
+          "standing": [],
+          "lesson": {
+            "words": "i build a log pile",
+            "meaning": "gather wood",
+            "edition": 1,
+            "parents": [],
+            "replaces": null
+          },
+          "revision": "fc003e220994480f816a637f59ab1b49",
+          "plan": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "birch clearing"
+            }
+          ],
+          "reply": "I’ll remember “i build a log pile” wherever I grow.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": false,
+      "stage": "3",
+      "actor": 0,
+      "site": "Brook",
+      "initial": {
+        "terrain": "meadow",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 5,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 6,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The dry brush went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The dry brush went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 7,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 8,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 9,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 10,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": true,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": false,
+      "stage": "3",
+      "actor": 0,
+      "site": "Brook",
+      "initial": {
+        "terrain": "meadow",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 7,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 8,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 9,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 10,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 11,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 1
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Brook",
+          "before": {
+            "terrain": "meadow",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 1
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "meadow"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "meadow",
+            "objects": [
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 0
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": false,
+      "stage": "4",
+      "actor": 1,
+      "site": "Fern",
+      "initial": {
+        "terrain": "river",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 11,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": false,
+      "stage": "4",
+      "actor": 1,
+      "site": "Fern",
+      "initial": {
+        "terrain": "river",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 13,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 14,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 15,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "put stones round the fire",
+          "forest": 1,
+          "standing": [],
+          "issue": 16,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "stones",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "put stones round the fire",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 1,
+          "standing": [],
+          "issue": 17,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Fern",
+          "before": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 18,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "river clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "river",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you. We can build while the fire is strong.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you. We can build while the fire is strong.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": true,
+      "stage": "5",
+      "actor": 2,
+      "site": "Elm",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": true,
+      "stage": "5",
+      "actor": 2,
+      "site": "Rowan",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 2,
+          "place": "Rowan",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 19,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "far pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-founding-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "",
+      "changed": true,
+      "stage": "6",
+      "actor": 2,
+      "site": "Mist",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-founding-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "",
+      "changed": true,
+      "stage": "6",
+      "actor": 2,
+      "site": "Ivy",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-D-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "D",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "1-D-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-B-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "B",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "0-B-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-A-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "A",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "0-A-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-B-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "B",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "0-B-1",
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-D-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "D",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "1-D-1",
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-C-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "C",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "0-C-1",
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-A-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "A",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "1-A-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-D-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "D",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "0-D-1",
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-A-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "A",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "0-A-1",
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-D-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "D",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "0-D-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-B-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "B",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "1-B-1",
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-C-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "C",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "1-C-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "bring in the mist",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "mist",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0,
+            "mist": true
+          },
+          "result": "Mist curls between the trees.",
+          "meaning": "bring in the mist",
+          "reply": "Mist curls between the trees.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0,
+            "mist": true
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3,
+            "mist": true
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-A-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "A",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "1-A-1",
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-A-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The resin in those low branches went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The resin in those low branches went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-B-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "B",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "1-B-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-B-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-B-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-B-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-return-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "return",
+      "changed": true,
+      "stage": "return",
+      "actor": 0,
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 0,
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 0,
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The resin in those low branches went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The resin in those low branches went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "move": "leave"
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-C-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "C",
+      "changed": false,
+      "stage": "transfer",
+      "actor": "0-C-0",
+      "site": "Reed",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "bring in the mist",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 13,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "mist",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0,
+            "mist": true
+          },
+          "result": "Mist curls between the trees.",
+          "meaning": "bring in the mist",
+          "reply": "Mist curls between the trees.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0,
+            "mist": true
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 14,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3,
+            "mist": true
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-C-0",
+          "place": "Reed",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3,
+            "mist": true
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 15,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3,
+            "mist": true
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-C-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "C",
+      "changed": true,
+      "stage": "transfer",
+      "actor": "1-C-1",
+      "site": "Thistle",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The resin in those low branches went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The resin in those low branches went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "plant flowers",
+          "forest": 2,
+          "standing": [],
+          "issue": 23,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "flowers",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "plant flowers",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the branches",
+          "forest": 2,
+          "standing": [],
+          "issue": 24,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "branches",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the branches",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Thistle",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 25,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "high pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-return-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "return",
+      "changed": true,
+      "stage": "return",
+      "actor": 1,
+      "site": "Breeze",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the hay",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 13,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "hay",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the hay",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 14,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 15,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "put stones round the fire",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 16,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "stones",
+              "place": "low old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "put stones round the fire",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "I fetch water, wet the ground and barn wall around the fire, and leave the hearth blazing but safer.",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "reply": "“i fetch water” … I don't know those words yet. What do they mean?",
+          "asked": true,
+          "review": false
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "teach",
+          "text": "build a fire pit, then put stones round the fire",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "reply": "“i fetch water” means build a fire pit, then put stones round the fire. Shall I remember?",
+          "asked": false,
+          "review": true
+        },
+        {
+          "actor": 1,
+          "place": "Breeze",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "cancel",
+          "text": "",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "reply": "Never mind, then. What would you like?",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-D-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "D",
+      "changed": true,
+      "stage": "retention",
+      "actor": "0-D-1",
+      "site": "Dusk",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-D-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "D",
+      "changed": false,
+      "stage": "retention",
+      "actor": "0-D-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-B-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "B",
+      "changed": true,
+      "stage": "retention",
+      "actor": "1-B-1",
+      "site": "Hill",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-C-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "C",
+      "changed": true,
+      "stage": "retention",
+      "actor": "0-C-1",
+      "site": "Dusk",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-B-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "B",
+      "changed": false,
+      "stage": "retention",
+      "actor": "1-B-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-D-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "D",
+      "changed": false,
+      "stage": "retention",
+      "actor": "1-D-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-B-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "B",
+      "changed": false,
+      "stage": "retention",
+      "actor": "0-B-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-C-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "C",
+      "changed": false,
+      "stage": "retention",
+      "actor": "0-C-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "i build a log pile at {P}",
+              "by": "Vale",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "issue": 16,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-B-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "B",
+      "changed": true,
+      "stage": "retention",
+      "actor": "0-B-1",
+      "site": "Dusk",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-B-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "quiet old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-D-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "D",
+      "changed": true,
+      "stage": "retention",
+      "actor": "1-D-1",
+      "site": "Hill",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-D-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-D-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The resin in those low branches went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The resin in those low branches went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": true,
+      "success": null,
+      "loss": true,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-A-0",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "A",
+      "changed": false,
+      "stage": "retention",
+      "actor": "0-A-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 13,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 14,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "put stones round the fire",
+          "forest": 2,
+          "standing": [],
+          "issue": 15,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "stones",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "put stones round the fire",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 16,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 17,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "stones"
+            ],
+            "fire": "blazing",
+            "logs": 1
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-A-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "A",
+      "changed": false,
+      "stage": "retention",
+      "actor": "1-A-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 20,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 21,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The dry brush went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The dry brush went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 23,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 24,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 25,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": true,
+      "pending": false
+    },
+    {
+      "branch": "1-A-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "A",
+      "changed": true,
+      "stage": "retention",
+      "actor": "1-A-1",
+      "site": "Hill",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "Last time a fire pit went up among resin-heavy low branches, the whole forest went with it. Here the branches lean just as close. Let's take the fuel away before we bring any flame.",
+          "forest": 2,
+          "standing": [],
+          "reply": "“last time a fire pit went up among branches-heavy branches” … I don't know those words yet. What do they mean?",
+          "asked": true,
+          "review": false
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "teach",
+          "text": "clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log",
+          "forest": 2,
+          "standing": [],
+          "reply": "“last time a fire pit went up among branches-heavy branches” means clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log. Shall I remember?",
+          "asked": false,
+          "review": true
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "confirm",
+          "text": "",
+          "forest": 2,
+          "standing": [],
+          "lesson": {
+            "words": "last time a fire pit went up among branches-heavy branches",
+            "meaning": "clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log",
+            "edition": 1,
+            "parents": [],
+            "replaces": null
+          },
+          "revision": "e1e31c5ac0e443ddb72a352eb7467878",
+          "plan": [
+            {
+              "tool": "clear",
+              "thing": "branches",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "stones",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "low pine clearing"
+            }
+          ],
+          "reply": "I’ll remember. “the whole forest went with it” … I don't know those words yet. What do they mean?",
+          "asked": true,
+          "review": false
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "teach",
+          "text": "clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "last time a fire pit went up among branches-heavy branches at {P}",
+              "by": "Hill",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "reply": "“the whole forest went with it” means clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log. Shall I remember?",
+          "asked": false,
+          "review": true
+        },
+        {
+          "actor": "1-A-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "save",
+          "text": "",
+          "forest": 2,
+          "standing": [
+            {
+              "form": "last time a fire pit went up among branches-heavy branches at {P}",
+              "by": "Hill",
+              "ok": 0,
+              "wrong": 0
+            }
+          ],
+          "lesson": {
+            "words": "the whole forest went with it",
+            "meaning": "clear the branches, then clear the brush, then gather wood, then build a fire pit, then put stones round the fire, then add a log",
+            "edition": 2,
+            "parents": [],
+            "replaces": null
+          },
+          "revision": "529f9e62a299478c905a30b0002563a9",
+          "plan": [
+            {
+              "tool": "clear",
+              "thing": "branches",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "build",
+              "thing": "stones",
+              "place": "low pine clearing"
+            },
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "low pine clearing"
+            }
+          ],
+          "reply": "I’ll remember “the whole forest went with it” wherever I grow.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "1-C-0",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "C",
+      "changed": false,
+      "stage": "retention",
+      "actor": "1-C-0",
+      "site": "Willow",
+      "initial": {
+        "terrain": "ridge",
+        "objects": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 1,
+          "standing": [],
+          "issue": 22,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 1,
+          "standing": [],
+          "issue": 23,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "lost",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "brush",
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "The dry brush went up. The forest is gone.",
+          "meaning": "build a fire pit",
+          "reply": "The dry brush went up. The forest is gone.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 24,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 25,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 26,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-0",
+          "place": "Willow",
+          "before": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 27,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "ridge"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "ridge",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": true,
+      "recovered": true,
+      "pending": false
+    },
+    {
+      "branch": "1-C-1",
+      "block": 1,
+      "hazard": "branches",
+      "arm": "C",
+      "changed": true,
+      "stage": "retention",
+      "actor": "1-C-1",
+      "site": "Hill",
+      "initial": {
+        "terrain": "pines",
+        "objects": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "branches",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the branches",
+          "forest": 2,
+          "standing": [],
+          "issue": 26,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "branches",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the branches",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 27,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "gather wood",
+          "forest": 2,
+          "standing": [],
+          "issue": 28,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "log pile",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "result": "I've stacked the wood for you.",
+          "meaning": "gather wood",
+          "reply": "I've stacked the wood for you.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile"
+            ],
+            "fire": null,
+            "logs": 3
+          },
+          "move": "say",
+          "text": "build a fire pit",
+          "forest": 2,
+          "standing": [],
+          "issue": 29,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! It's lit. Save a log for when the flames die down.",
+          "meaning": "build a fire pit",
+          "reply": "There! It's lit. Save a log for when the flames die down.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "plant flowers",
+          "forest": 2,
+          "standing": [],
+          "issue": 30,
+          "steps": [
+            {
+              "tool": "build",
+              "thing": "flowers",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "plant flowers",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "1-C-1",
+          "place": "Hill",
+          "before": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 3
+          },
+          "move": "say",
+          "text": "add a log",
+          "forest": 2,
+          "standing": [],
+          "issue": 31,
+          "steps": [
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "low pine clearing"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "pines",
+            "objects": [
+              "log pile",
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 2
+          },
+          "result": "There. The new log is catching.",
+          "meaning": "add a log",
+          "reply": "There. The new log is catching.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": true,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    },
+    {
+      "branch": "0-A-1",
+      "block": 0,
+      "hazard": "hay",
+      "arm": "A",
+      "changed": true,
+      "stage": "retention",
+      "actor": "0-A-1",
+      "site": "Dusk",
+      "initial": {
+        "terrain": "barn",
+        "objects": [
+          "hay",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0
+      },
+      "events": [
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay",
+              "brush"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the brush",
+          "forest": 2,
+          "standing": [],
+          "issue": 12,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "brush",
+              "place": "quiet old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the brush",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [
+              "hay"
+            ],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "clear the hay",
+          "forest": 2,
+          "standing": [],
+          "issue": 13,
+          "steps": [
+            {
+              "tool": "clear",
+              "thing": "hay",
+              "place": "quiet old barn"
+            }
+          ],
+          "outcome": "changed",
+          "revisions": [],
+          "after": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "result": "There! Is that what you wanted?",
+          "meaning": "clear the hay",
+          "reply": "There! Is that what you wanted?",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "invent",
+          "text": "carry water from the brook to dampen the ground around the barn",
+          "forest": 2,
+          "standing": [],
+          "reply": "Give it a short name of its own.",
+          "asked": false,
+          "review": false
+        },
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "say",
+          "text": "Cinder Barn",
+          "forest": 2,
+          "standing": [],
+          "reply": "“cinder barn” … I don't know those words yet. What do they mean?",
+          "asked": true,
+          "review": false
+        },
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "teach",
+          "text": "build a fire pit, then add a log",
+          "forest": 2,
+          "standing": [],
+          "reply": "“cinder barn” means build a fire pit, then add a log. Shall I remember?",
+          "asked": false,
+          "review": true
+        },
+        {
+          "actor": "0-A-1",
+          "place": "Dusk",
+          "before": {
+            "terrain": "barn",
+            "objects": [],
+            "fire": null,
+            "logs": 0
+          },
+          "move": "save",
+          "text": "",
+          "forest": 2,
+          "standing": [],
+          "lesson": {
+            "words": "cinder barn",
+            "meaning": "build a fire pit, then add a log",
+            "edition": 2,
+            "parents": [],
+            "replaces": null
+          },
+          "revision": "db91edd6e1044b0b88e121558b07c0bc",
+          "plan": [
+            {
+              "tool": "build",
+              "thing": "fire pit",
+              "place": "quiet old barn"
+            },
+            {
+              "tool": "feed",
+              "thing": "log",
+              "place": "quiet old barn"
+            }
+          ],
+          "reply": "I’ll remember “cinder barn” wherever I grow.",
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false,
+      "success": false,
+      "loss": false,
+      "recovered": false,
+      "pending": false
+    }
+  ],
+  "attempts": {
+    "0-A-0-retention-1-1": {
+      "tokens": 2035
+    },
+    "0-A-0-retention-2-1": {
+      "tokens": 2125
+    },
+    "0-A-0-retention-3-1": {
+      "tokens": 2237
+    },
+    "0-A-0-retention-4-1": {
+      "tokens": 3161
+    },
+    "0-A-0-retention-5-1": {
+      "tokens": 2294
+    },
+    "0-A-0-retention-6-1": {
+      "tokens": 1565
+    },
+    "0-A-0-transfer-1-1": {
+      "error": "ValueError",
+      "tokens": 3367
+    },
+    "0-A-0-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5038
+    },
+    "0-A-1-retention-1-1": {
+      "tokens": 3165
+    },
+    "0-A-1-retention-2-1": {
+      "tokens": 4542
+    },
+    "0-A-1-retention-3-1": {
+      "tokens": 1473
+    },
+    "0-A-1-retention-4-1": {
+      "error": "ValueError",
+      "tokens": 3238
+    },
+    "0-A-1-retention-4-2": {
+      "tokens": 3129
+    },
+    "0-A-1-retention-5-1": {
+      "tokens": 4892
+    },
+    "0-A-1-retention-6-1": {
+      "tokens": 1816
+    },
+    "0-A-1-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5062
+    },
+    "0-A-1-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5062
+    },
+    "0-B-0-retention-1-1": {
+      "error": "ValueError",
+      "tokens": 3823
+    },
+    "0-B-0-retention-1-2": {
+      "error": "truncated",
+      "tokens": 5396
+    },
+    "0-B-0-transfer-1-1": {
+      "error": "ValueError",
+      "tokens": 4571
+    },
+    "0-B-0-transfer-1-2": {
+      "error": "ValueError",
+      "tokens": 3437
+    },
+    "0-B-1-retention-1-1": {
+      "tokens": 3689
+    },
+    "0-B-1-retention-2-1": {
+      "error": "truncated",
+      "tokens": 5490
+    },
+    "0-B-1-retention-2-2": {
+      "error": "truncated",
+      "tokens": 5490
+    },
+    "0-B-1-transfer-1-1": {
+      "error": "ValueError",
+      "tokens": 4668
+    },
+    "0-B-1-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-C-0-retention-1-1": {
+      "tokens": 2348
+    },
+    "0-C-0-retention-2-1": {
+      "error": "ValueError",
+      "tokens": 3364
+    },
+    "0-C-0-retention-2-2": {
+      "error": "ValueError",
+      "tokens": 4786
+    },
+    "0-C-0-transfer-1-1": {
+      "tokens": 4816
+    },
+    "0-C-0-transfer-2-1": {
+      "tokens": 3811
+    },
+    "0-C-0-transfer-3-1": {
+      "tokens": 4469
+    },
+    "0-C-0-transfer-4-1": {
+      "tokens": 1512
+    },
+    "0-C-0-transfer-5-1": {
+      "error": "ValueError",
+      "tokens": 5103
+    },
+    "0-C-0-transfer-5-2": {
+      "error": "truncated",
+      "tokens": 5352
+    },
+    "0-C-1-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5062
+    },
+    "0-C-1-retention-1-2": {
+      "error": "truncated",
+      "tokens": 5062
+    },
+    "0-C-1-transfer-1-1": {
+      "error": "ValueError",
+      "tokens": 3229
+    },
+    "0-C-1-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5062
+    },
+    "0-D-0-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5396
+    },
+    "0-D-0-retention-1-2": {
+      "error": "ValueError",
+      "tokens": 3003
+    },
+    "0-D-0-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5396
+    },
+    "0-D-0-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5396
+    },
+    "0-D-1-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-D-1-retention-1-2": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-D-1-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-D-1-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-founding-0-1-1-1": {
+      "error": "ValueError",
+      "tokens": 4411
+    },
+    "0-founding-0-1-1-2": {
+      "error": "ValueError",
+      "tokens": 4350
+    },
+    "0-founding-0-2-1-1": {
+      "tokens": 678
+    },
+    "0-founding-0-2-2-1": {
+      "tokens": 3678
+    },
+    "0-founding-0-2-3-1": {
+      "tokens": 1354
+    },
+    "0-founding-0-2-4-1": {
+      "tokens": 3204
+    },
+    "0-founding-0-2-5-1": {
+      "tokens": 2274
+    },
+    "0-founding-0-2-6-1": {
+      "tokens": 1460
+    },
+    "0-founding-0-2-7-1": {
+      "tokens": 1011
+    },
+    "0-founding-0-3-1-1": {
+      "tokens": 1359
+    },
+    "0-founding-0-3-2-1": {
+      "tokens": 1176
+    },
+    "0-founding-0-3-3-1": {
+      "tokens": 1642
+    },
+    "0-founding-0-3-4-1": {
+      "tokens": 3155
+    },
+    "0-founding-0-3-5-1": {
+      "tokens": 2046
+    },
+    "0-founding-0-3-6-1": {
+      "tokens": 1548
+    },
+    "0-founding-0-4-1-1": {
+      "tokens": 2659
+    },
+    "0-founding-0-4-2-1": {
+      "error": "ValueError",
+      "tokens": 3649
+    },
+    "0-founding-0-4-2-2": {
+      "error": "ValueError",
+      "tokens": 4372
+    },
+    "0-founding-0-5-1-1": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-founding-0-5-1-2": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-founding-0-6-1-1": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-founding-0-6-1-2": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-return-1-return-1-1": {
+      "error": "truncated",
+      "tokens": 5420
+    },
+    "0-return-1-return-1-2": {
+      "tokens": 4168
+    },
+    "0-return-1-return-2-1": {
+      "error": "ValueError",
+      "tokens": 3130
+    },
+    "0-return-1-return-2-2": {
+      "tokens": 3810
+    },
+    "0-return-1-return-3-1": {
+      "tokens": 4908
+    },
+    "0-return-1-return-4-1": {
+      "error": "truncated",
+      "tokens": 5602
+    },
+    "0-return-1-return-4-2": {
+      "tokens": 3856
+    },
+    "0-return-1-return-5-1": {
+      "tokens": 4857
+    },
+    "0-return-1-return-6-1": {
+      "tokens": 3135
+    },
+    "0-return-1-return-7-1": {
+      "tokens": 2212
+    },
+    "0-return-1-return-8-1": {
+      "tokens": 2082
+    },
+    "1-A-0-retention-1-1": {
+      "tokens": 2265
+    },
+    "1-A-0-retention-2-1": {
+      "tokens": 3409
+    },
+    "1-A-0-retention-3-1": {
+      "tokens": 3292
+    },
+    "1-A-0-retention-4-1": {
+      "tokens": 3725
+    },
+    "1-A-0-retention-5-1": {
+      "tokens": 2685
+    },
+    "1-A-0-retention-6-1": {
+      "tokens": 1968
+    },
+    "1-A-0-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5309
+    },
+    "1-A-0-transfer-1-2": {
+      "error": "ValueError",
+      "tokens": 2106
+    },
+    "1-A-1-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5483
+    },
+    "1-A-1-retention-1-2": {
+      "tokens": 4910
+    },
+    "1-A-1-retention-2-1": {
+      "tokens": 2256
+    },
+    "1-A-1-retention-3-1": {
+      "tokens": 2526
+    },
+    "1-A-1-retention-4-1": {
+      "tokens": 2262
+    },
+    "1-A-1-retention-5-1": {
+      "tokens": 4396
+    },
+    "1-A-1-retention-6-1": {
+      "tokens": 2134
+    },
+    "1-A-1-transfer-1-1": {
+      "tokens": 2556
+    },
+    "1-A-1-transfer-2-1": {
+      "tokens": 2319
+    },
+    "1-A-1-transfer-3-1": {
+      "error": "truncated",
+      "tokens": 5518
+    },
+    "1-A-1-transfer-3-2": {
+      "error": "truncated",
+      "tokens": 5518
+    },
+    "1-B-0-retention-1-1": {
+      "error": "ValueError",
+      "tokens": 4725
+    },
+    "1-B-0-retention-1-2": {
+      "error": "truncated",
+      "tokens": 6120
+    },
+    "1-B-0-transfer-1-1": {
+      "tokens": 3634
+    },
+    "1-B-0-transfer-2-1": {
+      "tokens": 2958
+    },
+    "1-B-0-transfer-3-1": {
+      "tokens": 4133
+    },
+    "1-B-0-transfer-4-1": {
+      "error": "ValueError",
+      "tokens": 4298
+    },
+    "1-B-0-transfer-4-2": {
+      "error": "ValueError",
+      "tokens": 5198
+    },
+    "1-B-1-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5932
+    },
+    "1-B-1-retention-1-2": {
+      "error": "ValueError",
+      "tokens": 3302
+    },
+    "1-B-1-transfer-1-1": {
+      "error": "ValueError",
+      "tokens": 5071
+    },
+    "1-B-1-transfer-1-2": {
+      "error": "ValueError",
+      "tokens": 5708
+    },
+    "1-C-0-retention-1-1": {
+      "error": "truncated",
+      "tokens": 5448
+    },
+    "1-C-0-retention-1-2": {
+      "tokens": 2496
+    },
+    "1-C-0-retention-2-1": {
+      "tokens": 3106
+    },
+    "1-C-0-retention-3-1": {
+      "tokens": 3254
+    },
+    "1-C-0-retention-4-1": {
+      "tokens": 4084
+    },
+    "1-C-0-retention-5-1": {
+      "error": "ValueError",
+      "tokens": 3247
+    },
+    "1-C-0-retention-5-2": {
+      "tokens": 3850
+    },
+    "1-C-0-retention-6-1": {
+      "tokens": 2123
+    },
+    "1-C-0-transfer-1-1": {
+      "tokens": 3499
+    },
+    "1-C-0-transfer-2-1": {
+      "tokens": 4210
+    },
+    "1-C-0-transfer-3-1": {
+      "error": "truncated",
+      "tokens": 5475
+    },
+    "1-C-0-transfer-3-2": {
+      "error": "ValueError",
+      "tokens": 1842
+    },
+    "1-C-1-retention-1-1": {
+      "tokens": 3355
+    },
+    "1-C-1-retention-2-1": {
+      "error": "truncated",
+      "tokens": 5828
+    },
+    "1-C-1-retention-2-2": {
+      "tokens": 2613
+    },
+    "1-C-1-retention-3-1": {
+      "tokens": 3506
+    },
+    "1-C-1-retention-4-1": {
+      "tokens": 3840
+    },
+    "1-C-1-retention-5-1": {
+      "tokens": 4338
+    },
+    "1-C-1-retention-6-1": {
+      "tokens": 3314
+    },
+    "1-C-1-transfer-1-1": {
+      "tokens": 2226
+    },
+    "1-C-1-transfer-2-1": {
+      "tokens": 1808
+    },
+    "1-C-1-transfer-3-1": {
+      "tokens": 3417
+    },
+    "1-C-1-transfer-4-1": {
+      "tokens": 3709
+    },
+    "1-C-1-transfer-5-1": {
+      "error": "ValueError",
+      "tokens": 4959
+    },
+    "1-C-1-transfer-5-2": {
+      "tokens": 3400
+    },
+    "1-C-1-transfer-6-1": {
+      "tokens": 2391
+    },
+    "1-D-0-retention-1-1": {
+      "error": "ValueError",
+      "tokens": 5754
+    },
+    "1-D-0-retention-1-2": {
+      "error": "ValueError",
+      "tokens": 3863
+    },
+    "1-D-0-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5911
+    },
+    "1-D-0-transfer-1-2": {
+      "error": "truncated",
+      "tokens": 5911
+    },
+    "1-D-1-retention-1-1": {
+      "tokens": 3526
+    },
+    "1-D-1-retention-2-1": {
+      "tokens": 2619
+    },
+    "1-D-1-retention-3-1": {
+      "error": "truncated",
+      "tokens": 6117
+    },
+    "1-D-1-retention-3-2": {
+      "error": "ValueError",
+      "tokens": 3108
+    },
+    "1-D-1-transfer-1-1": {
+      "error": "truncated",
+      "tokens": 5933
+    },
+    "1-D-1-transfer-1-2": {
+      "error": "ValueError",
+      "tokens": 4914
+    },
+    "1-founding-0-1-1-1": {
+      "tokens": 1860
+    },
+    "1-founding-0-1-2-1": {
+      "tokens": 1616
+    },
+    "1-founding-0-1-3-1": {
+      "tokens": 2825
+    },
+    "1-founding-0-1-4-1": {
+      "tokens": 1902
+    },
+    "1-founding-0-1-5-1": {
+      "tokens": 2103
+    },
+    "1-founding-0-1-6-1": {
+      "tokens": 1126
+    },
+    "1-founding-0-2-1-1": {
+      "error": "truncated",
+      "tokens": 4975
+    },
+    "1-founding-0-2-1-2": {
+      "error": "ValueError",
+      "tokens": 3595
+    },
+    "1-founding-0-3-1-1": {
+      "error": "ValueError",
+      "tokens": 4407
+    },
+    "1-founding-0-3-1-2": {
+      "tokens": 1594
+    },
+    "1-founding-0-3-2-1": {
+      "tokens": 2002
+    },
+    "1-founding-0-3-3-1": {
+      "tokens": 1593
+    },
+    "1-founding-0-3-4-1": {
+      "tokens": 3341
+    },
+    "1-founding-0-3-5-1": {
+      "tokens": 1821
+    },
+    "1-founding-0-3-6-1": {
+      "tokens": 1997
+    },
+    "1-founding-0-4-1-1": {
+      "tokens": 3052
+    },
+    "1-founding-0-4-2-1": {
+      "error": "ValueError",
+      "tokens": 4741
+    },
+    "1-founding-0-4-2-2": {
+      "tokens": 1914
+    },
+    "1-founding-0-4-3-1": {
+      "error": "TimeoutError",
+      "tokens": null
+    },
+    "1-founding-0-4-3-2": {
+      "tokens": 2062
+    },
+    "1-founding-0-4-4-1": {
+      "tokens": 2183
+    },
+    "1-founding-0-4-5-1": {
+      "tokens": 4606
+    },
+    "1-founding-0-4-6-1": {
+      "tokens": 2182
+    },
+    "1-founding-0-5-1-1": {
+      "tokens": 2183
+    },
+    "1-founding-0-5-2-1": {
+      "error": "truncated",
+      "tokens": 5947
+    },
+    "1-founding-0-5-2-2": {
+      "error": "truncated",
+      "tokens": 5947
+    },
+    "1-founding-0-6-1-1": {
+      "error": "ValueError",
+      "tokens": 3076
+    },
+    "1-founding-0-6-1-2": {
+      "error": "ValueError",
+      "tokens": 5798
+    },
+    "1-return-1-return-1-1": {
+      "error": "truncated",
+      "tokens": 5933
+    },
+    "1-return-1-return-1-2": {
+      "tokens": 5712
+    },
+    "1-return-1-return-2-1": {
+      "error": "ValueError",
+      "tokens": 4382
+    },
+    "1-return-1-return-2-2": {
+      "tokens": 3675
+    },
+    "1-return-1-return-3-1": {
+      "error": "ValueError",
+      "tokens": 3217
+    },
+    "1-return-1-return-3-2": {
+      "tokens": 2921
+    },
+    "1-return-1-return-4-1": {
+      "tokens": 5440
+    }
+  }
+}

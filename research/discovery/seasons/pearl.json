@@ -1,0 +1,1039 @@
+{
+ "rank": {
+  "0": [
+   "mossbrook",
+   "willowglen",
+   "fernvale"
+  ],
+  "1": [
+   "willowbrook",
+   "mossglen",
+   "mistvale"
+  ],
+  "2": [
+   "willowbrook",
+   "mossglen",
+   "mistvale"
+  ]
+ },
+ "season": 8,
+ "pending": {},
+ "homes": [
+  "mossbrook",
+  "willowbrook",
+  "mossglen"
+ ],
+ "books": [
+  [
+   0,
+   5,
+   7,
+   11,
+   13,
+   19,
+   21,
+   25,
+   27,
+   33,
+   34,
+   38,
+   42,
+   44,
+   46,
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  [
+   1,
+   3,
+   8,
+   9,
+   14,
+   24,
+   32,
+   35,
+   36,
+   40,
+   43,
+   47,
+   48,
+   51
+  ],
+  [
+   2,
+   4,
+   10,
+   12,
+   18,
+   23,
+   29,
+   30,
+   31,
+   37,
+   39,
+   41,
+   45,
+   49,
+   50
+  ]
+ ],
+ "vocab": [
+  {
+   "token": "hearth0",
+   "material": "timber",
+   "creator": 0,
+   "sites": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "token": "weave1",
+   "material": "cloth",
+   "creator": 1,
+   "sites": [
+    1,
+    2
+   ]
+  },
+  {
+   "token": "bloom2",
+   "material": "seed",
+   "creator": 2,
+   "sites": [
+    2,
+    0
+   ]
+  },
+  {
+   "token": "cozy0",
+   "material": "cloth",
+   "creator": 0,
+   "sites": [
+    0,
+    1
+   ]
+  },
+  {
+   "token": "bloom1",
+   "material": "seed",
+   "creator": 1,
+   "sites": [
+    1,
+    0,
+    2
+   ]
+  }
+ ],
+ "known": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   0
+  ]
+ ],
+ "history": [
+  {
+   "actor": 0,
+   "season": 1,
+   "slot": 1,
+   "action": "teach hearth timber",
+   "ok": true,
+   "target": 0,
+   "token": "hearth0",
+   "material": "timber"
+  },
+  {
+   "actor": 1,
+   "season": 1,
+   "slot": 1,
+   "action": "teach weave cloth",
+   "ok": true,
+   "target": 1,
+   "token": "weave1",
+   "material": "cloth"
+  },
+  {
+   "actor": 2,
+   "season": 1,
+   "slot": 1,
+   "action": "teach bloom seed",
+   "ok": true,
+   "target": 2,
+   "token": "bloom2",
+   "material": "seed"
+  },
+  {
+   "actor": 1,
+   "season": 1,
+   "slot": 2,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 1,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 1,
+   "slot": 2,
+   "action": "use home bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 2,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 1,
+   "slot": 2,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 1,
+   "slot": 3,
+   "action": "find willowbrook",
+   "ok": true,
+   "route": "blind",
+   "target": 1
+  },
+  {
+   "actor": 0,
+   "season": 1,
+   "slot": 3,
+   "action": "teach cozy cloth",
+   "ok": true,
+   "target": 0,
+   "token": "cozy0",
+   "material": "cloth"
+  },
+  {
+   "actor": 1,
+   "season": 1,
+   "slot": 3,
+   "action": "teach bloom seed",
+   "ok": true,
+   "target": 1,
+   "token": "bloom1",
+   "material": "seed"
+  },
+  {
+   "actor": 1,
+   "season": 2,
+   "slot": 1,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 1,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 2,
+   "slot": 1,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 2,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 2,
+   "slot": 1,
+   "action": "use home cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 2,
+   "slot": 2,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 2,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 2,
+   "slot": 2,
+   "action": "use home bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 2,
+   "slot": 2,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 1,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 2,
+   "slot": 3,
+   "action": "find willowglen",
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 1,
+   "season": 2,
+   "slot": 3,
+   "action": "find mosswood",
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 2,
+   "season": 2,
+   "slot": 3,
+   "action": "find mossbrook",
+   "ok": true,
+   "route": "blind",
+   "target": 0
+  },
+  {
+   "actor": 2,
+   "season": 3,
+   "slot": 1,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 2,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 3,
+   "slot": 1,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 3,
+   "slot": 1,
+   "action": "find mossbrook",
+   "ok": true,
+   "route": "provenance",
+   "target": 0
+  },
+  {
+   "actor": 0,
+   "season": 3,
+   "slot": 2,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 3,
+   "slot": 2,
+   "action": "use mossbrook hearth0",
+   "ok": false,
+   "token": "hearth0",
+   "origin": 0
+  },
+  {
+   "actor": 2,
+   "season": 3,
+   "slot": 2,
+   "action": "use home bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 2,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 3,
+   "slot": 3,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 1,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 3,
+   "slot": 3,
+   "action": "use mossbrook cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 3,
+   "slot": 3,
+   "action": "find willowbrook",
+   "ok": true,
+   "route": "inscription",
+   "target": 1
+  },
+  {
+   "actor": 0,
+   "season": 4,
+   "slot": 1,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 4,
+   "slot": 1,
+   "action": "find mossglen",
+   "ok": true,
+   "route": "provenance",
+   "target": 2
+  },
+  {
+   "actor": 2,
+   "season": 4,
+   "slot": 1,
+   "action": "use home bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 2,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 4,
+   "slot": 2,
+   "action": "use mossglen weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 2,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 4,
+   "slot": 2,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 2,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 4,
+   "slot": 2,
+   "action": "use willowbrook hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 1,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 4,
+   "slot": 3,
+   "action": "use mossbrook bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 4,
+   "slot": 3,
+   "action": "use home cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 4,
+   "slot": 3,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 1,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 5,
+   "slot": 1,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 1,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 5,
+   "slot": 1,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 2,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 5,
+   "slot": 1,
+   "action": "use home cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 5,
+   "slot": 2,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 2,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 5,
+   "slot": 2,
+   "action": "use willowbrook cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 1,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 5,
+   "slot": 2,
+   "action": "use mossglen bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 2,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 5,
+   "slot": 3,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 5,
+   "slot": 3,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 1,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 5,
+   "slot": 3,
+   "action": "use mossbrook hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 6,
+   "slot": 1,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 2,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 6,
+   "slot": 1,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 6,
+   "slot": 1,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 1,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 6,
+   "slot": 2,
+   "action": "use willowbrook bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 1,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 6,
+   "slot": 2,
+   "action": "use mossglen hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 2,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 6,
+   "slot": 2,
+   "action": "use home bloom2",
+   "ok": true,
+   "token": "bloom2",
+   "origin": 2,
+   "target": 2,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "season": 6,
+   "slot": 3,
+   "action": "use home weave1",
+   "ok": true,
+   "token": "weave1",
+   "origin": 1,
+   "target": 1,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "season": 6,
+   "slot": 3,
+   "action": "use mossbrook cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "season": 6,
+   "slot": 3,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 3,
+   "season": 7,
+   "slot": 1,
+   "action": "use home hearth0",
+   "ok": true,
+   "token": "hearth0",
+   "origin": 0,
+   "target": 0,
+   "material": "timber",
+   "added": [
+    "bench",
+    "lantern"
+   ]
+  },
+  {
+   "actor": 3,
+   "season": 7,
+   "slot": 2,
+   "action": "use home cozy0",
+   "ok": true,
+   "token": "cozy0",
+   "origin": 0,
+   "target": 0,
+   "material": "cloth",
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 3,
+   "season": 7,
+   "slot": 3,
+   "action": "use home bloom1",
+   "ok": true,
+   "token": "bloom1",
+   "origin": 1,
+   "target": 0,
+   "material": "seed",
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  }
+ ],
+ "scores": [
+  [
+   2,
+   2,
+   2
+  ],
+  [
+   4,
+   4,
+   4
+  ],
+  [
+   6,
+   2,
+   4
+  ],
+  [
+   6,
+   4,
+   6
+  ],
+  [
+   6,
+   6,
+   6
+  ],
+  [
+   6,
+   6,
+   6
+  ],
+  [
+   6,
+   0,
+   0
+  ]
+ ],
+ "sites": [
+  {
+   "name": "pine clearing",
+   "terrain": "pines",
+   "at": [
+    0,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "bench",
+    "lantern",
+    "tent",
+    "rug",
+    "flowers",
+    "sign"
+   ],
+   "title": "mossbrook",
+   "fed": 0
+  },
+  {
+   "name": "birch clearing",
+   "terrain": "birch",
+   "at": [
+    0,
+    1
+   ],
+   "things": [
+    "fire pit",
+    "log pile"
+   ],
+   "title": "willowbrook",
+   "fed": 0
+  },
+  {
+   "name": "meadow",
+   "terrain": "meadow",
+   "at": [
+    1,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile"
+   ],
+   "title": "mossglen",
+   "fed": 0
+  }
+ ],
+ "stock": [
+  {
+   "timber": 2,
+   "cloth": 1
+  },
+  {
+   "cloth": 2,
+   "seed": 1
+  },
+  {
+   "seed": 2,
+   "timber": 1
+  },
+  {
+   "timber": 0,
+   "cloth": 0,
+   "seed": 0
+  }
+ ]
+}

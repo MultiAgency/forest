@@ -1,0 +1,665 @@
+{
+ "sites": [
+  {
+   "name": "pine clearing",
+   "terrain": "pines",
+   "at": [
+    0,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "tent",
+    "rug",
+    "lantern",
+    "bench",
+    "flowers",
+    "sign"
+   ],
+   "title": "Mosswood",
+   "fed": 720
+  },
+  {
+   "name": "birch clearing",
+   "terrain": "birch",
+   "at": [
+    0,
+    1
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "lantern",
+    "bench",
+    "flowers",
+    "sign",
+    "tent",
+    "rug"
+   ],
+   "title": "Fernbrook",
+   "fed": 0
+  },
+  {
+   "name": "meadow",
+   "terrain": "meadow",
+   "at": [
+    1,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "lantern",
+    "bench",
+    "tent",
+    "rug",
+    "flowers",
+    "sign"
+   ],
+   "title": "Oakwood",
+   "fed": 0
+  }
+ ],
+ "books": [
+  [
+   {
+    "actor": 0,
+    "move": "teach glowseat lantern bench",
+    "round": 1,
+    "ok": true,
+    "target": 0,
+    "word": "glowseat"
+   },
+   {
+    "actor": 0,
+    "move": "use home shelter",
+    "round": 4,
+    "ok": true,
+    "origin": 1,
+    "word": "shelter",
+    "target": 0,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 0,
+    "move": "teach bloomtrail flowers sign",
+    "round": 5,
+    "ok": true,
+    "target": 0,
+    "word": "bloomtrail"
+   },
+   {
+    "actor": 0,
+    "move": "use home glowseat",
+    "round": 7,
+    "ok": true,
+    "origin": 0,
+    "word": "glowseat",
+    "target": 0,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 0,
+    "move": "use home petalpost",
+    "round": 8,
+    "ok": true,
+    "origin": 2,
+    "word": "petalpost",
+    "target": 0,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home shelter",
+    "round": 9,
+    "ok": true,
+    "origin": 1,
+    "word": "shelter",
+    "target": 0,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home glowseat",
+    "round": 10,
+    "ok": true,
+    "origin": 0,
+    "word": "glowseat",
+    "target": 0,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home petalpost",
+    "round": 11,
+    "ok": true,
+    "origin": 2,
+    "word": "petalpost",
+    "target": 0,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   }
+  ],
+  [
+   {
+    "actor": 1,
+    "move": "teach shelter tent rug",
+    "round": 2,
+    "ok": true,
+    "target": 1,
+    "word": "shelter"
+   },
+   {
+    "actor": 1,
+    "move": "use fernbrook glowseat",
+    "round": 4,
+    "ok": true,
+    "origin": 0,
+    "word": "glowseat",
+    "target": 1,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 1,
+    "move": "teach garden flowers sign",
+    "round": 5,
+    "ok": true,
+    "target": 1,
+    "word": "garden"
+   },
+   {
+    "actor": 0,
+    "move": "use fernbrook bloomtrail",
+    "round": 6,
+    "ok": true,
+    "origin": 0,
+    "word": "bloomtrail",
+    "target": 1,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   },
+   {
+    "actor": 1,
+    "move": "use home shelter",
+    "round": 7,
+    "ok": true,
+    "origin": 1,
+    "word": "shelter",
+    "target": 1,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   }
+  ],
+  [
+   {
+    "actor": 2,
+    "move": "use home glowseat",
+    "round": 4,
+    "ok": true,
+    "origin": 0,
+    "word": "glowseat",
+    "target": 2,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 2,
+    "move": "teach petalpost flowers sign",
+    "round": 5,
+    "ok": true,
+    "target": 2,
+    "word": "petalpost"
+   },
+   {
+    "actor": 2,
+    "move": "use home shelter",
+    "round": 6,
+    "ok": true,
+    "origin": 1,
+    "word": "shelter",
+    "target": 2,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 2,
+    "move": "use home petalpost",
+    "round": 7,
+    "ok": true,
+    "origin": 2,
+    "word": "petalpost",
+    "target": 2,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   }
+  ]
+ ],
+ "known": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   1
+  ]
+ ],
+ "words": {
+  "glowseat": {
+   "items": [
+    "lantern",
+    "bench"
+   ],
+   "at": [
+    0,
+    1,
+    2
+   ],
+   "creator": 0
+  },
+  "shelter": {
+   "items": [
+    "tent",
+    "rug"
+   ],
+   "at": [
+    1,
+    0,
+    2
+   ],
+   "creator": 1
+  },
+  "bloomtrail": {
+   "items": [
+    "flowers",
+    "sign"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "creator": 0
+  },
+  "garden": {
+   "items": [
+    "flowers",
+    "sign"
+   ],
+   "at": [
+    1
+   ],
+   "creator": 1
+  },
+  "petalpost": {
+   "items": [
+    "flowers",
+    "sign"
+   ],
+   "at": [
+    2,
+    0
+   ],
+   "creator": 2
+  }
+ },
+ "pending": {},
+ "history": [
+  {
+   "actor": 0,
+   "move": "teach glowseat lantern bench",
+   "round": 1,
+   "ok": true,
+   "target": 0,
+   "word": "glowseat"
+  },
+  {
+   "actor": 1,
+   "move": "find mosswood",
+   "round": 1,
+   "ok": true,
+   "route": "nearby",
+   "target": 0
+  },
+  {
+   "actor": 2,
+   "move": "find mosswood",
+   "round": 1,
+   "ok": true,
+   "route": "nearby",
+   "target": 0
+  },
+  {
+   "actor": 0,
+   "move": "find fernbrook",
+   "round": 2,
+   "ok": true,
+   "route": "nearby",
+   "target": 1
+  },
+  {
+   "actor": 1,
+   "move": "teach shelter tent rug",
+   "round": 2,
+   "ok": true,
+   "target": 1,
+   "word": "shelter"
+  },
+  {
+   "actor": 2,
+   "move": "teach glowseat lantern bench",
+   "round": 2,
+   "ok": false
+  },
+  {
+   "actor": 0,
+   "move": "find oakwood",
+   "round": 3,
+   "ok": true,
+   "route": "nearby",
+   "target": 2
+  },
+  {
+   "actor": 1,
+   "move": "find oakwood",
+   "round": 3,
+   "ok": true,
+   "route": "nearby",
+   "target": 2
+  },
+  {
+   "actor": 2,
+   "move": "find fernbrook",
+   "round": 3,
+   "ok": true,
+   "route": "nearby",
+   "target": 1
+  },
+  {
+   "actor": 0,
+   "move": "use home shelter",
+   "round": 4,
+   "ok": true,
+   "origin": 1,
+   "word": "shelter",
+   "target": 0,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use fernbrook glowseat",
+   "round": 4,
+   "ok": true,
+   "origin": 0,
+   "word": "glowseat",
+   "target": 1,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 2,
+   "move": "use home glowseat",
+   "round": 4,
+   "ok": true,
+   "origin": 0,
+   "word": "glowseat",
+   "target": 2,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 0,
+   "move": "teach bloomtrail flowers sign",
+   "round": 5,
+   "ok": true,
+   "target": 0,
+   "word": "bloomtrail"
+  },
+  {
+   "actor": 1,
+   "move": "teach garden flowers sign",
+   "round": 5,
+   "ok": true,
+   "target": 1,
+   "word": "garden"
+  },
+  {
+   "actor": 2,
+   "move": "teach petalpost flowers sign",
+   "round": 5,
+   "ok": true,
+   "target": 2,
+   "word": "petalpost"
+  },
+  {
+   "actor": 0,
+   "move": "use fernbrook bloomtrail",
+   "round": 6,
+   "ok": true,
+   "origin": 0,
+   "word": "bloomtrail",
+   "target": 1,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use home garden",
+   "round": 6,
+   "ok": false,
+   "origin": 1,
+   "word": "garden"
+  },
+  {
+   "actor": 2,
+   "move": "use home shelter",
+   "round": 6,
+   "ok": true,
+   "origin": 1,
+   "word": "shelter",
+   "target": 2,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "move": "use home glowseat",
+   "round": 7,
+   "ok": true,
+   "origin": 0,
+   "word": "glowseat",
+   "target": 0,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use home shelter",
+   "round": 7,
+   "ok": true,
+   "origin": 1,
+   "word": "shelter",
+   "target": 1,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "move": "use home petalpost",
+   "round": 7,
+   "ok": true,
+   "origin": 2,
+   "word": "petalpost",
+   "target": 2,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 0,
+   "move": "use home petalpost",
+   "round": 8,
+   "ok": true,
+   "origin": 2,
+   "word": "petalpost",
+   "target": 0,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use mosswood glowseat",
+   "round": 8,
+   "ok": false,
+   "origin": 0,
+   "word": "glowseat"
+  },
+  {
+   "actor": 2,
+   "move": "use mosswood petalpost",
+   "round": 8,
+   "ok": false,
+   "origin": 2,
+   "word": "petalpost"
+  },
+  {
+   "actor": 3,
+   "move": "use home shelter",
+   "round": 9,
+   "ok": true,
+   "origin": 1,
+   "word": "shelter",
+   "target": 0,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "use home glowseat",
+   "round": 10,
+   "ok": true,
+   "origin": 0,
+   "word": "glowseat",
+   "target": 0,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "use home petalpost",
+   "round": 11,
+   "ok": true,
+   "origin": 2,
+   "word": "petalpost",
+   "target": 0,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "find fernbrook",
+   "round": 12,
+   "ok": true,
+   "route": "nearby",
+   "target": 1
+  }
+ ],
+ "round": 12,
+ "final": [
+  [
+   "fire pit",
+   "log pile",
+   "tent",
+   "rug",
+   "lantern",
+   "bench",
+   "flowers",
+   "sign"
+  ],
+  [
+   "fire pit",
+   "log pile",
+   "lantern",
+   "bench",
+   "flowers",
+   "sign",
+   "tent",
+   "rug"
+  ],
+  [
+   "fire pit",
+   "log pile",
+   "lantern",
+   "bench",
+   "tent",
+   "rug",
+   "flowers",
+   "sign"
+  ]
+ ]
+}

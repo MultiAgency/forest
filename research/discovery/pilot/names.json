@@ -1,0 +1,22 @@
+{
+  "dusk": [
+    "Fernbrook",
+    "Oakbrook",
+    "Oakbrook"
+  ],
+  "rain": [
+    "Fernbrook",
+    "Fernhill",
+    "Fernbrook"
+  ],
+  "snow": [
+    "Fernbrook",
+    "Fernbrook",
+    "Fernbrook"
+  ],
+  "wind": [
+    "Fernbrook",
+    "Fernhill",
+    "Fernbrook"
+  ]
+}

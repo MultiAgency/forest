@@ -1,0 +1,8 @@
+{"terrain":"branches","issue":3,"place":"Home 1","words":"first glow","parent":null,"before":["brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}
+{"terrain":"branches","issue":4,"place":"Home 6","words":"first glow","parent":null,"before":["branches","brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["branches","fire pit"],"outcome":"lost"}
+{"terrain":"branches","issue":5,"place":"Home 6","words":"winter glow","parent":"first glow","before":["branches","brush"],"steps":[["clear","branches"],["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}
+{"terrain":"branches","issue":6,"place":"Home 1","words":"first glow","parent":null,"before":["brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}
+{"terrain":"hay","issue":3,"place":"Home 1","words":"first glow","parent":null,"before":["brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}
+{"terrain":"hay","issue":4,"place":"Home 16","words":"first glow","parent":null,"before":["hay","brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["hay","fire pit"],"outcome":"lost"}
+{"terrain":"hay","issue":5,"place":"Home 16","words":"winter glow","parent":"first glow","before":["hay","brush"],"steps":[["clear","hay"],["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}
+{"terrain":"hay","issue":6,"place":"Home 1","words":"first glow","parent":null,"before":["brush"],"steps":[["clear","brush"],["build","fire pit"]],"after":["fire pit"],"outcome":"changed"}

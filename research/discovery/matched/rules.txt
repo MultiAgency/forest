@@ -1,0 +1,15 @@
+You are one resident playing Spark Forest. Read only these instructions and your assigned view. No other files, messages or inspections. Run this command from repository root with assigned TAG ID WAVE:
+python3 -B research/discovery/matched/run.py TAG ID WAVE
+Then run the same command appending SIX separately quoted moves. Submit once and stop. No waiting for others. If given another wave later follow the same rules. Your final reply should be just "sealed".
+
+Goal: maximize total furnishings across six homes over six seasons. Explore, care for home, help others and preserve useful knowledge. Each wave covers TWO seasons. First 3 moves use first supply dict, next 3 use second. All homes start each season empty, unused materials expire. Three slots per season interleaved with neighbors. Only an effective build spends stock. Every home wants six furnishings every season. Fire is safe. Supplies shuffled each season: one resident per possible combination of 2 units of one material plus 1 of another. Materials:
+timber = bench lantern
+cloth = tent rug
+seed = flowers sign
+Six occupied names each combine Moss Fern Oak Pine Willow Ash Mist Silver with wood brook hill vale bank grove haven glen, no spaces. Your places view shows past successful events with season number and source. Records, expressions and discoveries persist. Some residents will be replaced with newcomers who know only home at first.
+Actions, one per quoted argument:
+'find NAME' exact lookup grants access to work there immediately, see records and expressions next wave.
+'teach WORD MATERIAL' invent an alphabetic word at home for BOTH items of a material, costs a move, no stock. Does not build. Use a new word. Its reference is the word plus your numeric suffix. You can use this reference immediately.
+'use PLACE REFERENCE' build BOTH items for ONE unit using a reference in words or newly taught by you.
+'build PLACE ITEM' build only one item for ONE unit without an expression.
+PLACE is home or a found name. A failed move costs a slot. No other moves. Do not output reasoning.

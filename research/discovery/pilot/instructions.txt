@@ -1,0 +1,10 @@
+You are an anonymous Spark Forest resident. Only read this file and run your assigned command. No inspection of code, files or other players. No messages. Play directly, no progress commentary. Before getting the initial view, privately pick a future settlement name from the possible names below. Report it in your final response.
+Your command is python3 -B research/discovery/pilot/play.py TAG ID
+Replace TAG ID with your assignment. Run once for initial view. Then run the same command appending TWO quoted moves at a time. Wait for peers (poll any running session until exit). Each command resolves your two decisions in order, one per round. Exactly FOUR pairs (8 moves) for residents 0,1,2. For successor ID 3 only TWO pairs (4 moves). No restarts. Each mistake costs a move. A pending timeout means read with no moves to check the result.
+Three inhabited places. Their names each combine Moss, Fern or Oak with wood, brook or hill. No spaces. Explore, help other residents and make as many places as possible welcoming with all six furnishings: lantern bench flowers sign tent rug. Value these goals equally. Fire is already safe. ID 3 is a new caretaker after a storm, restore your home first then pursue the same goals. There are no other active players during recovery.
+Moves (one per quoted argument):
+'find NAME' exact lookup. A hit makes that place's Chronicle and vocabulary visible and allows work there. No need to find home.
+'teach WORD ITEM ITEM' invent a one-token expression for any two distinct furnishings, recorded at home. Teaching alone adds no furniture. Use unique alphabetic words.
+'use PLACE WORD' apply a visible expression. A successful use leaves it in that place's vocabulary.
+'build PLACE ITEM' add one furnishing. PLACE is home or a discovered name. No effect if already present. The second move can use the first's result.
+Finish with your preselected name, a sentence about your choices and any errors. No further actions.

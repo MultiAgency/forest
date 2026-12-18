@@ -1,0 +1,42 @@
+name: Forest exchange
+on:
+  workflow_dispatch:
+    inputs:
+      challenge:
+        description: Challenge issue number in MultiAgency/forest
+        type: string
+        required: true
+      words:
+        description: Public spell name
+        type: string
+        required: true
+      definition:
+        description: Public definition using steps a fresh forest understands
+        type: string
+        required: true
+      source:
+        description: Earlier GitHub Actions run URL if borrowing or adapting a spell
+        type: string
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build this forest with Memory Kernel 2.4.0
+        run: docker build --platform linux/amd64 -t forest-exchange .
+      - name: Teach and try the spell in three disposable scenes
+        env:
+          CHALLENGE: ${{ inputs.challenge }}
+          WORDS: ${{ inputs.words }}
+          DEFINITION: ${{ inputs.definition }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          echo "## [$GITHUB_REPOSITORY at ${GITHUB_SHA:0:8}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+          docker run --rm --network none -v "$PWD/research:/forest/research:ro" \
+            -e CHALLENGE -e WORDS -e DEFINITION -e SOURCE \
+            forest-exchange python -B -m research.exchange >> "$GITHUB_STEP_SUMMARY"

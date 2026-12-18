@@ -1,0 +1,100 @@
+name: Game tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Keep Docker and Railway packaging rules in sync
+        run: diff -u .dockerignore .railwayignore
+      - run: node --test test/*.test.mjs
+      - run: python -m compileall -q ./*.py
+      - run: python test.py
+      - name: Check residents and offline study protocols
+        run: |
+          python -B -m unittest research.common.test_population research.five.test_agents research.live.test_residents research.nine.test_study research.ten.test_study research.eleven.test_study research.twelve.test_run
+          python -B -m research.twelve.analyze
+          python -B -m research.twelve.analyze research/twelve/reliability.json
+          for study in six seven eight nine ten; do
+            python -B "research/$study/analyze.py"
+          done
+      - run: python .agents/skills/spark-forest/scripts/check_hearth.py
+  production-image:
+    # Playwright 1.56.1 has no Chromium build for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SPARK_TEST_IMAGE: spark-forest:2.4.0
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with the pinned kernel and run its tests
+        run: docker build --platform linux/amd64 -t "$SPARK_TEST_IMAGE" .
+      - name: Check the forest exchange on three terrains
+        run: |
+          docker run --rm --network none -v "$PWD/research:/forest/research:ro" \
+            -e CHALLENGE=1 -e WORDS="first glow" -e DEFINITION="clear the brush then build a fire pit" \
+            "$SPARK_TEST_IMAGE" python -B -m research.exchange > "$RUNNER_TEMP/spell.md"
+          grep -F 'Birch with brush · changed' "$RUNNER_TEMP/spell.md"
+          grep -F 'Pines with branches, brush · lost' "$RUNNER_TEMP/spell.md"
+          grep -F 'Barn with hay, brush · lost' "$RUNNER_TEMP/spell.md"
+      - name: Replay Experiments 11 and 12 and verify isolation offline
+        run: |
+          for check in eleven.replay twelve.check twelve.isolation; do
+            docker run --rm --network none -v "$PWD/research:/forest/research:ro" \
+              "$SPARK_TEST_IMAGE" python -B -m "research.$check"
+          done
+      - name: Rehearse all Experiment 12 retries and lesson confirmations offline
+        run: python3 -B -m research.twelve.rehearse
+      - name: Replay all three scripted conditions from a clean checkout
+        run: python3 -B research/ten/run.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install browser checks
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check startup, discovery, confirmation and recovery
+        run: |
+          docker run -d --name smoke --tmpfs /forest/state -e PORT=9134 -p 127.0.0.1:9134:9134 "$SPARK_TEST_IMAGE"
+          trap 'docker logs smoke; docker rm -f smoke' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9134/healthz -o /dev/null
+          docker cp smoke:/forest/web/pixi.min.mjs web/pixi.min.mjs
+          python3 -B scripts/check_startup.py http://127.0.0.1:9134 --mode regular
+          node test/discovery.cjs http://127.0.0.1:9134 "$RUNNER_TEMP/discovery"
+      - name: Check lesson previews and private wishes in a fresh forest
+        run: |
+          docker run -d --name lessons --tmpfs /forest/state -p 127.0.0.1:9136:8787 "$SPARK_TEST_IMAGE"
+          trap 'docker logs lessons; docker rm -f lessons' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9136/healthz -o /dev/null
+          node test/lesson-preview.cjs http://127.0.0.1:9136
+          node test/wishes.cjs http://127.0.0.1:9136
+      - name: Verify the packaged field study with a disposable save
+        run: |
+          docker run -d --name field --tmpfs /forest/state -e SPARK_STUDY=1 -p 127.0.0.1:9135:8787 "$SPARK_TEST_IMAGE"
+          trap 'docker logs field; docker rm -f field' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9135/healthz -o /dev/null
+          python3 -B scripts/check_startup.py http://127.0.0.1:9135 --mode study
+      - name: Compare the painted clearing and SVG fallback
+        run: |
+          python3 -Bu test/visual/preview.py &
+          study=$!
+          trap 'kill "$study"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8797/study -o /dev/null
+          node test/visual/check.cjs
+      - name: Check return, tending and discovery by name in disposable forests
+        run: |
+          node .agents/skills/spark-forest/scripts/check_return.cjs
+          node test/discovery-study.cjs

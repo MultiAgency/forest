@@ -1,0 +1,640 @@
+{
+ "sites": [
+  {
+   "name": "pine clearing",
+   "terrain": "pines",
+   "at": [
+    0,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "tent",
+    "rug",
+    "lantern",
+    "bench",
+    "flowers",
+    "sign"
+   ],
+   "title": "Mosswood",
+   "fed": 720
+  },
+  {
+   "name": "birch clearing",
+   "terrain": "birch",
+   "at": [
+    0,
+    1
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "tent",
+    "rug",
+    "lantern",
+    "bench",
+    "flowers",
+    "sign"
+   ],
+   "title": "Fernbrook",
+   "fed": 0
+  },
+  {
+   "name": "meadow",
+   "terrain": "meadow",
+   "at": [
+    1,
+    0
+   ],
+   "things": [
+    "fire pit",
+    "log pile",
+    "tent",
+    "rug",
+    "lantern",
+    "bench",
+    "flowers",
+    "sign"
+   ],
+   "title": "Oakwood",
+   "fed": 0
+  }
+ ],
+ "books": [
+  [
+   {
+    "actor": 0,
+    "move": "teach glowrest lantern bench",
+    "round": 1,
+    "ok": true,
+    "target": 0,
+    "word": "glowrest"
+   },
+   {
+    "actor": 0,
+    "move": "use home hearth",
+    "round": 5,
+    "ok": true,
+    "origin": 1,
+    "word": "hearth",
+    "target": 0,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 0,
+    "move": "use home glowrest",
+    "round": 6,
+    "ok": true,
+    "origin": 0,
+    "word": "glowrest",
+    "target": 0,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 0,
+    "move": "use home blossom",
+    "round": 7,
+    "ok": true,
+    "origin": 1,
+    "word": "blossom",
+    "target": 0,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home hearth",
+    "round": 9,
+    "ok": true,
+    "origin": 1,
+    "word": "hearth",
+    "target": 0,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home glowrest",
+    "round": 10,
+    "ok": true,
+    "origin": 0,
+    "word": "glowrest",
+    "target": 0,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 3,
+    "move": "use home blossom",
+    "round": 11,
+    "ok": true,
+    "origin": 1,
+    "word": "blossom",
+    "target": 0,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   }
+  ],
+  [
+   {
+    "actor": 1,
+    "move": "teach hearth tent rug",
+    "round": 1,
+    "ok": true,
+    "target": 1,
+    "word": "hearth"
+   },
+   {
+    "actor": 1,
+    "move": "use home hearth",
+    "round": 2,
+    "ok": true,
+    "origin": 1,
+    "word": "hearth",
+    "target": 1,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 0,
+    "move": "use fernbrook glowrest",
+    "round": 3,
+    "ok": true,
+    "origin": 0,
+    "word": "glowrest",
+    "target": 1,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 1,
+    "move": "teach blossom flowers sign",
+    "round": 6,
+    "ok": true,
+    "target": 1,
+    "word": "blossom"
+   },
+   {
+    "actor": 1,
+    "move": "use home blossom",
+    "round": 7,
+    "ok": true,
+    "origin": 1,
+    "word": "blossom",
+    "target": 1,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   }
+  ],
+  [
+   {
+    "actor": 2,
+    "move": "teach bower tent rug",
+    "round": 1,
+    "ok": true,
+    "target": 2,
+    "word": "bower"
+   },
+   {
+    "actor": 2,
+    "move": "use home bower",
+    "round": 2,
+    "ok": true,
+    "origin": 2,
+    "word": "bower",
+    "target": 2,
+    "added": [
+     "tent",
+     "rug"
+    ]
+   },
+   {
+    "actor": 1,
+    "move": "use oakwood glowrest",
+    "round": 5,
+    "ok": true,
+    "origin": 0,
+    "word": "glowrest",
+    "target": 2,
+    "added": [
+     "lantern",
+     "bench"
+    ]
+   },
+   {
+    "actor": 2,
+    "move": "use home blossom",
+    "round": 7,
+    "ok": true,
+    "origin": 1,
+    "word": "blossom",
+    "target": 2,
+    "added": [
+     "flowers",
+     "sign"
+    ]
+   }
+  ]
+ ],
+ "known": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   0,
+   1
+  ]
+ ],
+ "words": {
+  "glowrest": {
+   "items": [
+    "lantern",
+    "bench"
+   ],
+   "at": [
+    0,
+    1,
+    2
+   ],
+   "creator": 0
+  },
+  "hearth": {
+   "items": [
+    "tent",
+    "rug"
+   ],
+   "at": [
+    1,
+    0
+   ],
+   "creator": 1
+  },
+  "bower": {
+   "items": [
+    "tent",
+    "rug"
+   ],
+   "at": [
+    2
+   ],
+   "creator": 2
+  },
+  "blossom": {
+   "items": [
+    "flowers",
+    "sign"
+   ],
+   "at": [
+    1,
+    0,
+    2
+   ],
+   "creator": 1
+  }
+ },
+ "pending": {},
+ "history": [
+  {
+   "actor": 0,
+   "move": "teach glowrest lantern bench",
+   "round": 1,
+   "ok": true,
+   "target": 0,
+   "word": "glowrest"
+  },
+  {
+   "actor": 1,
+   "move": "teach hearth tent rug",
+   "round": 1,
+   "ok": true,
+   "target": 1,
+   "word": "hearth"
+  },
+  {
+   "actor": 2,
+   "move": "teach bower tent rug",
+   "round": 1,
+   "ok": true,
+   "target": 2,
+   "word": "bower"
+  },
+  {
+   "actor": 0,
+   "move": "find fernbrook",
+   "round": 2,
+   "ok": true,
+   "route": "blind",
+   "target": 1
+  },
+  {
+   "actor": 1,
+   "move": "use home hearth",
+   "round": 2,
+   "ok": true,
+   "origin": 1,
+   "word": "hearth",
+   "target": 1,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 2,
+   "move": "use home bower",
+   "round": 2,
+   "ok": true,
+   "origin": 2,
+   "word": "bower",
+   "target": 2,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 0,
+   "move": "use fernbrook glowrest",
+   "round": 3,
+   "ok": true,
+   "origin": 0,
+   "word": "glowrest",
+   "target": 1,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "find oakwood",
+   "round": 3,
+   "ok": true,
+   "route": "blind",
+   "target": 2
+  },
+  {
+   "actor": 2,
+   "move": "find mossbrook",
+   "round": 3,
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 0,
+   "move": "find oakhill",
+   "round": 4,
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 1,
+   "move": "find mosshill",
+   "round": 4,
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 2,
+   "move": "find fernhill",
+   "round": 4,
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 0,
+   "move": "use home hearth",
+   "round": 5,
+   "ok": true,
+   "origin": 1,
+   "word": "hearth",
+   "target": 0,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use oakwood glowrest",
+   "round": 5,
+   "ok": true,
+   "origin": 0,
+   "word": "glowrest",
+   "target": 2,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 2,
+   "move": "find mosshill",
+   "round": 5,
+   "ok": false,
+   "route": "blind"
+  },
+  {
+   "actor": 0,
+   "move": "use home glowrest",
+   "round": 6,
+   "ok": true,
+   "origin": 0,
+   "word": "glowrest",
+   "target": 0,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "teach blossom flowers sign",
+   "round": 6,
+   "ok": true,
+   "target": 1,
+   "word": "blossom"
+  },
+  {
+   "actor": 2,
+   "move": "find fernbrook",
+   "round": 6,
+   "ok": true,
+   "route": "blind",
+   "target": 1
+  },
+  {
+   "actor": 0,
+   "move": "use home blossom",
+   "round": 7,
+   "ok": true,
+   "origin": 1,
+   "word": "blossom",
+   "target": 0,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 1,
+   "move": "use home blossom",
+   "round": 7,
+   "ok": true,
+   "origin": 1,
+   "word": "blossom",
+   "target": 1,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 2,
+   "move": "use home blossom",
+   "round": 7,
+   "ok": true,
+   "origin": 1,
+   "word": "blossom",
+   "target": 2,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 0,
+   "move": "use fernbrook blossom",
+   "round": 8,
+   "ok": false,
+   "origin": 1,
+   "word": "blossom"
+  },
+  {
+   "actor": 1,
+   "move": "use oakwood blossom",
+   "round": 8,
+   "ok": false,
+   "origin": 1,
+   "word": "blossom"
+  },
+  {
+   "actor": 2,
+   "move": "use fernbrook blossom",
+   "round": 8,
+   "ok": false,
+   "origin": 1,
+   "word": "blossom"
+  },
+  {
+   "actor": 3,
+   "move": "use home hearth",
+   "round": 9,
+   "ok": true,
+   "origin": 1,
+   "word": "hearth",
+   "target": 0,
+   "added": [
+    "tent",
+    "rug"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "use home glowrest",
+   "round": 10,
+   "ok": true,
+   "origin": 0,
+   "word": "glowrest",
+   "target": 0,
+   "added": [
+    "lantern",
+    "bench"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "use home blossom",
+   "round": 11,
+   "ok": true,
+   "origin": 1,
+   "word": "blossom",
+   "target": 0,
+   "added": [
+    "flowers",
+    "sign"
+   ]
+  },
+  {
+   "actor": 3,
+   "move": "find fernbrook",
+   "round": 12,
+   "ok": true,
+   "route": "blind",
+   "target": 1
+  }
+ ],
+ "round": 12,
+ "final": [
+  [
+   "fire pit",
+   "log pile",
+   "tent",
+   "rug",
+   "lantern",
+   "bench",
+   "flowers",
+   "sign"
+  ],
+  [
+   "fire pit",
+   "log pile",
+   "tent",
+   "rug",
+   "lantern",
+   "bench",
+   "flowers",
+   "sign"
+  ],
+  [
+   "fire pit",
+   "log pile",
+   "tent",
+   "rug",
+   "lantern",
+   "bench",
+   "flowers",
+   "sign"
+  ]
+ ]
+}

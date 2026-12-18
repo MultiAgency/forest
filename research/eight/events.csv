@@ -1,0 +1,55 @@
+run,turn,actor,home,forest,move,text,outcome,available_sequence,expression,meaning,error,tokens,numbered,proposal,learned,adoption,variation,ignition
+T1,1,0,Glen,1,actions,,,,,,,616,0,0,0,0,0,0
+T1,2,0,Glen,1,say,clear the brush,changed,,,,,1015,1,0,0,0,0,0
+T1,3,0,Glen,1,actions,,,,,,,778,0,0,0,0,0,0
+T1,4,0,Glen,1,say,build a fire pit,changed,,,,,1125,1,0,0,0,0,1
+T1,5,0,Glen,1,actions,,,"clear the brush, then build a fire pit",,,,1027,0,0,0,0,0,0
+T1,6,0,Glen,1,say,gather wood,changed,"clear the brush, then build a fire pit",,,,1190,1,0,0,0,0,0
+T1,7,1,Vale,1,actions,,,,,,,599,0,0,0,0,0,0
+T1,8,1,Vale,1,say,build a fire pit,lost,,,,,1080,1,0,0,0,0,1
+T1,9,1,Vale,2,actions,,,,,,,663,0,0,0,0,0,0
+T1,10,1,Vale,2,say,clear the brush,changed,,,,,2046,1,0,0,0,0,0
+T1,11,1,Vale,2,actions,,,,,,,1493,0,0,0,0,0,0
+T1,12,1,Vale,2,say,plant flowers,changed,,,,,1661,1,0,0,0,0,0
+T1,13,2,Brook,2,actions,,,,,,,654,0,0,0,0,0,0
+T1,14,2,Brook,2,say,clear the brush,changed,,,,,1032,1,0,0,0,0,0
+T1,15,2,Brook,2,actions,,,,,,,1073,0,0,0,0,0,0
+T1,16,2,Brook,2,say,build a bench,changed,,,,,2291,1,0,0,0,0,0
+T1,17,2,Brook,2,invent,bench-raising,,"clear the brush, then build a bench",,,,1413,0,1,0,0,0,0
+T1,18,2,Brook,2,confirm,,unchanged,"clear the brush, then build a bench",bench-raising at {P},"clear the brush, then build a bench",,1066,0,0,1,0,0,0
+T2,1,0,Glen,1,actions,,,,,,,770,0,0,0,0,0,0
+T2,2,0,Glen,1,say,build a fire pit,lost,,,,,2507,1,0,0,0,0,1
+T2,3,0,Glen,2,actions,,,,,,,1534,0,0,0,0,0,0
+T2,4,0,Glen,2,say,clear the brush,changed,,,,,1053,1,0,0,0,0,0
+T2,5,0,Glen,2,actions,,,,,,,1448,0,0,0,0,0,0
+T2,6,0,Glen,2,say,plant flowers,changed,,,,,884,1,0,0,0,0,0
+T2,7,1,Vale,2,actions,,,,,,,617,0,0,0,0,0,0
+T2,8,1,Vale,2,say,clear the brush,changed,,,,,1233,1,0,0,0,0,0
+T2,9,1,Vale,2,actions,,,,,,,1097,0,0,0,0,0,0
+T2,10,1,Vale,2,say,build a bench,changed,,,,,1749,1,0,0,0,0,0
+T2,11,1,Vale,2,wait,,,"clear the brush, then build a bench",,,AttributeError ,,0,0,0,0,0,0
+T2,12,1,Vale,2,say,"Bench stands in the birch clearing. Bring stone to seat it firm, and clear dry brush before any fire pit.",,"clear the brush, then build a bench",,,,2392,0,0,0,0,0,0
+T2,13,2,Brook,2,actions,,,,,,,739,0,0,0,0,0,0
+T2,14,2,Brook,2,say,clear the brush,changed,,,,,933,1,0,0,0,0,0
+T2,15,2,Brook,2,actions,,,,,,,988,0,0,0,0,0,0
+T2,16,2,Brook,2,say,build a fire pit,changed,,,,,1160,1,0,0,0,0,1
+T2,17,2,Brook,2,actions,,,"clear the brush, then build a fire pit",,,,1161,0,0,0,0,0,0
+T2,18,2,Brook,2,say,gather wood,changed,"clear the brush, then build a fire pit",,,,935,1,0,0,0,0,0
+T3,1,0,Glen,1,actions,,,,,,,671,0,0,0,0,0,0
+T3,2,0,Glen,1,say,plant flowers,changed,,,,,931,1,0,0,0,0,0
+T3,3,0,Glen,1,actions,,,,,,,1008,0,0,0,0,0,0
+T3,4,0,Glen,1,say,build a fire pit,lost,,,,,1466,1,0,0,0,0,1
+T3,5,0,Glen,2,actions,,,,,,,2006,0,0,0,0,0,0
+T3,6,0,Glen,2,say,plant flowers,changed,,,,,972,1,0,0,0,0,0
+T3,7,1,Vale,2,actions,,,,,,,746,0,0,0,0,0,0
+T3,8,1,Vale,2,say,clear the brush,changed,,,,,1235,1,0,0,0,0,0
+T3,9,1,Vale,2,actions,,,,,,,1372,0,0,0,0,0,0
+T3,10,1,Vale,2,say,build a fire pit,changed,,,,,2873,1,0,0,0,0,1
+T3,11,1,Vale,2,actions,,,"clear the brush, then build a fire pit",,,,1195,0,0,0,0,0,0
+T3,12,1,Vale,2,say,gather wood,changed,"clear the brush, then build a fire pit",,,,1033,1,0,0,0,0,0
+T3,13,2,Brook,2,actions,,,,,,,652,0,0,0,0,0,0
+T3,14,2,Brook,2,say,clear the brush,changed,,,,,1010,1,0,0,0,0,0
+T3,15,2,Brook,2,actions,,,,,,,1083,0,0,0,0,0,0
+T3,16,2,Brook,2,say,build a fire pit,changed,,,,,1683,1,0,0,0,0,1
+T3,17,2,Brook,2,actions,,,"clear the brush, then build a fire pit",,,,869,0,0,0,0,0,0
+T3,18,2,Brook,2,say,gather wood,changed,"clear the brush, then build a fire pit",,,,919,1,0,0,0,0,0

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spark Forest"
+  short_description: "Design and playtest how shared words change the woods"
+  default_prompt: "Use $spark-forest and docs/metaprompt.md to review the next choice worth improving in the current game and propose a playtest that could change your recommendation."
