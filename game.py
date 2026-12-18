@@ -237,7 +237,7 @@ def read(text, ref, mine, *, everyday=False, teaching=False, grammar=None):
     def dry(step, place=mine["name"]):
         thing = step["args"]["thing"]
         allowed = {"feed": ("log",), "tint": LICHEN, "build": BUILDABLE, "clear": KNOWN,
-                   "douse": ("fire",), "gather": tuple(WILD)}
+                   "douse": ("fire",), "forage": tuple(WILD)}
         return step["args"]["place"] == place and thing in allowed.get(step["tool"], ())
     request = whole(text, mine)
     got = grammar.read(request, ref, dry)
@@ -547,7 +547,7 @@ def _recent_clauses(mine, turns):
         if turn.get("retired") or turn["status"] != "merged" or turn.get("outcome") != "changed":
             break
         steps = turn["steps"]
-        if not steps or any("sign" in s or s["tool"] not in ("build", "clear", "tint", "feed", "douse", "gather") for s in steps):
+        if not steps or any("sign" in s or s["tool"] not in ("build", "clear", "tint", "feed", "douse", "forage") for s in steps):
             break
         if "performed" in turn:
             if not turn["performed"] or not all(turn["performed"]): break

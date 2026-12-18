@@ -469,6 +469,8 @@ def describe(steps, *, relight=False):
             return f"wear {item}"
         if tool == "douse":
             return "put out the fire"
+        if tool == "forage":  # the kernel reserves "gather" for one of its own operations
+            return f"gather the {item}"
         if tool == "build" and item == "fire pit" and relight:
             return "relight the fire"
         if tool == "build" and item in HOW:

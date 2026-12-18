@@ -51,7 +51,7 @@ CATALOGUE = {"schema_version": "kernel-catalogue/v1", "tools": [
                       "required": ["thing", "place"]},
      "x-args": {"thing": {"role": "theme"}, "place": {"role": "location"}}, "x-side-effect": True,
      "x-consent": "speaker_turn", "x-forms": ["douse {thing} at {place}"]},
-    {"name": "gather", "description": "Gather wild growth in a clearing into firewood.",
+    {"name": "forage", "description": "Gather wild growth in a clearing into firewood.",
      "input_schema": {"type": "object", "properties": {"thing": {"type": "string", "description": "wild growth"},
                                                        "place": {"type": "string", "description": "which clearing"}},
                       "required": ["thing", "place"]},

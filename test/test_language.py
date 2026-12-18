@@ -25,7 +25,7 @@ class Language(unittest.TestCase):
             self.assertEqual(language.heard(words), f"gather the {item}")
         self.assertEqual(language.heard("gather wood"), "build a log pile")
         self.assertEqual(language.whole("gather hay", self.meadow), "gather the hay at the far meadow")
-        steps = [{"tool": "gather", "thing": "brush"}, {"tool": "douse", "thing": "fire"}]
+        steps = [{"tool": "forage", "thing": "brush"}, {"tool": "douse", "thing": "fire"}]
         self.assertEqual(language.describe(steps), "gather the brush, then put out the fire")
 
     def test_lighting_a_fire_is_a_fallback_for_lesson_steps_only(self):

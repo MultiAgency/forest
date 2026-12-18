@@ -156,7 +156,7 @@ class ActionSelection(unittest.TestCase):
     def test_gathering_wild_growth_stocks_the_woodpile(self):
         site = dict(world.unsettled(16), since=0)
         self.assertEqual(site["things"], ["hay", "brush"])
-        gather = lambda item: {"tool": "gather", "thing": item}
+        gather = lambda item: {"tool": "forage", "thing": item}
         one = actions.resolve(site, [gather("hay")], 10)
         self.assertEqual((one["things"], world.logs(one)), (["brush", "log pile"], 1))
         self.assertFalse(check(site, one))

@@ -162,7 +162,7 @@ def tend(clearing, step, now):
         # A cold or missing fire is already out. The pit, wood and belongings stay.
         if lit(clearing, now): clearing["fed"] = now - COLD_SECONDS
         return True
-    if tool == "gather":
+    if tool == "forage":
         if item not in WILD: raise CannotTend("I can only gather wild growth.")
         # Wild growth becomes one log for the pile, never more than a full pile.
         if item in things:
