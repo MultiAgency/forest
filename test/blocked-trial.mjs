@@ -1,8 +1,8 @@
-const assert = require("node:assert/strict");
-const {chromium} = require("playwright");
-const {ready, speak, withForest} = require("./browser.cjs");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, speak, withForest } from "./browser.mjs";
 
-withForest({}, async ({url}) => {
+await withForest({}, async ({url}) => {
   const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
   try {
     const p = await browser.newPage({viewport:{width:375,height:812}, reducedMotion:"reduce"});
@@ -15,7 +15,7 @@ withForest({}, async ({url}) => {
     await ready(p,"say");
     assert.match(await speak(p,"how do I teach a spell?"), /dewbell means plant flowers/);
     await speak(p,"dewbell means plant flowers","confirm");
-    await button("Share and cast").click();
+    await button("Yes").click();
     await ready(p,"say");
     await button("Undo").waitFor();
     const before = await scene.getAttribute("aria-label");
@@ -32,4 +32,4 @@ withForest({}, async ({url}) => {
   } finally {
     await browser.close();
   }
-}).catch(error => { console.error(error); process.exitCode = 1; });
+});

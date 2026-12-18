@@ -1,3 +1,5 @@
+import { pictured } from "./clearing-model.mjs";
+
 // One active prompt. A detour carries the player's original input until it
 // ends. Only a review has a proposal, and only a preview has a reading.
 const say = (value = "") => ({mode:"say", value});
@@ -13,22 +15,26 @@ function restore([value, ...earlier] = []) {
 }
 const answer = value => value.trim().toLowerCase().replace(/[.!?]+$/, "");
 
-// One vocabulary for a review: the buttons, the hint and a typed reply.
-export const APPROVAL = {share:"Share", cast:"Share and cast"};
+// The spirit's question says what yes does. Typed replies can ask for more or less.
+export const APPROVAL = {yes:"Yes", no:"No thanks"};
 
 function reviewReply(value) {
   const words = answer(value);
-  if (words === "yes" || words === APPROVAL.share.toLowerCase()) return "share";
-  if (/^yes,? (?:and )?(?:try|cast) it$/.test(words) || words === APPROVAL.cast.toLowerCase()) return "cast";
+  if (words === "yes") return "yes";
+  if (/^(?:yes,? )?(?:and )?(?:try|cast) it(?: here| now)?$/.test(words)) return "try";
+  if (/^(?:yes,? )?(?:just|only) remember it$/.test(words) || words === "not here") return "remember";
   if (/^no(?:,?\s+(?:thanks|thank you))?$/.test(words) ||
       ["nope", "not now", "never mind", "nevermind", "cancel"].includes(words)) return "dismiss";
   if (words === "edit") return "edit";
   return null;
 }
 
-// A pattern explicitly asks to cast. Naming past steps never repeats them.
-function approval(question, tryNow) {
-  return {action:"confirm", tryNow:!question?.memory && (question?.color_pattern === true || tryNow)};
+// Yes tries a lesson unless trying would end the forest. A pattern is always
+// tried. Naming past steps never repeats them.
+function approval({question, tries}, reply = "yes") {
+  if (question?.memory) return {action:"confirm", tryNow:false};
+  const tryNow = question?.color_pattern === true || (reply === "yes" ? tries === true : reply === "try");
+  return {action:"confirm", tryNow};
 }
 
 // Only the words survive an interruption. An approval belongs to the review
@@ -84,7 +90,8 @@ function nextPrompt(p, {action, text, extra}, reply) {
   }
   if (reply.naming !== undefined) return {mode:"place", value:reply.naming, previous:reply.previous, resume};
   if (reply.confirm) return {mode:"confirm", value:"", question, proposal, definition, resume,
-                             demonstration:reply.demonstration, forest_loss:reply.forest_loss === true};
+                             demonstration:pictured(reply.demonstration), forest_loss:reply.forest_loss === true,
+                             tries:reply.forest_loss !== true};
   if (reply.ask) {
     // A compound request may ask about its next clause after learning this one.
     return {mode:"teach", value:reply.learned ? "" : meaning || "", question, resume};
@@ -216,7 +223,7 @@ export class Conversation {
     if (p.mode === "confirm") {
       const reply = reviewReply(text);
       if (reply === "edit" || reply === "dismiss") return {action:reply};
-      if (reply) return approval(p.question, reply === "cast");
+      if (reply) return approval(p, reply);
       return {action:"teach", text};
     }
     if (p.mode === "say" && !familiar(text, phrases)) {
@@ -227,13 +234,13 @@ export class Conversation {
     return {action:actions[p.mode] || "say", text};
   }
 
-  begin(action, text = "", source = "input", {tryNow = false} = {}) {
+  begin(action, text = "", source = "input", {reply} = {}) {
     const p = this.prompt;
     if (this.busy || !allowed[p.mode].includes(action)) return null;
     const extra = action === "confirm" ? {} : {source};
     if (this.#about && (action === "say" || action === "command")) extra.about = this.#about.words;
     if (action === "confirm") {
-      const choice = this.canApprove ? approval(p.question, tryNow) : this.submit();
+      const choice = this.canApprove ? approval(p, reply) : this.submit();
       if (!p.proposal || choice?.action !== "confirm") return null;
       Object.assign(extra, {try_now:choice.tryNow, proposal:p.proposal, question:p.question, definition:p.definition});
     }

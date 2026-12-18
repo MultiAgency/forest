@@ -1,10 +1,12 @@
 // A fresh, disposable forest only. Both visitors enter the same place.
-const {chromium} = require("playwright");
-const assert = require("node:assert/strict");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, shots, speak, submit } from "./browser.mjs";
+
 const [url, out] = process.argv.slice(2);
 assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url));
 
-const {ready, speak, submit} = require("./browser.cjs");
+const capture = shots(out);
 const click = (p, name) => p.getByRole("button", {name, exact:true}).click();
 
 async function waitForCopper(p) {
@@ -37,7 +39,8 @@ async function compare(browser) {
     await speak(page, name, "teach");
     await speak(page, meaning, "confirm");
   }
-  await p.waitForSelector('#scene[data-lichen=silver] + #weather.misty');
+  // The spirit tries silver on its threads and imagines the mist half there.
+  await p.waitForSelector('#scene[data-lichen=""][data-threads=silver] + #weather.misty.dream-mist');
   assert.equal(await p.innerText("#line"), await other.innerText("#line"));
   assert.equal(await p.getAttribute("#line", "aria-describedby"), "job");
   assert.match(await p.innerText("#job"), /Private preview/);
@@ -45,12 +48,12 @@ async function compare(browser) {
   assert.equal(await other.locator("#scene").getAttribute("data-lichen"), "");
   assert.equal(await other.locator("#weather.misty").count(), 0);
   assert.deepEqual(await state(), before);
-  if (out) await p.screenshot({path:out+"/lesson.png"});
+  await capture(p,"lesson");
   await speak(other,"No","say");
   await speak(other,"wear copper","say");
   await other.waitForSelector("#scene[data-lichen=copper]");
   await waitForCopper(p);
-  assert.equal(await p.locator("#scene").getAttribute("data-lichen"), "silver");
+  assert.equal(await p.locator("#scene").getAttribute("data-threads"), "silver");
   await speak(p,"Edit","teach");
   await p.waitForSelector("#scene[data-lichen=copper]");
   assert.equal(await p.inputValue("#text"), meaning);
@@ -62,7 +65,7 @@ async function compare(browser) {
   await p.evaluate(async () => (await import("/clearing.mjs")).useWatercolor(false));
   await speak(p, name, "teach");
   await speak(p, meaning, "confirm");
-  await p.waitForSelector("#scene[data-lichen=silver] > svg");
+  await p.waitForSelector("#scene[data-threads=silver] > svg");
   await speak(p,"No","say");
   await p.waitForSelector("#scene[data-lichen=copper]");
   assert(!(await state()).phrases.includes(name));
@@ -80,8 +83,7 @@ async function compare(browser) {
       return start.apply(this,args);
     };
   });
-  await click(p, "Share");
-  await ready(p, "say");
+  await speak(p, "Just remember it", "say"); // Yes would also try it here.
   await p.waitForSelector("#scene[data-lichen=copper]");
   const saved = await state();
   assert.deepEqual(saved.last, prior.last);
@@ -90,7 +92,7 @@ async function compare(browser) {
   assert.equal(await p.locator("#line .petal").first().evaluate(el=>el.getAnimations().length),0);
   const parent = await p.evaluate(()=>window.bells.splice(0));
   assert.equal(parent.length,8);
-  if (out) await p.screenshot({path:out+"/remember.png"});
+  await capture(p,"remember");
   assert.equal(await p.locator("#weather.misty").count(),0);
 
   await speak(p, "what does silver drift mean?", "preview");
@@ -109,7 +111,7 @@ async function compare(browser) {
   await p.reload();
   await ready(p,"say");
   assert.match(await p.innerText("#line"),/same silver as the mist/);
-  if (out) await p.screenshot({path:out+"/return.png"});
+  await capture(p,"return");
 
   // The spirit asks once. A pattern can be declined, or saved and cast together.
   await speak(other, "copper drift means wear copper, then bring in the mist", "confirm");
@@ -117,10 +119,10 @@ async function compare(browser) {
   const turns = (await state()).last.id;
   for (const page of [p, other]) {
     const line = await speak(page, "Green drift.", "confirm");
-    assert.match(line, /Shall I remember the pattern and cast the spell now\?/);
+    assert.match(line, /Shall I remember the pattern for the whole forest and try it here\?/);
     assert.doesNotMatch(await page.innerText("#job"), /yes|cast|pattern/i);
     assert.equal((await state()).last.id, turns);
-    await click(page, page === p ? "No thanks" : "Share and cast");
+    await click(page, page === p ? "No thanks" : "Yes");
     await ready(page, "say");
   }
   assert.equal((await state()).last.id, turns + 1);
@@ -144,7 +146,7 @@ async function compare(browser) {
   await speak(p, "call that moonlichen", "confirm");
   await speak(other, "plant flowers");
   const interrupted = await state();
-  await click(p, "Share");
+  await click(p, "Yes");
   await ready(p, "confirm");
   const again = await p.innerText("#line");
   assert.match(again, /clearing changed.*moonlichen.*silver.*mist/i);
@@ -152,10 +154,10 @@ async function compare(browser) {
   assert(!(await state()).phrases.includes("moonlichen"));
   await p.reload();
   await ready(p, "teach");
-  assert.equal(await p.getByRole("button", {name:"Share", exact:true}).count(), 0);
+  assert.equal(await p.getByRole("button", {name:"Yes", exact:true}).count(), 0);
   assert.equal(await p.inputValue("#text"), meaning);
   await speak(p, meaning, "confirm");
-  await click(p, "Share");
+  await click(p, "Yes");
   await ready(p, "say");
   const learned = await state();
   assert.equal(learned.last.id, interrupted.last.id);
@@ -175,24 +177,29 @@ async function handoff(p, other, state, painted) {
   const meaning = "wear silver, then bring in the mist";
   const review = () => speak(p, name+" means "+meaning, "confirm");
   const polls = /\/api\/forest\?.*\bissue=\d+/;
-  const check = async (color, mist) => {
-    assert.deepEqual(await p.evaluate(() => [
+  // An imagined mist is half there and breathes; the spirit tries the color on its threads.
+  const check = async (color, threads, mist, imagined) => {
+    const [lichen, tried, misty, fog] = await p.evaluate(() => [
       document.querySelector("#scene").dataset.lichen,
+      document.querySelector("#scene").dataset.threads,
       document.querySelector("#weather").classList.contains("misty"),
-      getComputedStyle(document.querySelector("#weather .fog")).opacity
-    ]), [color, mist, mist ? "1" : "0"]);
+      Number(getComputedStyle(document.querySelector("#weather .fog")).opacity)
+    ]);
+    assert.deepEqual([lichen, tried, misty], [color, threads, mist]);
+    if (imagined) assert(fog >= .35 && fog <= .5, `an imagined mist is half there, not ${fog}`);
+    else assert.equal(fog, mist ? 1 : 0);
     assert(await p.locator("#scene > "+sheet).isVisible());
   };
   await speak(other,"wear green, then clear the mist");
   await p.waitForSelector('#scene[data-lichen=""] + #weather:not(.misty)');
   await review();
-  await check("silver",true);
+  await check("","silver",true,true);
   await speak(other,"wear copper");
   await waitForCopper(p);
   const shared = await state();
-  await check("silver",true);
+  await check("copper","silver",true,true);
   await click(p,"No thanks");
-  await check("copper",false);
+  await check("copper","copper",false,false);
   assert(await p.locator("#text").isEditable());
   assert.deepEqual(await state(),shared);
 
@@ -206,28 +213,28 @@ async function handoff(p, other, state, painted) {
     await p.route(polls,route => route.fulfill({json:{...shared,last:receipt,receipt}}),{times:1});
     await p.route(polls,route => route.abort(),{times:1});
     await submit(p,"Yes, try it");
-    await p.waitForSelector('#scene[data-lichen=copper]');
+    await p.waitForSelector('#scene[data-threads=copper]');
     assert.equal(await p.getAttribute("#form","aria-busy"),"true");
-    await check("copper",false);
+    await check("copper","copper",false,false);
     await ready(p,"say");
     assert.equal(await p.innerText("#line"),receipt.line);
-    await check("copper",false);
+    await check("copper","copper",false,false);
   }
 
   await review();
   await speak(p,"Edit","teach");
-  await check("copper",false);
+  await check("copper","copper",false,false);
   assert.equal(await p.inputValue("#text"),meaning);
   await speak(p,meaning,"confirm");
-  await click(p,"Share");
-  await ready(p,"say");
-  await check("copper",false);
+  await speak(p,"Just remember it","say");
+  await check("copper","copper",false,false);
   assert.deepEqual((await state()).last,shared.last);
 
   await speak(p, name+" glow means "+meaning, "confirm");
-  await check("silver",true);
+  await check("copper","silver",true,true);
   // Return a pending receipt first, then hold the next real poll. Neither
-  // closing the prompt nor painting a pending snapshot may flash copper.
+  // closing the prompt nor painting a pending snapshot may flash copper:
+  // the daydream holds until the cast makes it real.
   let release, first = true;
   const hold = new Promise(resolve => { release = resolve; });
   await p.route(polls, async route => {
@@ -243,9 +250,9 @@ async function handoff(p, other, state, painted) {
   await p.evaluate(() => {
     window.flashes = [];
     function sample() {
-      const color = document.querySelector("#scene").dataset.lichen;
-      const fog = getComputedStyle(document.querySelector("#weather .fog")).opacity;
-      if (color !== "silver" || fog !== "1") window.flashes.push([color,fog]);
+      const threads = document.querySelector("#scene").dataset.threads;
+      const fog = Number(getComputedStyle(document.querySelector("#weather .fog")).opacity);
+      if (threads !== "silver" || fog < .35) window.flashes.push([threads,fog]);
       window.sampleFrame = requestAnimationFrame(sample);
     }
     sample();
@@ -255,11 +262,11 @@ async function handoff(p, other, state, painted) {
   try {
     await submit(p,"Yes, try it");
     await next;
-    await check("silver",true);
+    await check("copper","silver",true,true);
     assert.equal(await p.getAttribute("#form","aria-busy"),"true");
   } finally { release(); }
   await ready(p,"say");
-  await check("silver",true);
+  await check("silver","silver",true,false);
   assert.deepEqual(await p.evaluate(() => {
     cancelAnimationFrame(window.sampleFrame);
     return window.flashes;
@@ -289,11 +296,11 @@ async function nameRoutine(browser) {
   p.on("request", r => {
     if (r.url() === url+"/api/confirm") approvals.push(r.postDataJSON());
   });
-  const share = p.getByRole("button",{name:"Share",exact:true});
+  const share = p.getByRole("button",{name:"Yes",exact:true});
   const decline = p.getByRole("button",{name:"No thanks",exact:true});
   const line = await speak(p, "Call that emberveil", "confirm");
   assert(line.includes(before.sequence));
-  assert.equal(await p.getByRole("button",{name:"Share and cast"}).count(),0);
+  assert.deepEqual(await p.locator("#picks button").allTextContents(),["Yes","No thanks"]);
   await decline.tap();
   await ready(p, "say");
   assert.equal(await draft(),null);
@@ -310,25 +317,34 @@ async function nameRoutine(browser) {
   assert.equal(approvals[0].definition,before.sequence);
   assert.equal(saved.last.id,before.last.id);
   assert(saved.phrases.includes("emberveil"));
+  assert.equal(saved.sequence,null);
   assert.equal(await draft(),null);
 
-  await speak(p, "Call that mistveil", "confirm");
+  // Naming emberveil closed the first sequence. Correct a fresh demonstration.
+  await speak(p, "wear copper");
+  await speak(p, "clear the mist");
+  const fresh = await state();
+  assert.equal(fresh.sequence,"wear copper, then clear the mist");
+  await speak(p, "Call that mistlift", "confirm");
   await p.fill("#text","Just the mist.");
   assert(await share.isDisabled());
   assert(await decline.isEnabled());
   await p.press("#text","Enter");
   await ready(p, "confirm");
-  assert.doesNotMatch(await p.innerText("#line"), /silver|log|brush/);
+  assert.doesNotMatch(await p.innerText("#line"), /copper|silver|log|brush/);
   assert.equal(approvals.length,1);
   await share.tap();
   await ready(p, "say");
-  assert.equal(approvals[1].definition,"bring in the mist");
-  assert.equal((await state()).last.id,before.last.id);
+  assert.equal(approvals[1].definition,"clear the mist");
+  assert.equal(approvals[1].question.memory,fresh.last.id);
+  assert.equal(approvals[1].try_now,false);
+  const corrected = await state();
+  assert(corrected.phrases.includes("mistlift"));
+  assert.equal(corrected.last.id,fresh.last.id);
+  assert.equal(corrected.sequence,null);
   await p.close();
 }
 
-(async () => {
-  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
-  try { await compare(browser); await nameRoutine(browser); }
-  finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+try { await compare(browser); await nameRoutine(browser); }
+finally { await browser.close(); }

@@ -88,7 +88,8 @@ become a spell. Ask “What does hello mean?” to listen without casting it.
 
 Try “wear silver” and “bring in the mist”. When you like what you see,
 speak a new word of your own, perhaps “moonlichen”. For a longer name,
-try “Let’s call it silver dusk”. The spirit checks what you mean.
+try “Let’s call it silver dusk”. The spirit guesses from what you just did
+and checks with you. If it guessed wrong, tell it the steps you meant.
 
 Say “yes” to remember those steps without repeating them. Say “no, thanks”
 to let the idea go. To change the meaning, try “just the mist” or give a
@@ -99,12 +100,15 @@ Sometimes the spirit recognizes a familiar routine. You can give it a name
 or simply carry on.
 
 The memory belongs to the clearing. Another visitor may have helped.
+Once the spirit learns a name here, it starts remembering afresh.
 Open **Living Chronicle → Spells** to review recent steps. Give them a name by speaking to the spirit.
 
-You can also start with a definition such as “Moonlichen means wear silver, then bring in the mist”.
-Once the spirit checks the meaning, choose **Share** (“yes”) or **Share and cast** (“yes, try it”).
-If the cast is blocked, the spirit still remembers the spell. Your earlier change stays in place.
-When the spirit asks to remember a color pattern **and cast it now**, “yes” does both.
+You can also start with a definition such as “Moonlichen means wear silver, then bring in the mist”,
+or say the steps and name them at once: “Wear silver, then bring in the mist. Let’s call that moonlichen.”
+Once the spirit checks the meaning, it asks to remember it for the whole forest and try it here.
+**Yes** does both. Say “just remember it” to skip the trial. If trying would end the forest,
+the spirit offers to remember it without trying; only “yes, try it” would try it anyway.
+If the trial is blocked, the spirit still remembers the spell. Your earlier change stays in place.
 
 A visitor can find it in this clearing’s **Spells**, hear its meaning and choose **Cast**.
 Someone who learns the words from a sign or another player can speak them anywhere.
@@ -140,7 +144,7 @@ Tap the speaker again for silence.
 Listen for two notes as you preview a spell. If the spirit hesitates over a
 spell that would cost the forest, the preview stays quiet. A new lesson ends
 on a soft, short note. When a cast changes the clearing, that note rings longer.
-When you share and cast together, the melody plays once if the clearing
+When a new spell is remembered and tried, the melody plays once if the clearing
 changes. An unchanged or refused trial stays silent.
 Woven spells carry the opening notes of their family wherever they travel.
 

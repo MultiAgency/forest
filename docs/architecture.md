@@ -108,6 +108,8 @@ the previous one. It works backward from the latest change, keeping as many
 whole, effective clauses as fit in 200 characters, then restores their order.
 “Call that” can name a single change. An unfamiliar word alone needs a
 sequence. Approval shares the reviewed steps without repeating them.
+Learning words in a clearing closes the run before them, so named steps
+are never offered again. Repetition detection still reads the whole history.
 
 ## What the Living Chronicle remembers
 
@@ -163,13 +165,16 @@ The [HTML](../web/index.html) holds the page structure and [game.css](../web/gam
 
 - [Conversation](../web/conversation.mjs) owns the current prompt, typed text, suspended draft and outstanding turn.
   A preview carries a reading. A review carries a proposal. “Yes” agrees to the spirit’s
-  question. A color pattern includes a first cast. A new definition needs “yes, try it”
-  for a first cast. Naming recent steps saves them without repeating them.
+  question, which says what yes does: a new lesson is remembered for the whole forest and
+  tried here, unless trying would end the forest. Then only “yes, try it” tries it, and
+  “just remember it” skips a safe trial. Naming recent steps saves them without repeating them.
 - [Dialogue](../web/dialogue.mjs) connects the model to [controls](../web/controls.mjs) and the
   [session](../web/session.mjs). The [map](../web/map.mjs), [book](../web/book.mjs) and [news](../web/news.mjs)
   all use the same preview path. A late reply from a superseded request is ignored.
   With `?review=visual`, `Question.demonstration` supplies a private preview
-  only for a standalone lesson made entirely of lichen or sky actions.
+  only for a standalone lesson made entirely of lichen, sky and building actions.
+  The browser pictures it only if it can draw every built thing, as the spirit's
+  daydream: imagined things and sky half there, the new color on its threads alone.
 - [The clearing](../web/clearing.mjs) coordinates the drawing, [effects](../web/effects.mjs)
   and [sound](../web/sound.mjs). Rendering never submits a turn.
 
@@ -278,7 +283,7 @@ The Docker build mounts the tests temporarily and runs `python -B test.py --kern
 forest and grammar while reusing the engine process.
 
 [CI](../.github/workflows/tests.yml) checks the [offline studies](../research/README.md),
-saved reports, both server modes, the hearth, [visual comparison](../test/visual/check.cjs)
+saved reports, both server modes, the hearth, [visual comparison](../test/visual/check.mjs)
 and Chromium journeys. The [playtest guide](../.agents/skills/spark-forest/references/playtest.md)
 explains how to repeat the journeys in disposable forests.
 
@@ -407,7 +412,7 @@ page reuses the receipt. Editing the note starts a new submission.
 The [inbox](../feedback.py) lives in `state/feedback/wishes.sqlite3` on the
 server volume. Only operators with filesystem access can review it. There is
 no public read route. The game keeps wishes out of turns, lessons, the Memory
-Kernel and study observations. The [browser check](../test/wishes.cjs) exercises
+Kernel and study observations. The [browser check](../test/wishes.mjs) exercises
 a lost reply while a lesson is open. The server suppresses access logs. Hosting
 providers may keep their own logs and backups.
 

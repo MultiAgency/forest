@@ -8,7 +8,7 @@ Follow the [strategic plan](strategy.md#investment-order). Keep the current buil
 
 - [ ] Capture an [uncoached first visit and a return](../research/baseline/README.md#first-visit-and-return). Record the first attempted spell, what the visitor expected to persist and any help offered. Include visits without teaching.
 - [x] Save a [repeatable kernel benchmark and deterministic lesson replay](../research/baseline/README.md). Include the starting scene, later use, correction and actual outcome.
-- [x] Check the [opt-in private demonstration](../test/lesson-preview.cjs) across two browsers, including cancellation, concurrent changes, reduced motion and the difference between saving and casting.
+- [x] Check the [opt-in private demonstration](../test/lesson-preview.mjs) across two browsers, including cancellation, concurrent changes, reduced motion and the difference between saving and casting.
 - [ ] Compare [verbal and visual review](../research/baseline/README.md#private-visual-review) with fresh visitors. Keep the default verbal until visitors can tell what the forest will remember and what others can see.
 - [ ] Run the lantern comparison below with fresh participants. Record their own descriptions before asking about the spell.
 - [ ] Review the evidence together. Pick one change to keep or revert, document the reason and identify the next unanswered question.
@@ -59,9 +59,9 @@ desktop, check focus after search and keyboard access to the details.
 
 | Scripted scene | Observed result | Still unknown |
 | --- | --- | --- |
-| [Return by name](../.agents/skills/spark-forest/scripts/check_return.cjs), combined journey | A guest saw “wake the coals” and its recorded effect at Cinder Vale across three screen sizes. Looking made no move. | Will someone seek out the words behind a change? |
+| [Return by name](../.agents/skills/spark-forest/scripts/check_return.mjs), combined journey | A guest saw “wake the coals” and its recorded effect at Cinder Vale across three screen sizes. Looking made no move. | Will someone seek out the words behind a change? |
 | Returning to cold ash | The local Chronicle held the original. Looking up Moss revealed the variation. Both restored warmth with three logs left. Only the variation added a lantern. | Would someone look for the variation and keep the lantern? |
-| [Two browsers at one fire](../test/discovery.cjs) | Only the tab that made the change could undo it. A newer change expired that choice. Two requests for one remaining log resulted in one feed and one refusal. | Can players explain which change they can undo? |
+| [Two browsers at one fire](../test/discovery.mjs) | Only the tab that made the change could undo it. A newer change expired that choice. Two requests for one remaining log resulted in one feed and one refusal. | Can players explain which change they can undo? |
 
 These checks use Chromium and disposable forests. They establish available choices.
 They cannot establish what people would enjoy.

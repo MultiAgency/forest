@@ -5,12 +5,10 @@ import { spiritPosition } from "./effects.mjs";
 import { logCount } from "./clearing-model.mjs";
 import { data, mine } from "./session.mjs";
 
-export function fireLine(c, {mode, demonstration, question}) {
+export function fireLine(c, {mode, demonstration}) {
   if (demonstration) return "Private preview · Nothing saved yet.";
   if (mode === "place") return "Earlier names will still lead here.";
-  if (mode === "confirm" && !question?.color_pattern) return question?.memory
-    ? `${APPROVAL.share} teaches the spell without repeating it.`
-    : `${APPROVAL.share} teaches the spell. ${APPROVAL.cast} also tries it here.`;
+  if (mode === "confirm") return "Nothing saved yet.";
   if (mode === "teach") return "";
   if (mode === "name") return "A new spell";
   if (mode === "preview") return "Spell preview · Nothing cast yet";
@@ -177,13 +175,11 @@ export function createControls(conversation, map, {act, tell, namePlace, approve
     }
     approvals = [];
     if (mode === "confirm") {
-      if (!p.question?.color_pattern) approvals.push(pick(APPROVAL.share, () => approve(p.proposal, false)));
-      if (!p.question?.memory) {
-        const cast = pick(APPROVAL.cast, () => approve(p.proposal, true));
-        if (p.forest_loss) cast.setAttribute("aria-describedby", "line");
-        approvals.push(cast);
-      }
-      pick("No thanks", dismiss);
+      // The spirit's question is the button's description.
+      const yes = pick(APPROVAL.yes, () => approve(p.proposal));
+      yes.setAttribute("aria-describedby", "line");
+      approvals.push(yes);
+      pick(APPROVAL.no, dismiss);
     }
     if (mode === "preview" && p.command) {
       pick(p.command, () => act("command", p.words));

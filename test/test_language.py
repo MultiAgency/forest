@@ -144,6 +144,25 @@ class Language(unittest.TestCase):
         self.assertEqual(language.command("write a sign saying What changed?").kind, "message")
         self.assertEqual(language.command("how has mothlight changed?").kind, "history")
 
+    def test_steps_named_in_the_same_breath_are_a_definition(self):
+        for words, name, steps in (
+                ("lay a rug, then hang a lantern. Let's call that hearthen", "hearthen", "lay a rug, then hang a lantern"),
+                ("Plant flowers and call it dewbell!", "dewbell", "Plant flowers"),
+                ("wear silver, then bring in the mist; we’ll name this “moonlichen”.", "moonlichen",
+                 "wear silver, then bring in the mist"),
+                ("hang a lantern, then call it lantern greeting", "lantern greeting", "hang a lantern")):
+            with self.subTest(words=words):
+                self.assertEqual(language.command(words), language.Command("define", name, steps))
+        # Naming alone, renaming a clearing and an ordinary question keep their meanings.
+        self.assertEqual(language.command("Let's call that hearthen"), language.Command("spell", "hearthen"))
+        self.assertEqual(language.command("call this place Fern Hollow").kind, "rename")
+        self.assertIsNone(language.command("what do you call that thing"))
+        # Renaming a clearing or ending the evening never names a spell.
+        for words in ("lay a rug. call this place Fern Hollow", "hang a lantern and call it a day",
+                      "Let's call it a night"):
+            with self.subTest(words=words):
+                self.assertNotIn(getattr(language.command(words), "kind", None), ("define", "spell"))
+
     def test_a_pattern_has_to_build_the_named_object_first(self):
         example = "make a cozy bench at {P}"
         self.assertEqual(language.pattern_prefix(example, "build a bench at {P}"), "make a cozy")

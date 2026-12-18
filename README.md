@@ -15,7 +15,7 @@ the spirit what you meant. Remembering a demonstration never repeats it.
 When someone says “hello” in another clearing, flowers can greet them.
 
 If the spirit asks for a definition, type your own or open **Ideas** and tap steps in order.
-Say “yes” to share it or “yes, try it” to run a new lesson too.
+Say “yes” to remember it for the whole forest and try it here.
 Now someone else can use those words, even in another clearing. Tap the spirit to
 hear what it sees. Open **Spells** in the
 Chronicle to explore what people taught or cast here. Tap a spell to hear what it

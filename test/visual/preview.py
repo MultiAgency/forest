@@ -7,14 +7,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WEB = ROOT / "web"
-FILES = {"/study.js": HERE / "study.js", "/study.css": HERE / "study.css"}
+FILES = {"/study.mjs": HERE / "study.mjs", "/study.css": HERE / "study.css"}
 
 
 def study_page():
     html = (WEB / "index.html").read_text()
     if html.count('src="/app.mjs"') != 1:
         raise ValueError("Expected one game startup script in web/index.html")
-    html = html.replace('src="/app.mjs"', 'src="/study.js"')
+    html = html.replace('src="/app.mjs"', 'src="/study.mjs"')
     return html.replace("</head>", '<link rel="stylesheet" href="/study.css"></head>').encode()
 
 

@@ -8,7 +8,7 @@ Start with the exact utterance in a disposable scene. Record the active question
 | --- | --- |
 | Ask the spirit what it sees, then start typing | An observation describes the clearing and spends nothing. Ordinary words such as “yes” retain their own meaning. |
 | Open a lesson review, edit it, then submit the old approval | Trace `teach` and `confirm`. A stale proposal cannot publish the edited meaning. Cancellation and renaming should preserve the right draft. |
-| Have another visitor act while a demonstration is being named | The original name and steps survive. The first “yes” brings them back for review. A fresh “yes” shares them without replay. |
+| Have another visitor act while a demonstration is being named | The original name and steps survive. The first “yes” brings them back for review. A fresh “yes” remembers them without replay. |
 | Change a nested lesson while review is open | Compare with an unrelated correction. Identify which proposal needs fresh approval, even if the nested meaning changed back. |
 | Confirm when the action cannot succeed | Inspect the published meaning and attempted turn separately. A failed action alone says nothing about whether the lesson was learned. |
 

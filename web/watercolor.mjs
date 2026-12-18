@@ -1,5 +1,5 @@
-import { Texture, Graphics, Container } from "./pixi.min.mjs";
-import { campTextures, clearingSeed, clearingWash, lichenTexture, surroundings } from "./procedural.mjs";
+import { Texture, Graphics, Container, ColorMatrixFilter, DisplacementFilter } from "./pixi.min.mjs";
+import { campTextures, clearingSeed, clearingWash, daydream, lichenTexture, ripple, surroundings } from "./procedural.mjs";
 import { LOGS, filament, spiritHome } from "./clearing-model.mjs";
 
 export function watercolor({mountains, rear, front, cargo, spirit, addImage, shine, point, paint}) {
@@ -12,16 +12,25 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
   function layer(parent,x,y,w,h) {
     const image = addImage(parent,Texture.WHITE,x,y,w,h);
     let key;
-    return (next, generate) => {
+    return Object.assign((next, generate) => {
       if (key === next) return;
       const old = image.texture;
       image.texture = generate();
       image.width=w; image.height=h;
       if (old !== Texture.WHITE) old.destroy(true);
       key = next;
-    };
+    }, {image});
   }
   const furnishings = layer(rear,195,240,390,480);
+  // The spirit's daydream: imagined things washed pale and wavering, never lit.
+  const dream = layer(rear,195,240,390,480), waver = addImage(rear,ripple(paint),0,0,180,180);
+  waver.texture.source.addressMode = "repeat";
+  waver.renderable = false;
+  const pale = new ColorMatrixFilter();
+  pale.desaturate();
+  pale.brightness(1.45, true);
+  dream.image.filters = [new DisplacementFilter({sprite:waver, scale:8}), pale];
+  dream.image.visible = false;
   const base=rear.addChild(new Container()), props=front.addChild(new Container());
   const kettle=addImage(props,pot,195,345,110,166);
   const copper=shine(props,194,348,53,25,0xff7821);
@@ -84,11 +93,16 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
       lichen(c.name+"/"+c.lichen, () => lichenTexture(paint,c));
       const key = JSON.stringify([seed,c.terrain,c.things,c.title,c.sign,c.mark,c.tended,c.distant]);
       furnishings(key, () => surroundings(paint,c,seed));
+      dream.image.visible = c.dream.length > 0;
+      dream.image.tint = filament(c.threads);
+      if (c.dream.length) dream(JSON.stringify([seed,c.dream]), () => daydream(paint,c,seed));
       kettle.visible=copper.visible=c.things.includes("kettle");
     },
     animate(t,c,cues,pulse) {
       const {reduced,learning,familiar,carry,tuck}=cues, level=c.fire;
       const heat=Math.min(1,pulse);
+      dream.image.alpha = reduced ? .5 : .5+.08*sin(t*1.9);
+      waver.position.set(reduced ? 0 : t*9%180, reduced ? 0 : t*5%180);
       cargo.visible=!!carry;
       kettle.tint=0x969bb7+Math.round(heat*102)*0x10000+Math.round(heat*83)*0x100;
       copper.alpha=heat*.31;
@@ -146,7 +160,7 @@ export function watercolor({mountains, rear, front, cargo, spirit, addImage, shi
         face.circle(-6+i*3,-8-Math.sin(i*.8)*2,.85).fill(0xfff5be);
       lines.clear();
       const strands=5+Math.min(4,cues.lessons);
-      const color=remembered ? 0xffcb68 : filament(c.lichen);
+      const color=remembered ? 0xffcb68 : filament(c.threads);
       const spread=1-.7*tuck;
       tips.forEach(({light,bead},i)=>{
         light.visible=bead.visible=i<strands;

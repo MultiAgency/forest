@@ -65,12 +65,16 @@ def command(text):
     naming = re.fullmatch(r"(?:call|name|rename) (?:this|my|our) (?:place|clearing)(?: (.+))?", text, re.I)
     if naming:
         return Command("rename", (naming[1] or "").strip(' “”.!?"'))
-    spell = re.fullmatch(
-        r"(?:(?:(?:let['’]s|i['’]ll|we['’]ll) )?(?:call|name) (?:that|it|this)|remember (?:that|it|this) as) (.+)",
-        text, re.I,
-    )
+    # “Call this place …” renames a clearing. “Call it a day” ends the evening.
+    calling = (r"(?:(?:(?:let['’]s|i['’]ll|we['’]ll) )?(?:call|name) (?:that|it|this)|remember (?:that|it|this) as)"
+               r"(?! (?:place|clearing)\b)(?! a (?:day|night)$) (.+)")
+    spell = re.fullmatch(calling, text, re.I)
     if spell:
         return Command("spell", spell[1].strip(' “”.!?"'))
+    # Steps named in the same breath teach like “hearthen means …”.
+    defined = re.fullmatch(r"(.+?)(?:[.;!]\s*|,?\s+(?:and|then)\s+|,\s+)" + calling, text, re.I)
+    if defined:
+        return Command("define", defined[2].strip(' “”.!?"'), defined[1])
     if text.lower() in ("what do we need", "what does this clearing need"):
         return Command("needs")
     if re.fullmatch(

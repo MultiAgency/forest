@@ -95,7 +95,7 @@ A spell becomes familiar here through teaching or a direct cast with a lasting e
 
 Test reload and undo with “One phrase, two clearings” in the [playtest guide](references/playtest.md).
 
-A gesture while typing leaves the clearing untouched. Preview spends nothing. At review, “yes” agrees to exactly what the spirit asks. A new definition needs “yes, try it” for a first use. A color pattern asks to remember and cast together. Naming a demonstration never repeats it. Play the whole exchange through speech before testing shortcuts.
+A gesture while typing leaves the clearing untouched. Preview spends nothing. At review, “yes” agrees to exactly what the spirit asks, and the question says what that is. A new definition is remembered for the whole forest and tried here, unless trying would end the forest. A color pattern asks to remember and try together. Naming a demonstration never repeats it. Play the whole exchange through speech before testing shortcuts.
 
 Check the first view before clicking. A test can scroll to a hidden choice or supply words a newcomer has never seen.
 
@@ -113,7 +113,7 @@ Compare the receipt, the spirit’s line and the Chronicle against the same turn
 
 Keep the clearing quiet. Let players type, decline or invent. Give the spirit short lines. Reserve golden threads for memory.
 
-Leave forest loss out of unsolicited hints. On a preview, a direct cast or a lesson review that offers “Yes, try it”, the spirit hesitates and warns if the whole request would end the forest here. The player can still go ahead.
+Leave forest loss out of unsolicited hints. On a preview, a direct cast or a lesson review, the spirit hesitates and warns if the whole request would end the forest here. At review it then offers to remember without trying. The player can still go ahead with “yes, try it”.
 
 Preserve touch, keyboard, silence and reduced motion. Don't make animation, sound, visual effects or social participation prerequisites for understanding or acting.
 

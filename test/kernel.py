@@ -265,7 +265,12 @@ class Spirit(unittest.TestCase):
         shown = review(words, definition)
         self.assertEqual(shown.pop("demonstration"), {"lichen": "silver", "mist": True})
         self.assertEqual(shown, plain)
-        self.assertNotIn("demonstration", review(words, "wear copper, then build a fire pit"))
+        # Built things are listed in order, once each. The browser decides whether it can picture them all.
+        self.assertEqual(review(words, "wear copper, then build a fire pit")["demonstration"],
+                         {"lichen": "copper", "things": ["fire pit"]})
+        self.assertEqual(review(words, "lay a rug, then hang a lantern, then lay a rug")["demonstration"],
+                         {"things": ["rug", "lantern"]})
+        self.assertNotIn("demonstration", review(words, "hang a lantern, then clear the brush"))
         self.assertNotIn("demonstration", review("build a bench, then moonlichen", definition))
         self.assertEqual(game.WORLD.of("Ann"), original)
         self.assertFalse(game.WORLD.issues)
@@ -757,7 +762,7 @@ class Spirit(unittest.TestCase):
         self.assertIs(review["forest_loss"], True)
         self.assertTrue(review["reply"].startswith("If we try it here, we’d lose the forest. The dry brush would catch fire."))
         self.assertEqual(review["warning"].strip(), "If we try it here, we’d lose the forest. The dry brush would catch fire.")
-        self.assertIn("Shall I remember?", review["reply"])
+        self.assertTrue(review["reply"].endswith("Shall I remember it for the whole forest, without trying it here?"))
         self.assertFalse(chronicle.lessons(game.WORLD))
         self.assertFalse(game.WORLD.issues)
         self.assertEqual(game.WORLD.clearings(), before)
@@ -778,10 +783,12 @@ class Spirit(unittest.TestCase):
         safe = talk.teach("build a fire pit")
         self.assertFalse(safe["forest_loss"])
         self.assertNotIn("catch fire", safe["reply"])
+        self.assertTrue(safe["reply"].endswith("Shall I remember it for the whole forest and try it here?"))
         talk.say("bright morning, then build a fire pit")
         risky = talk.teach("gather wood")
         self.assertTrue(risky["forest_loss"])
         self.assertIn("dry brush would catch fire", risky["reply"])
+        self.assertTrue(risky["reply"].endswith("without trying it here?"))
         blocked = talk.say("hungry dawn means build a fire pit, then add a log")
         self.assertFalse(blocked["forest_loss"])
         self.assertNotIn("catch fire", blocked["reply"])
@@ -791,6 +798,7 @@ class Spirit(unittest.TestCase):
         talk.say("gather wood")
         memory = talk.say("call that firelight")
         self.assertIn("confirm", memory)
+        self.assertTrue(memory["reply"].endswith("Shall I remember it for the whole forest?"))
         edited = talk.teach("build a fire pit")
         self.assertFalse(edited.get("forest_loss"))
         self.assertNotIn("catch fire", edited["reply"])
@@ -897,6 +905,34 @@ class Spirit(unittest.TestCase):
         self.assertIs(blocked["forest_loss"], False)
         self.assertIn("out of logs", blocked["reply"])
         self.assertNotIn("lose the forest", blocked["reply"])
+
+    def test_steps_named_in_one_line_are_reviewed_like_a_definition(self):
+        ann = self.at("Ann")
+        before = game.forest("Ann")
+        review = ann.say("lay a rug, then hang a lantern. Let's call that hearthen")
+        self.assertTrue(review.get("confirm"), review)
+        self.assertEqual(review["definition"], "lay a rug, then hang a lantern")
+        self.assertTrue(review["reply"].startswith("“hearthen” means lay a rug, then hang a lantern."), review["reply"])
+        self.assertEqual(game.forest("Ann"), before)
+        self.assertTrue(ann.confirm(review["proposal"])["learned"])
+        self.assertIn("hearthen", game.forest("Ann")["phrases"])
+        self.assertLessEqual({"rug", "lantern"}, set(game.WORLD.of("Ann")["things"]))
+
+    def test_a_name_closes_the_steps_before_it(self):
+        # Naming the steps as proposed, or only the last of them, ends the offer.
+        for player, name, correction in (("Ann", "hearthen", None), ("Bo", "snugwick", "lay a rug, then hang a lantern")):
+            with self.subTest(correction=correction):
+                talk = self.at(player)
+                for step in ("clear the brush", "build a fire pit", "lay a rug", "hang a lantern"):
+                    talk.say(step)
+                review = talk.say(f"Let's call that {name}")
+                if correction:
+                    review = talk.teach(correction)
+                self.assertTrue(talk.confirm(review["proposal"], try_now=False)["learned"])
+                self.assertIsNone(game.forest(player)["sequence"])
+                for step in ("gather wood", "plant flowers"):
+                    talk.say(step)
+                self.assertEqual(game.forest(player)["sequence"], "gather wood, then plant flowers")
 
     def test_preview_rechecks_what_would_catch_fire_after_undo(self):
         ann = self.at("Ann")
@@ -1647,7 +1683,7 @@ class Spirit(unittest.TestCase):
 
     def test_recent_sequence_keeps_whole_clauses_within_the_limit(self):
         mine = game.WORLD.of("Ann")
-        turn = dict(clearing=mine["name"], status="merged", outcome="changed", at=1,
+        turn = dict(id=1, clearing=mine["name"], status="merged", outcome="changed", at=1,
                     steps=[dict(tool="tint", thing="silver")])
         words = ["a"*60, "b"*60, "c"*60, "d"*60]
         turns = [dict(turn, spoken=word) for word in words]
@@ -1662,7 +1698,7 @@ class Spirit(unittest.TestCase):
 
     def test_recent_sequence_stops_at_interruptions_and_gaps(self):
         mine = game.WORLD.of("Ann")
-        turn = dict(clearing=mine["name"], status="merged", outcome="changed", at=100,
+        turn = dict(id=1, clearing=mine["name"], status="merged", outcome="changed", at=100,
                     steps=[dict(tool="tint", thing="silver")])
         latest = [dict(turn, at=220, spoken="mistfall"), dict(turn, at=339, spoken="nightfall")]
         for interruption in (dict(status="refused"), dict(status="undone"), dict(retired=True),
@@ -1688,6 +1724,13 @@ class Spirit(unittest.TestCase):
             self.assertTrue(review.get("confirm"), review)
             self.assertEqual(review["definition"], "wear silver, then bring in the mist")
             self.assertEqual(review["question"]["memory"], 2)
+            # The spirit offers its reading of recent steps as a guess the visitor can correct.
+            self.assertIn("… for what we just did: “wear silver, then bring in the mist”? "
+                          "Shall I remember it for the whole forest?", review["reply"])
+        corrected = ann.teach("bring in the mist")
+        self.assertTrue(corrected["reply"].endswith("… So that means “bring in the mist”. "
+                                                    "Shall I remember it for the whole forest?"), corrected["reply"])
+        review = ann.respond("say", {"text":"Moonlichen."})
         self.assertFalse(game.SPARK.known())
         saved = game.Dialogue("Ann").respond("confirm", dict(review, source="save"))
         self.assertTrue(saved.get("learned"), saved)
@@ -2678,7 +2721,7 @@ class Spirit(unittest.TestCase):
         self.assertNotIn("confirm", cy.say("pink veil"))
         review = cy.respond("say", dict(text="Green veil.", visual=True))
         self.assertTrue(review.get("confirm"), review)
-        self.assertIn("Shall I remember the pattern and cast the spell now?", review["reply"])
+        self.assertIn("Shall I remember the pattern for the whole forest and try it here?", review["reply"])
         self.assertEqual(review["demonstration"], dict(lichen="green", mist=True))
         self.assertFalse(game.WORLD.issues)
         self.assertEqual(len(game.SPARK.known()), 2)

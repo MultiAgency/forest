@@ -13,7 +13,7 @@ from language import (
 )
 from spark import Spark
 from world import (
-    BLAZING_SECONDS, BOARD_LIMIT, BUILDABLE, FIRE_TEXT, LICHEN, PILE, SKY, WILD, CannotTend, Change, World,
+    BLAZING_SECONDS, BOARD_LIMIT, BUILDABLE, BUILT, FIRE_TEXT, LICHEN, PILE, SKY, WILD, CannotTend, Change, World,
     catches, ecology, fire, fire_hazards, lit, location, logs, look as seen_in, map_mark, names, place_name,
     sign_line, valid_sign, valid_title,
 )
@@ -91,7 +91,10 @@ class Question:
         return {"reply": line, "ask": True, **details}
 
     def demonstration(self):
-        """Only show a complete visual lesson. Never illustrate part of a longer request."""
+        """Only show a complete visual lesson. Never illustrate part of a longer request.
+
+        Built things are listed once each, in order. The browser pictures the
+        lesson only if it can draw every one of them."""
         lesson = self.lesson
         if not lesson or lesson.context != [None]:
             return None
@@ -102,6 +105,9 @@ class Question:
                 effects["lichen"] = thing
             elif tool in ("build", "clear") and thing in SKY:
                 effects[thing] = tool == "build"
+            elif tool == "build" and thing in BUILT:
+                things = effects.setdefault("things", [])
+                if thing not in things: things.append(thing)
             else:
                 return None
         return effects
@@ -559,6 +565,15 @@ def _recent_clauses(mine, turns):
 
 
 def recent_sequence(mine, turns, *, single=False):
+    """The steps here the spirit can still name. Learning words here closes the run before them."""
+    if not mine:
+        return None
+    mark = map_mark(mine)
+    named = max((row.get("after_issue", 0) for row in WORLD.lessons if row.get("mark") == mark), default=0)
+    return _sequence(mine, [turn for turn in turns if turn["id"] > named], single=single)
+
+
+def _sequence(mine, turns, *, single=False):
     """Keep the longest suffix that fits. Only an explicit request can name one clause."""
     if not mine:
         return None
@@ -584,10 +599,10 @@ def _routine(turn, prior):
         return None
     # Recognition still compares one compound request or a pair of nearby turns.
     mine = {"name": turn["clearing"]}
-    words = recent_sequence(mine, [turn])
+    words = _sequence(mine, [turn])
     if words or not eligible(prior):
         return words
-    return recent_sequence(mine, [prior, turn])
+    return _sequence(mine, [prior, turn])
 
 
 def _already_named(words):
@@ -1314,7 +1329,7 @@ class Dialogue:
         lesson = Lesson(form="{C} " + tail + " at {P}", steps=steps,
                         body=["wear {C} at {P}", "build mist at {P}"],
                         original=meaning, definition=heard(meaning), revisions={}, context=[None],
-                        prompt=f"{color.capitalize()} this time, with the mist around us. Shall I remember the pattern and cast the spell now?",
+                        prompt=f"{color.capitalize()} this time, with the mist around us. Shall I remember the pattern for the whole forest and try it here?",
                         examples=examples)
         self.question = replace(pending, lesson=lesson)
         return self.question.review()
@@ -1365,6 +1380,9 @@ class Dialogue:
         notice = "This will change the meaning for everyone. " if words in revisions else ""
         if pending.interrupted_by:
             prompt = f"The clearing changed. Shall I still remember “{plain(asked, mine)}” as “{describe(got['steps'])}”?"
+        elif pending.memory and original == recent_sequence(mine, WORLD.current(), single=True):
+            # Offer the reading of recent steps as a guess the visitor can correct.
+            prompt = f"“{plain(asked, mine)}”… for what we just did: “{describe(got['steps'])}”?"
         elif pending.memory:
             prompt = f"“{plain(asked, mine)}”… So that means “{describe(got['steps'])}”."
         elif prefix:
@@ -1395,7 +1413,10 @@ class Dialogue:
         if parents:
             prompt += " This follows changes to " + ", ".join(f"“{plain(p, mine)}”" for p in parents) + "."
         if not pending.interrupted_by:
-            prompt += " Shall I remember?"
+            # The question says what yes does. A risky trial needs an explicit request.
+            prompt += (" Shall I remember it for the whole forest?" if pending.memory else
+                       " Shall I remember it for the whole forest, without trying it here?" if trial_fuel else
+                       " Shall I remember it for the whole forest and try it here?")
         lesson = Lesson(form=words, body=body, steps=got["steps"], original=original, definition=meaning,
                         revisions=revisions, context=context, prompt=prompt, trial_fuel=trial_fuel,
                         trial_steps=steps if len(context) > 1 else None)

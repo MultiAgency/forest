@@ -1,7 +1,8 @@
 // One fresh server. No URL, saved map, account, model service or real forest.
-const assert = require("node:assert/strict");
-const {chromium} = require("playwright");
-const {ready, submit, withForest} = require("./browser.cjs");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, submit, withForest } from "./browser.mjs";
+
 const report = event => console.log(JSON.stringify(event));
 
 // The same lesson exists before either visitor arrives. Keep the clock and
@@ -178,14 +179,12 @@ async function study(browser,mode,human,empty) {
   });
 }
 
-(async()=>{
-  const args = process.argv.slice(2);
-  const human = args[0]==="--play";
-  const empty = args[1]==="--empty";
-  if (args.length && !(human && args.length===(empty?2:1)))
-    throw Error("Usage: node test/discovery-study.cjs [--play [--empty]]");
-  const browser = await chromium.launch({headless:!human});
-  try {
-    await study(browser,"local",human,empty);
-  } finally { await browser.close(); }
-})().catch(error=>{console.error(error); process.exitCode=1;});
+const args = process.argv.slice(2);
+const human = args[0]==="--play";
+const empty = args[1]==="--empty";
+if (args.length && !(human && args.length===(empty?2:1)))
+  throw Error("Usage: node test/discovery-study.mjs [--play [--empty]]");
+const browser = await chromium.launch({headless:!human});
+try {
+  await study(browser,"local",human,empty);
+} finally { await browser.close(); }

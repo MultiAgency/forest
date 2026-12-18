@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v7
         with:
-          node-version: '26'
+          node-version: '>=26.15.1 <27'
       - name: Keep Docker and Railway packaging rules in sync
         run: diff -u .dockerignore .railwayignore
       - run: node --test test/*.test.mjs
@@ -60,7 +60,7 @@ jobs:
         run: python3 -B research/ten/run.py
       - uses: actions/setup-node@v7
         with:
-          node-version: '26'
+          node-version: '>=26.15.1 <27'
       - name: Install browser checks
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
@@ -72,14 +72,14 @@ jobs:
           curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9134/healthz -o /dev/null
           docker cp smoke:/forest/web/pixi.min.mjs web/pixi.min.mjs
           python3 -B scripts/check_startup.py http://127.0.0.1:9134 --mode regular
-          node test/discovery.cjs http://127.0.0.1:9134 "$RUNNER_TEMP/discovery"
+          node test/discovery.mjs http://127.0.0.1:9134 "$RUNNER_TEMP/discovery"
       - name: Check lesson previews and private wishes in a fresh forest
         run: |
           docker run -d --name lessons --tmpfs /forest/state -p 127.0.0.1:9136:8787 "$SPARK_TEST_IMAGE"
           trap 'docker logs lessons; docker rm -f lessons' EXIT
           curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9136/healthz -o /dev/null
-          node test/lesson-preview.cjs http://127.0.0.1:9136
-          node test/wishes.cjs http://127.0.0.1:9136
+          node test/lesson-preview.mjs http://127.0.0.1:9136
+          node test/wishes.mjs http://127.0.0.1:9136
       - name: Verify the packaged field study with a disposable save
         run: |
           docker run -d --name field --tmpfs /forest/state -e SPARK_STUDY=1 -p 127.0.0.1:9135:8787 "$SPARK_TEST_IMAGE"
@@ -92,14 +92,14 @@ jobs:
           study=$!
           trap 'kill "$study"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8797/study -o /dev/null
-          node test/visual/check.cjs
+          node test/visual/check.mjs
       - name: Check return, tending and discovery by name in disposable forests
         run: |
-          node .agents/skills/spark-forest/scripts/check_return.cjs
-          node test/discovery-study.cjs
+          node .agents/skills/spark-forest/scripts/check_return.mjs
+          node test/discovery-study.mjs
       - name: Check spell endings, ember crackles and sound preferences
-        run: node test/sound.cjs
+        run: node test/sound.mjs
       - name: Check forest-loss warnings during lesson review and spell preview
-        run: node test/hesitation.cjs
+        run: node test/hesitation.mjs
       - name: Keep a blocked spell trial from undoing an earlier change
-        run: node test/blocked-trial.cjs
+        run: node test/blocked-trial.mjs

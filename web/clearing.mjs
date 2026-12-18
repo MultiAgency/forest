@@ -163,8 +163,7 @@ export function renderClearing(data, near, prompt, spell) {
   // Even an identical drawing can enter or leave a private review. Fade
   // shared weather changes only, never the return to the live sky.
   const weather = $("weather");
-  const demo = prompt?.demonstration;
-  const privateSky = demo?.mist != null || demo?.aurora != null;
+  const privateSky = !!c?.dreamSky.length;
   weather.classList.toggle("fade", !previewingSky && !privateSky);
   previewingSky = privateSky;
   const key = JSON.stringify(c);
@@ -181,8 +180,11 @@ export function renderClearing(data, near, prompt, spell) {
   view.classList.remove("carrying");
   weather.classList.toggle("misty", !!c?.mist);
   weather.classList.toggle("northern", !!c?.aurora);
+  weather.classList.toggle("dream-mist", !!c?.dreamSky.includes("mist"));
+  weather.classList.toggle("dream-aurora", !!c?.dreamSky.includes("aurora"));
   view.dataset.fire = c?.fire || "";
   view.dataset.lichen = c?.lichen === "green" ? "" : c?.lichen || "";
+  view.dataset.threads = c?.threads === "green" ? "" : c?.threads || "";
   view.classList.toggle("with-kettle", !!c?.things.includes("kettle"));
   const tea = c && hasFlames(c) && c.things.includes("kettle");
   view.setAttribute("aria-label", c?.mark

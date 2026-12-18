@@ -64,12 +64,12 @@ Project conventions the official skill can't know:
 
 1. From the repository root, follow “Browser journeys” in the
    [playtest guide](../spark-forest/references/playtest.md). Use
-   [withForest](../../../test/browser.cjs) for a fresh disposable game. It runs
+   [withForest](../../../test/browser.mjs) for a fresh disposable game. It runs
    `python3 -B scripts/check_startup.py <url> --mode regular` before the browser
-   callback. Keep captures outside the checkout.
+   callback. Keep captures outside the checkout, at absolute paths.
 2. Open `/?review=visual` at that URL. This enables private lesson previews.
    It does not select a renderer. Compare a proposed sky or lichen with the
-   saved view, then decline or edit it as in the [lesson check](../../../test/lesson-preview.cjs).
+   saved view, then decline or edit it as in the [lesson check](../../../test/lesson-preview.mjs).
 3. Hold the clock, terrain, hearth, belongings and weather fixed for each pair.
    Wait for `#view.pixi #grove`, then switch with
    `await (await import("/clearing.mjs")).useWatercolor(false)` in the page
@@ -78,11 +78,11 @@ Project conventions the official skill can't know:
    change. Include grayscale, a clear-sky comparison and reply contrast.
 4. Compare safe and forest-loss previews and risky lesson reviews. Check
    Cancel and `Edit` with motion enabled and with `prefers-reduced-motion`.
-   [The hesitation check](../../../test/hesitation.cjs) runs separately with
-   `node test/hesitation.cjs` and casts in its own disposable forests.
+   [The hesitation check](../../../test/hesitation.mjs) runs separately with
+   `node test/hesitation.mjs` and casts in its own disposable forests.
 5. For renderer, DPR and WebGL loss checks, run `./run.sh study` and
-   `node test/visual/check.cjs` in separate terminals. The
-   [study](../../../test/visual/check.cjs) uses fixtures at `/study`. Verify
+   `node test/visual/check.mjs` in separate terminals. The
+   [study](../../../test/visual/check.mjs) uses fixtures at `/study`. Verify
    live review behavior in the regular game.
 6. For short Pixi effects such as arrival glints, call `page.clock.install()`
    before loading the study, then step with `page.clock.runFor(ms)`. The ticker

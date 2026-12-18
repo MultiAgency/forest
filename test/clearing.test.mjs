@@ -73,7 +73,10 @@ test("a demonstration paints only the reviewed clearing over the latest live sna
   const review = {mode:"confirm", question:{mark:home.mark},
     demonstration:{mist:false, lichen:"silver", aurora:true, logs:0, things:[], fire:"cold"}};
   const painted = clearingModel(forest, review);
-  assert.deepEqual(painted, {...clearingModel(forest), mist:false, lichen:"silver", aurora:true});
+  // A review imagines its sky and color, never makes them. Changed sky is half there either way,
+  // and the spirit tries a color on its threads while its body keeps the living one.
+  assert.deepEqual(painted, {...clearingModel(forest), mist:true, aurora:true, dreamSky:["mist","aurora"], threads:"silver"});
+  assert.equal(painted.lichen, "green");
   assert.equal(home.mist, true);
   const next = {...forest, clearings:[{...home, lichen:"copper", logs:1}]};
   assert.equal(clearingModel(next, review).logs, 1);
@@ -128,4 +131,31 @@ test("a spell's new things arrive in the colors and blossom of its plate, and ot
   assert.equal(arrival.match(/class="petal"/g).length, petals);
   assert.equal(sprig([12345,12345]).match(/class="petal"/g).length, petals);
   assert.doesNotMatch(scene(now, was), /class="arrival"/);
+});
+
+test("the spirit's daydream reuses the real drawings, unlit, and never imagines what already stands", () => {
+  const place = {name:"x", terrain:"pines", mark:"m", things:["fire pit","bench"], fire:"burning", lit:true};
+  const live = {you:"x", clearings:[place]};
+  const review = things => ({mode:"confirm", question:{mark:"m"}, demonstration:{things}});
+  const c = clearingModel(live, review(["lantern","bench","rug"]));
+  // Standing things are never imagined.
+  assert.deepEqual(c.dream, ["lantern","rug"]);
+  // A lesson is pictured whole or not at all: a sign's words, a kettle or a fire pit cannot be imagined.
+  for (const things of [["lantern","sign"], ["rug","kettle"], ["fire pit"]]) {
+    const partial = {...review(things), demonstration:{things, mist:true, lichen:"copper"}};
+    assert.deepEqual(clearingModel(live, partial), clearingModel(live));
+  }
+  assert.deepEqual(clearingModel(live).dream, []);
+  assert.deepEqual(clearingModel(live, {...review(["rug"]), question:{mark:"elsewhere"}}).dream, []);
+  assert.ok(!scene(clearingModel(live)).includes('class="dream"'));
+
+  const svg = scene(c), at = svg.indexOf('<g class="dream"');
+  const dream = svg.slice(at, svg.indexOf('<g data-layer="foreground">', at)), awake = svg.slice(0, at);
+  assert.match(svg, /<filter id="dream"/);
+  assert.ok(dream.includes('x="305" y="266"') && dream.includes('rx="96" ry="19"'));
+  assert.ok(!awake.includes('x="305" y="266"') && !awake.includes('rx="96" ry="19"'));
+  assert.ok(!dream.includes('class="glow"'), "an imagined lantern casts no light");
+  // The wash takes the spirit's own thread color.
+  const silver = scene(clearingModel({you:"x", clearings:[{...place, lichen:"silver"}]}, review(["rug"])));
+  assert.notEqual(silver.match(/<filter id="dream".*?<\/filter>/)[0], svg.match(/<filter id="dream".*?<\/filter>/)[0]);
 });

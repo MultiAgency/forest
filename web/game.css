@@ -85,17 +85,24 @@ h1 svg { flex:none; width:1.15em; color:var(--flame); filter:drop-shadow(0 0 9px
 #paper svg.sprig { flex:none; width:54px; height:62px; overflow:visible; }
 #weather { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
 #scene:not(.on) + #weather { display:none; }
+/* A daydream is imagined, never made: pale, and breathing only when motion is welcome. */
+#scene .dream { opacity:.5; }
 #weather g { opacity:0; }
 #weather .ribbons { filter:blur(5px); }
 #weather.misty .fog, #weather.northern .ribbons { opacity:1; }
+#weather.dream-mist .fog, #weather.dream-aurora .ribbons { opacity:.5; }
 @media (prefers-reduced-motion:no-preference) {
   #line:not(:has(.warning)) .sprig { transform-origin:50% 100%; animation:unfurl-sprig .55s ease-out both; }
   #line:not(:has(.warning)) .petal { transform-origin:0 0; animation:open-petal .52s var(--delay) ease-out both; }
   @keyframes unfurl-sprig { from { opacity:0; transform:scaleY(.25) rotate(-8deg); } }
   @keyframes open-petal { from { transform:scale(.1); } 70% { transform:scale(1.12); } }
   #weather.fade g { transition:opacity 1.6s; }
+  #scene .dream { animation:daydream 3.2s ease-in-out infinite alternate; }
+  @keyframes daydream { to { opacity:.36; } }
   #weather.misty .fog { --drift:3%; animation:billow 21s ease-in-out infinite alternate; }
   #weather.northern .ribbons { animation:billow 12s ease-in-out infinite alternate-reverse; }
+  #weather.dream-mist .fog { animation:billow 21s ease-in-out infinite alternate, daydream 3.2s ease-in-out infinite alternate; }
+  #weather.dream-aurora .ribbons { animation:billow 12s ease-in-out infinite alternate-reverse, daydream 3.2s ease-in-out infinite alternate; }
   @keyframes billow {
     from { transform:translate(calc(-1 * var(--drift, 5%)),1%); }
     to { transform:translate(var(--drift, 5%),-1%); }

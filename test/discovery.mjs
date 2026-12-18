@@ -1,11 +1,11 @@
 // Use a fresh disposable forest. The test creates places and teaches public phrases.
-const { chromium } = require("playwright");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const {ready, submit, speak} = require("./browser.cjs");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, shots, speak, submit } from "./browser.mjs";
+
 const [url, out] = process.argv.slice(2);
 assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url) && out, "Pass a disposable loopback URL and a new screenshot directory");
-fs.mkdirSync(out);
+const capture = shots(out);
 
 async function startupAndRecovery(browser) {
   const page = await browser.newPage({viewport:{width:390,height:384}, reducedMotion:"reduce"});
@@ -65,7 +65,7 @@ async function visitFern(browser) {
   await guest.waitForResponse("**/api/forest?*");
   assert.equal(await guest.innerText("#line"),greeting);
   assert(await guest.locator("#line").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
-  await guest.screenshot({path:out+"/arrival.png"});
+  await capture(guest,"arrival");
 
   assert.equal(await speak(guest,"What words did they use?"),"Someone lit the fire here. They said “light a fire”.");
   assert.equal(await guest.inputValue("#text"),"");
@@ -158,7 +158,7 @@ async function journey(browser) {
   const shot = async name => {
     assert(await p.evaluate(()=> document.body.scrollWidth<=innerWidth &&
       document.querySelector("#send").getBoundingClientRect().bottom<=innerHeight+1));
-    await p.screenshot({path:out+"/"+name+".png"});
+    await capture(p,name);
   };
   assert.equal(await p.locator("#picks button").count(),0);
   assert.doesNotMatch(await p.innerText("#line"),/remember the words/);
@@ -228,7 +228,7 @@ async function journey(browser) {
   assert.equal(await p.locator("#scene [data-logs]").getAttribute("data-logs"),"0");
   await shot("short-review");
   assert.equal(await p.evaluate(()=>document.activeElement.id), "text");
-  assert.deepEqual(await p.locator("#picks button").allTextContents(),["Share","Share and cast","No thanks"]);
+  assert.deepEqual(await p.locator("#picks button").allTextContents(),["Yes","No thanks"]);
   assert(await p.locator("#text").isEditable());
   await p.setViewportSize({width:844,height:390});
   await shot("review");
@@ -272,18 +272,18 @@ async function journey(browser) {
   await borrow();
   await peer.waitForSelector("#send:has-text('Cast')");
   assert.equal(await peer.locator('#scene [data-heat="blazing"]').count(),0);
-  await peer.screenshot({path:out+"/preview.png"});
+  await capture(peer,"preview");
   await peer.tap("#send");
   await peer.waitForSelector('#scene [data-heat="blazing"][data-logs="3"]');
   await peer.locator("#undo").waitFor();
   assert.equal(await peer.innerText("#line strong"),"“light a fire”");
   assert.match(await peer.innerText("#line"),/cleared the brush.*lit a fire.*stacked firewood/);
-  await peer.screenshot({path:out+"/undo.png"});
+  await capture(peer,"undo");
   await peer.tap("#folio");
   assert.equal(await peer.innerText("#paper .margin"),"Taught at Fern");
   assert.equal(await peer.innerText("#paper article p"),"Someone cleared the brush, lit a fire, and stacked firewood.");
   assert.equal(await peer.locator("#paper .seal, #paper a").count(),0);
-  await peer.screenshot({path:out+"/chronicle.png"});
+  await capture(peer,"chronicle");
   await peer.tap("#shut");
   const watching = await visitor(browser);
   assert.match(await speak(watching,"Moss"),/Someone lit the fire here\. I remember the words/);
@@ -455,7 +455,7 @@ async function journey(browser) {
   await third.fill("#text","");
   await third.tap("#where");
   await third.setViewportSize({width:320,height:568});
-  await third.screenshot({path:out+"/shared-map.png"});
+  await capture(third,"shared-map");
   // A bounding box can be on screen but clipped by the notes, under Enter.
   // Check the first view before Playwright scrolls a requested button into view.
   for (const control of ["#memoryUse", "#visit", "#borrow", "#query"]) {
@@ -570,7 +570,7 @@ async function similarNames(browser) {
   await page.click("#where");
   await find("Mosswood");
   await page.locator("#mapSign button").waitFor();
-  await page.screenshot({path:out+"/sign.png"});
+  await capture(page,"sign");
   await page.locator("#mapSign button").click();
   await page.waitForSelector("#result strong:text-is('Mosswoods')");
   assert(await page.locator("#mapSign").isHidden());
@@ -789,7 +789,7 @@ async function unfinishedLessons(browser) {
     await ready(p, mode);
     if (mode === "confirm") {
       assert(await p.locator("#text").isEditable());
-      assert.deepEqual(await p.locator("#picks button").allTextContents(),["Share","Share and cast","No thanks"]);
+      assert.deepEqual(await p.locator("#picks button").allTextContents(),["Yes","No thanks"]);
     }
   };
   const reload = async (mode, value) => {
@@ -1069,7 +1069,7 @@ async function spokenLessons(browser) {
   assert.match(greeting,/It’s cold tonight\. Dry brush/);
   assert.doesNotMatch(greeting,/hello/i);
   assert(await guest.locator("#line").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
-  await guest.screenshot({path:out+"/flowers.png"});
+  await capture(guest,"flowers");
   await guest.close();
   assert.match(await speak(willow,"Why did you do that?"),/plant flowers/);
   await speak(willow,"Hang a lantern.");
@@ -1086,7 +1086,7 @@ async function spokenLessons(browser) {
   const revised = await speak(moss,"Just the mist.","confirm");
   assert.match(revised,/mist/);
   assert.doesNotMatch(revised,/silver/);
-  await speak(moss,"Yes.");
+  await speak(moss,"Just remember it.");
   assert.equal((await view(moss)).last.id,home.last.id);
   await speak(moss,"Morning visit means dawn fog, then wear silver","confirm");
   await speak(moss,"Yes, try it.");
@@ -1096,7 +1096,7 @@ async function spokenLessons(browser) {
 
   const vale = await enter("Vale");
   await speak(vale,"Hearthside gathering means put stones round the fire, then build a bench","confirm");
-  assert.match(await speak(vale,"Yes."),/remember/);
+  assert.match(await speak(vale,"Just remember it."),/remember/);
   await vale.reload();
   await ready(vale,"say");
   assert.doesNotMatch(await vale.innerText("#line"),/remember the words/);
@@ -1107,7 +1107,7 @@ async function spokenLessons(browser) {
   assert.match(await vale.innerText(".reach"),/haven’t seen these words change a clearing/);
   await vale.close();
   await speak(brook,"Embersong means build a fire pit","confirm");
-  await speak(brook,"Yes.");
+  await speak(brook,"Just remember it.");
   const fir = await enter("Still Fir");
   assert.match(await speak(fir,"Embersong","preview"),/lose the forest/);
   await fir.click("#send");
@@ -1122,7 +1122,7 @@ async function spokenLessons(browser) {
   await ash.getByRole("button",{name:"Earlier forests",exact:true}).click();
   await ash.getByRole("heading",{name:"Forest 1",exact:true}).waitFor();
   await ash.locator("#paper .seal").waitFor();
-  await ash.screenshot({path:out+"/chapter.png"});
+  await capture(ash,"chapter");
   await ash.click("#shut");
   await brook.close();
   await fir.close();
@@ -1137,7 +1137,7 @@ async function spokenLessons(browser) {
   const woven=hello.locator(".leaf").filter({hasText:"At Moss Drift"});
   await woven.locator("summary").click();
   assert.match(await woven.innerText(),/woven into “lantern greeting”[\s\S]*plant flowers, then hang a lantern/);
-  await namesake.screenshot({path:out+"/woven.png"});
+  await capture(namesake,"woven");
   await namesake.close();
 
   // Recreate the three witnessed uses from Experiment 9, including the middle one.
@@ -1165,13 +1165,13 @@ async function spokenLessons(browser) {
   await life.waitFor();
   assert.deepEqual(await life.locator(".leaf small").allTextContents(),["At Vale","At Brook and Dale","At Grove"]);
   assert.equal(await life.locator(".regrowth").count(),1);
-  await grove.screenshot({path:out+"/life.png"});
+  await capture(grove,"life");
   const dale=life.locator(".leaf").filter({hasText:"At Brook and Dale"});
   await dale.locator("summary").click();
   assert.match(await dale.locator(".evidence").innerText(),/at Brook said.*at Dale said.*hearthside gathering.*bench/s);
   assert.match(await dale.locator("summary").innerText(),/already had a bench.*ring of stones/s);
   await grove.setViewportSize({width:1140,height:920});
-  await grove.screenshot({path:out+"/passage.png"});
+  await capture(grove,"passage");
   await grove.setViewportSize({width:320,height:568});
   assert(await life.evaluate(el=>el.closest("#paper").scrollWidth<=el.closest("#paper").clientWidth));
   await toggle.click();
@@ -1186,17 +1186,15 @@ async function spokenLessons(browser) {
   await grove.close();
 }
 
-(async()=>{
-  const browser=await chromium.launch();
-  try {
-    await startupAndRecovery(browser);
-    await journey(browser);
-    await interruptedTurns(browser);
-    await similarNames(browser);
-    await unfinishedLessons(browser);
-    await seasonalDelivery(browser);
-    await namingMemory(browser);
-    await spokenLessons(browser);
-    await arrivalAcrossUndo(browser);
-  } finally { await browser.close(); }
-})().catch(e=>{console.error(e);process.exitCode=1;});
+const browser = await chromium.launch();
+try {
+  await startupAndRecovery(browser);
+  await journey(browser);
+  await interruptedTurns(browser);
+  await similarNames(browser);
+  await unfinishedLessons(browser);
+  await seasonalDelivery(browser);
+  await namingMemory(browser);
+  await spokenLessons(browser);
+  await arrivalAcrossUndo(browser);
+} finally { await browser.close(); }

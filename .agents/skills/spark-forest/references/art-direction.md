@@ -33,7 +33,12 @@ Give each light a job. If several compete, quiet the background first.
    once more for a visitor who arrives to find it. A hearth's blossom opens on
    the ground in front of the flames. Plain requests, demonstrations and
    previews keep the green glints, so a visitor can tell borrowed words at work
-   from a direct request.
+   from a direct request. A lesson review appears as the spirit's daydream:
+   things it would build are their real drawings washed pale in the color of
+   its threads, wavering and never lit; a changed sky is half there and
+   breathes; a new color shows on its threads while its body keeps the living
+   one. Picture a review whole or not at all. Only things both renderers paint
+   from one drawing can be imagined; a sign's words never are.
 3. **Spirit and spores** draw the eye with delicate, cool movement. Let the
    spirit become more prominent when listening, learning or casting. Reserve
    golden threads for memory.

@@ -1,6 +1,7 @@
 // Exercise the working tree in a disposable forest. No URL or existing save is accepted.
-const assert = require("node:assert/strict");
-const {ready, submit, withForest} = require("../../../../test/browser.cjs");
+import assert from "node:assert/strict";
+import { ready, submit, withForest } from "../../../../test/browser.mjs";
+
 const findings = [];
 function check(ok, message) {
   if (!ok) findings.push(message);
@@ -333,14 +334,14 @@ async function exercise(browser, url, advance, selected, interactive) {
 
 async function run() {
   const args = process.argv.slice(2);
-  const usage = "node .agents/skills/spark-forest/scripts/check_return.cjs [dialogue|pattern|transfer] [--play-guest|--play-return]";
+  const usage = "node .agents/skills/spark-forest/scripts/check_return.mjs [dialogue|pattern|transfer] [--play-guest|--play-return]";
   const interactive = ["--play-guest","--play-return"].includes(args.at(-1)) ? args.pop() : null;
   if (args.length===1 && args[0]==="--help") return console.log(usage);
   if (args.length>1 || (args.length && !["dialogue","pattern","transfer"].includes(args[0])) ||
       (interactive && args.length && args[0] !== "transfer")) {
     throw Error(usage);
   }
-  const {chromium} = require("playwright");
+  const { chromium } = await import("playwright");
   await withForest({}, async ({url, advance}) => {
     const browser = await chromium.launch();
     try {
@@ -354,4 +355,4 @@ async function run() {
     }
   });
 }
-run().catch(e => { console.error("Incomplete return check", e); process.exitCode=2; });
+await run().catch(e => { console.error("Incomplete return check", e); process.exitCode=2; });

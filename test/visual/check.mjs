@@ -1,6 +1,7 @@
 // Run against the local study. No players, public lessons or saved turns.
-const {chromium} = require("playwright");
-const assert = require("node:assert/strict");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
 const url = process.argv[2] || `http://127.0.0.1:${process.env.PREVIEW_PORT || 8797}/study`;
 
 async function check(browser) {
@@ -123,7 +124,6 @@ async function check(browser) {
   assert.deepEqual(failures,[]);
   console.log("Study passed on mobile and desktop. Both renderers, four stages, six terrains, props, language and fallback.");
 }
-(async()=>{
-  const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
-  try { await check(browser); } finally { await browser.close(); }
-})();
+
+const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+try { await check(browser); } finally { await browser.close(); }

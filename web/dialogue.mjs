@@ -78,9 +78,9 @@ export function createDialogue(conversation, map, {refresh, entered}) {
     $("text").focus();
   }
 
-  function approve(proposal, tryNow) {
+  function approve(proposal) {
     if (conversation.canApprove && conversation.prompt.proposal === proposal) {
-      return act("confirm", "", "button", {tryNow});
+      return act("confirm", "", "button");
     }
   }
 

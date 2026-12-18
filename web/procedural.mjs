@@ -368,83 +368,108 @@ function wildGrowth(g,c,seed) {
 }
 
 export function surroundings(paint,c,seed) {
-  const has=thing=>c.things.includes(thing);
   return paint(390,480,g=>{
-    const {shape,oval,line}=brushes(g);
     landmark(g,c,washRandom(seed+3));
     wildGrowth(g,c,seed);
-    if(has("bunting")) {
-      shape("M-5 205Q195 274 395 205",null,"#ccbda4",1.5);
-      for(let i=0;i<13;i++) {
-        const u=(i+.5)/13,x=400*u-5,y=205+138*u*(1-u);
-        shape(`M${x-9} ${y}h18l-9 19z`,["#d97762","#e9af64","#67a6ac"][i%3]);
+    furnish(g,c,seed);
+  });
+}
+
+// Only what the spirit imagines, from the same drawings as the real things.
+export function daydream(paint,c,seed) {
+  return paint(390,480,g=>furnish(g,{...c,things:c.dream,tended:0},seed));
+}
+
+// Soft blots that make a daydream waver. Seeded, so every frame study repeats.
+export function ripple(paint) {
+  const r=washRandom(9157);
+  return paint(64,64,g=>{
+    g.fillStyle="rgb(128,128,128)"; g.fillRect(0,0,64,64);
+    for(let i=0;i<90;i++) {
+      const x=r()*64,y=r()*64,size=4+r()*9,v=Math.floor(r()*255);
+      for(const dx of [-64,0,64]) for(const dy of [-64,0,64]) {
+        const wash=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,size);
+        wash.addColorStop(0,`rgba(${v},${255-v},128,.55)`); wash.addColorStop(1,`rgba(${v},${255-v},128,0)`);
+        g.fillStyle=wash; g.fillRect(x+dx-size,y+dy-size,2*size,2*size);
       }
-    }
-    if(has("tent")) {
-      shape("M262 366L318 274 378 366Z","#b8663b","#613538",2);
-      shape("M318 274L378 366H344Z","#824438");
-      shape("M300 366L318 300 334 366Z","#2b2132");
-      shape("M259 365L318 274 382 365",null,"#f4bb7b",1.4);
-    }
-    if(has("hammock")) {
-      shape("M22 372V286M150 372V286",null,"#52372d",7);
-      shape("M22 298q64 72 128 0-64 42-128 0Z","#bc916a","#f3cb98",1.5);
-    }
-    if(c.tended) {
-      const wear=Math.min(16,c.tended), r=washRandom(seed+7);
-      g.save(); g.globalAlpha=.11+wear*.022;
-      shape("M213 433Q248 458 313 428",null,"#d9955c",6+wear);
-      g.restore();
-      for(let i=0;i<wear*2;i++) oval(235+r()*65,438+r()*12,2+r()*5,1.6,"#d9a57770");
-      if(has("fire pit")) {
-        oval(195,420,39+wear,13+wear*.6,"#170f19ad");
-        for(let i=0;i<wear*3;i++) oval(195+Math.cos(i*2.4)*(40+r()*17),420+Math.sin(i*2.4)*(14+r()*8),1+r()*3,1.7,"#201321bd");
-      }
-    }
-    if(has("rug")) {
-      oval(195,452,96,19,"#8c3e57","#532b3d",2);
-      oval(195,452,78,13,null,"#e8c27a",2);
-      oval(195,452,38,6,"#b66274");
-    }
-    if(has("bench")) {
-      shape("M47 398v28M129 396v27",null,"#4c342c",13);
-      shape("M24 384q66-8 130-3l2 14q-66-4-131 4z","#a9733f","#4d302b",2);
-      shape("M29 386q62-7 122-3",null,"#eeb36e",2);
-      shape("M34 391q58-7 112-4",null,"#7b5230",2);
-    }
-    if(has("lantern")) {
-      shape("M346 428V262q0-12-12-12h-20",null,"#533633",7);
-      shape("M344 422V262q0-10-10-10h-19",null,"#b07e50",1.5);
-      line(316,252,316,267,"#302427",2);
-      shape("M305 266h22v30h-22z","#ffe7ad","#3e3029",2);
-      shape("M301 266l15-8 15 8zM303 297h26", "#412d30","#2b2023",2);
-      line(316,267,316,296,"#7b4c38",2);
-    }
-    if(has("stones")) {
-      for(let i=0;i<11;i++) {
-        const a=i*2*Math.PI/11,x=195+60*Math.cos(a),y=419+23*Math.sin(a);
-        oval(x,y,13,7,"#555466","#242635",1.4);
-        oval(x-2,y-3,9,3.8,"#a49784");
-      }
-    }
-    if(has("flowers")) {
-      const r=washRandom(seed+17);
-      for(let i=0;i<12;i++) {
-        const x=73+r()*65,y=443+r()*23;
-        line(x,y,x+1,y-14,"#579276",2);
-        for(let j=0;j<5;j++) oval(x+3*Math.cos(j*1.26),y-15+3*Math.sin(j*1.26),2,2,["#e88fa8","#f2d16b","#b9a2e6"][i%3]);
-        oval(x,y-15,1.8,1.8,"#ffe4a1");
-      }
-    }
-    if(has("sign")) {
-      g.save();
-      line(84,383,84,339,"#745033",8);
-      shape("M26 325l76-2 40 2-2 8 3 12-4 8-110 1-5-5 3-14z","#86522e","#38271d",2);
-      shape("M29 329q61-5 108 0M34 350l99-2",null,"#e7b47d88");
-      const rows=signLines(c);
-      g.textAlign="center"; g.font="italic "+(rows.length===1?14:11)+"px 'Bradley Hand','Segoe Print',Georgia,serif"; g.fillStyle="#fff0ca";
-      rows.forEach((row,i)=>g.fillText(row,84,rows.length===1?343:337+i*11,104));
-      g.restore();
     }
   });
+}
+
+function furnish(g,c,seed) {
+  const has=thing=>c.things.includes(thing);
+  const {shape,oval,line}=brushes(g);
+  if(has("bunting")) {
+    shape("M-5 205Q195 274 395 205",null,"#ccbda4",1.5);
+    for(let i=0;i<13;i++) {
+      const u=(i+.5)/13,x=400*u-5,y=205+138*u*(1-u);
+      shape(`M${x-9} ${y}h18l-9 19z`,["#d97762","#e9af64","#67a6ac"][i%3]);
+    }
+  }
+  if(has("tent")) {
+    shape("M262 366L318 274 378 366Z","#b8663b","#613538",2);
+    shape("M318 274L378 366H344Z","#824438");
+    shape("M300 366L318 300 334 366Z","#2b2132");
+    shape("M259 365L318 274 382 365",null,"#f4bb7b",1.4);
+  }
+  if(has("hammock")) {
+    shape("M22 372V286M150 372V286",null,"#52372d",7);
+    shape("M22 298q64 72 128 0-64 42-128 0Z","#bc916a","#f3cb98",1.5);
+  }
+  if(c.tended) {
+    const wear=Math.min(16,c.tended), r=washRandom(seed+7);
+    g.save(); g.globalAlpha=.11+wear*.022;
+    shape("M213 433Q248 458 313 428",null,"#d9955c",6+wear);
+    g.restore();
+    for(let i=0;i<wear*2;i++) oval(235+r()*65,438+r()*12,2+r()*5,1.6,"#d9a57770");
+    if(has("fire pit")) {
+      oval(195,420,39+wear,13+wear*.6,"#170f19ad");
+      for(let i=0;i<wear*3;i++) oval(195+Math.cos(i*2.4)*(40+r()*17),420+Math.sin(i*2.4)*(14+r()*8),1+r()*3,1.7,"#201321bd");
+    }
+  }
+  if(has("rug")) {
+    oval(195,452,96,19,"#8c3e57","#532b3d",2);
+    oval(195,452,78,13,null,"#e8c27a",2);
+    oval(195,452,38,6,"#b66274");
+  }
+  if(has("bench")) {
+    shape("M47 398v28M129 396v27",null,"#4c342c",13);
+    shape("M24 384q66-8 130-3l2 14q-66-4-131 4z","#a9733f","#4d302b",2);
+    shape("M29 386q62-7 122-3",null,"#eeb36e",2);
+    shape("M34 391q58-7 112-4",null,"#7b5230",2);
+  }
+  if(has("lantern")) {
+    shape("M346 428V262q0-12-12-12h-20",null,"#533633",7);
+    shape("M344 422V262q0-10-10-10h-19",null,"#b07e50",1.5);
+    line(316,252,316,267,"#302427",2);
+    shape("M305 266h22v30h-22z","#ffe7ad","#3e3029",2);
+    shape("M301 266l15-8 15 8zM303 297h26", "#412d30","#2b2023",2);
+    line(316,267,316,296,"#7b4c38",2);
+  }
+  if(has("stones")) {
+    for(let i=0;i<11;i++) {
+      const a=i*2*Math.PI/11,x=195+60*Math.cos(a),y=419+23*Math.sin(a);
+      oval(x,y,13,7,"#555466","#242635",1.4);
+      oval(x-2,y-3,9,3.8,"#a49784");
+    }
+  }
+  if(has("flowers")) {
+    const r=washRandom(seed+17);
+    for(let i=0;i<12;i++) {
+      const x=73+r()*65,y=443+r()*23;
+      line(x,y,x+1,y-14,"#579276",2);
+      for(let j=0;j<5;j++) oval(x+3*Math.cos(j*1.26),y-15+3*Math.sin(j*1.26),2,2,["#e88fa8","#f2d16b","#b9a2e6"][i%3]);
+      oval(x,y-15,1.8,1.8,"#ffe4a1");
+    }
+  }
+  if(has("sign")) {
+    g.save();
+    line(84,383,84,339,"#745033",8);
+    shape("M26 325l76-2 40 2-2 8 3 12-4 8-110 1-5-5 3-14z","#86522e","#38271d",2);
+    shape("M29 329q61-5 108 0M34 350l99-2",null,"#e7b47d88");
+    const rows=signLines(c);
+    g.textAlign="center"; g.font="italic "+(rows.length===1?14:11)+"px 'Bradley Hand','Segoe Print',Georgia,serif"; g.fillStyle="#fff0ca";
+    rows.forEach((row,i)=>g.fillText(row,84,rows.length===1?343:337+i*11,104));
+    g.restore();
+  }
 }

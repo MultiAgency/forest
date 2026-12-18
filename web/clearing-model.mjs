@@ -12,21 +12,34 @@ export const BRUSH = [
 export const logCount = c => c.things.includes("log pile") ? c.logs ?? 3 : 0;
 export const freshFire = (c, was) => c.fed > (was.fed || 0) && was.mark === c.mark;
 
+// Things the spirit can imagine before anything is made. Both renderers paint
+// these from one drawing. A sign's words are never imagined.
+export const DREAMABLE = ["bunting", "tent", "hammock", "rug", "bench", "lantern", "stones", "flowers"];
+
+// A review is pictured whole or not at all.
+export const pictured = demo => demo && (demo.things || []).every(t => DREAMABLE.includes(t)) ? demo : undefined;
+
 export function clearingModel(data, prompt) {
   const home = data.clearings.find(c => c.name === data.you);
   const c = home ?? data.free?.[0];
   if (!c) return null;
   // Apply only the reviewed visual fields to a new drawing on each live snapshot.
   const demo = home && home.mark && !data.over && prompt?.mode === "confirm" &&
-    prompt.question?.mark === home.mark ? prompt.demonstration : null;
+    prompt.question?.mark === home.mark ? pictured(prompt.demonstration) : null;
+  // A review imagines its sky and the spirit's color; it never makes them. Changed sky is
+  // half there either way, and the spirit tries a color on its threads alone.
+  const live = {lichen:c.lichen ?? "green", mist:!!c.mist, aurora:!!c.aurora};
+  const dreamSky = ["mist", "aurora"].filter(k => demo?.[k] != null && demo[k] !== live[k]);
   const distant = c.terrain === "ridge"
     ? data.clearings.filter(other => other.name !== c.name && other.lit).length : 0;
   return {
     name:c.name, terrain:c.terrain, title:c.title, mark:c.mark, look:c.look,
     sign:c.sign && {...c.sign},
     things:[...c.things], fire:c.fire || "", lit:!!c.lit, fed:c.fed || 0,
-    logs:logCount(c), tended:c.tended || 0, lichen:demo?.lichen ?? c.lichen ?? "green",
-    mist:demo?.mist ?? !!c.mist, aurora:demo?.aurora ?? !!c.aurora, distant:Math.min(9, distant)
+    logs:logCount(c), tended:c.tended || 0, lichen:live.lichen, threads:demo?.lichen ?? live.lichen,
+    dream:(demo?.things || []).filter(t => !c.things.includes(t)), dreamSky,
+    mist:live.mist || dreamSky.includes("mist"), aurora:live.aurora || dreamSky.includes("aurora"),
+    distant:Math.min(9, distant)
   };
 }
 

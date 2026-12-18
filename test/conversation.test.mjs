@@ -169,9 +169,9 @@ test("trial risk belongs to the review, never to a draft or approval", t => {
   c.dismiss();
   assert.ok(c.idle);
   assert.equal(c.prompt.forest_loss, undefined);
-  // Typing a button's own label does what the button does.
-  for (const [words, tryNow] of [["", false], ["Yes", false], ["Yes, try it", true], ["Yes, cast it", true],
-                                 [APPROVAL.share, false], [APPROVAL.cast + ".", true]]) {
+  // Where trying would end the forest, yes only remembers. Trying must be asked for.
+  for (const [words, tryNow] of [["", false], [APPROVAL.yes, false], ["Yes, try it", true], ["Yes, cast it", true],
+                                 ["Try it here.", true], ["Just remember it", false], ["Not here.", false]]) {
     reply(c, "say", risky);
     c.type(words);
     const approval = c.begin("confirm");
@@ -544,7 +544,7 @@ test("a new trial retires the older Undo even when nothing changes", () => {
     c.complete(first);
     assert(c.canUndo(first));
     reply(c, "say", review);
-    const trial = c.begin("confirm", "", "button", {tryNow:true});
+    const trial = c.begin("confirm", "", "button", {reply:"try"});
     assert.equal(trial.extra.try_now, true);
     c.receive(trial, {learned:true, issue:2, undo:"second"});
     const last = {id:2, status, line:"No change.", undoable:1};
@@ -596,6 +596,12 @@ test("the visual lesson lives only in a review, never in the draft or approval",
   const shown = {...review, definition:"wear silver", demonstration:{lichen:"silver"}};
   reply(c, "teach", shown, shown.definition);
   assert.equal(c.prompt.demonstration.lichen, "silver");
+  // A review the clearing cannot picture whole is not previewed at all.
+  reply(c, "teach", {...shown, demonstration:{lichen:"silver", things:["lantern","sign"]}}, shown.definition);
+  assert.equal(c.prompt.demonstration, undefined);
+  reply(c, "teach", {...shown, demonstration:{things:["lantern"]}}, shown.definition);
+  assert.deepEqual(c.prompt.demonstration, {things:["lantern"]});
+  reply(c, "teach", shown, shown.definition);
   assert(!JSON.stringify(drafts).includes("demonstration"));
   const extra = reply(c, "confirm", {...review, proposal:"new"});
   assert(!("demonstration" in extra));
@@ -667,9 +673,9 @@ test("spoken reviews keep corrections across reload and never save an approval",
   const edit = reply(resumed, "teach", {...prompt,definition:"bring in the mist"}, resumed.prompt.value);
   assert.equal(edit.definition, prompt.definition);
   resumed.type("Yes.");
-  assert.deepEqual(resumed.submit(), {action:"confirm",tryNow:false});
-  resumed.type("Yes, try it!");
   assert.deepEqual(resumed.submit(), {action:"confirm",tryNow:true});
+  resumed.type("Only remember it!");
+  assert.deepEqual(resumed.submit(), {action:"confirm",tryNow:false});
   assert.equal(loadLesson("fern").value,"bring in the mist");
   resumed.type("No!");
   assert.deepEqual(resumed.submit(), {action:"dismiss"});
@@ -732,10 +738,11 @@ test("one-click sharing binds only the current review and never survives a reloa
   assert.equal(c.begin("confirm"), null);
 });
 
-test("only a pattern that explicitly asks to cast does so on approval", () => {
-  for (const [question,tryNow] of [[{}, false], [{memory:6}, false], [{color_pattern:true}, true]]) {
+test("yes does what the spirit asked: try a safe lesson, never repeat a memory", () => {
+  for (const [question,forest_loss,tryNow] of [[{}, false, true], [{}, true, false], [{memory:6}, false, false],
+                                               [{color_pattern:true}, false, true]]) {
     const c = settled();
-    reply(c, "say", {...review,question});
+    reply(c, "say", {...review,question,forest_loss});
     assert.equal(c.begin("confirm").extra.try_now, tryNow);
   }
 });

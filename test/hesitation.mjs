@@ -1,7 +1,9 @@
 // The real spell ends each disposable forest. Regrow before the next viewport.
-const assert = require("node:assert/strict");
-const {chromium} = require("playwright");
-const {ready, speak, submit, withForest} = require("./browser.cjs");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, shots, speak, submit, withForest } from "./browser.mjs";
+
+const capture = shots(process.argv[2]);
 
 const names = ["Ann","Bo","Cy","Glen","Reed","Fern","Willow"];
 const setup = `
@@ -36,7 +38,7 @@ async function overlongEdit(p) {
   assert.match(await p.innerText("#line"), /shorten.*200/);
   assert.equal(await p.inputValue("#text"), correction);
   await p.fill("#text", "");
-  assert.equal(await p.getByRole("button", {name:"Share", exact:true}).count(), 0);
+  assert.equal(await p.getByRole("button", {name:"Yes", exact:true}).count(), 0);
   assert.equal(await p.innerText("#send"), "Review");
   const next = p.waitForRequest(/\/api\/(teach|confirm)$/);
   await submit(p, "Yes, try it");
@@ -79,11 +81,11 @@ async function firstLesson(browser, url, trial) {
   async function review() {
     await speak(p,"start a fire","teach");
     const line = await speak(p,"light a fire","confirm");
-    assert.match(line,/means build a fire pit/);
+    assert.match(line,/means build a fire pit\. Shall I remember it for the whole forest, without trying it here\?$/);
     assert.match(line,/^If we try it here, we’d lose the forest\. The dry brush would catch fire\./);
     assert.match(await p.innerText("#line > .warning"), /^If we try it here, we’d lose the forest/);
-    assert.equal(await p.innerText("#job"),"Share teaches the spell. Share and cast also tries it here.");
-    assert.equal(await button("Share and cast").getAttribute("aria-describedby"), "line");
+    assert.equal(await p.innerText("#job"),"Nothing saved yet.");
+    assert.equal(await button("Yes").getAttribute("aria-describedby"), "line");
     await pose(.75);
     assert.equal(await p.locator(".memory-spark").count(),0);
     assert.deepEqual(await p.evaluate(()=>window.bells),[]);
@@ -91,7 +93,7 @@ async function firstLesson(browser, url, trial) {
     assert.deepEqual(await state(),before);
   }
   await review();
-  if (process.argv[2]) await p.screenshot({path:process.argv[2]+"/lesson-"+(trial?"trial":"share")+".png"});
+  await capture(p,"lesson-"+(trial?"trial":"share"));
   if (!trial) {
     await overlongEdit(p);
     await speak(p,"Edit","teach");
@@ -108,7 +110,7 @@ async function firstLesson(browser, url, trial) {
   const confirmation = p.waitForResponse(url+"/api/confirm");
   if (trial) await speak(p,"Yes, try it","enter");
   else {
-    await button("Share").tap();
+    await button("Yes").tap();
     await ready(p,"say");
   }
   await pose(1);
@@ -151,7 +153,7 @@ async function firstLesson(browser, url, trial) {
     assert.deepEqual(await state(), after);
   }
   await p.close();
-  console.log("Passed Pine Hollow",trial ? "Yes, try it" : "Edit, No thanks, Share");
+  console.log("Passed Pine Hollow",trial ? "Yes, try it" : "Edit, No thanks, Yes");
 }
 
 async function check(browser, url, width, height, painted, reduce, first) {
@@ -270,7 +272,7 @@ async function check(browser, url, width, height, painted, reduce, first) {
   }
   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
     document.querySelector("#send").getBoundingClientRect().bottom<=innerHeight+1));
-  if (process.argv[2]) await p.screenshot({path:process.argv[2]+"/"+width+"-"+(painted?"pixi":"svg")+"-"+(reduce?"still":"motion")+".png"});
+  await capture(p,width+"-"+(painted?"pixi":"svg")+"-"+(reduce?"still":"motion"));
   await cancel();
   await preview("emberveil",true);
   if (!reduce) {
@@ -345,19 +347,17 @@ async function check(browser, url, width, height, painted, reduce, first) {
   console.log("Passed",width,height,painted?"Pixi":"SVG",reduce?"reduced":"motion",mobile?"tap":"Enter");
 }
 
-(async()=>{
-  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
-  try {
-    for (const trial of [false,true])
-      await withForest({}, ({url})=>firstLesson(browser,url,trial));
-    await withForest({setup}, async ({url})=>{
-      let first = true;
-      for (const [width,height] of [[1440,900],[390,844],[375,812],[375,667],[320,568]]) {
-        for (const painted of [true,false]) for (const reduce of [false,true]) {
-          await check(browser,url,width,height,painted,reduce,first);
-          first = false;
-        }
+const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+try {
+  for (const trial of [false,true])
+    await withForest({}, ({url})=>firstLesson(browser,url,trial));
+  await withForest({setup}, async ({url})=>{
+    let first = true;
+    for (const [width,height] of [[1440,900],[390,844],[375,812],[375,667],[320,568]]) {
+      for (const painted of [true,false]) for (const reduce of [false,true]) {
+        await check(browser,url,width,height,painted,reduce,first);
+        first = false;
       }
-    });
-  } finally { await browser.close(); }
-})().catch(e=>{console.error(e);process.exitCode=1;});
+    }
+  });
+} finally { await browser.close(); }

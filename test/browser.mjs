@@ -1,22 +1,22 @@
 // Shared browser actions. Interrupted-turn tests need to submit without waiting for a reply.
-const assert = require("node:assert/strict");
-const {execFileSync} = require("node:child_process");
-const fs = require("node:fs");
-const {tmpdir} = require("node:os");
-const path = require("node:path");
-const {setTimeout: delay} = require("node:timers/promises");
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 
-function ready(page, mode) {
+export function ready(page, mode) {
   const selector = '#form[aria-busy="false"]' + (mode ? `[data-mode="${mode}"]` : "");
   return page.locator(selector).waitFor();
 }
 
-async function submit(page, text) {
+export async function submit(page, text) {
   await page.fill("#text", text);
   await page.press("#text", "Enter");
 }
 
-async function speak(page, text, mode="say") {
+export async function speak(page, text, mode="say") {
   await submit(page, text);
   try {
     await ready(page, mode);
@@ -27,10 +27,10 @@ async function speak(page, text, mode="say") {
 }
 
 const docker = (...args) => execFileSync("docker", args, {encoding:"utf8"}).trim();
-const root = path.resolve(__dirname, "..");
+const root = path.resolve(import.meta.dirname, "..");
 
 // Copy only the game. The host controls its clock, and the save lives in RAM.
-async function withForest({setup="", env={}}, play) {
+export async function withForest({setup="", env={}}, play) {
   const dir = fs.mkdtempSync(path.join(tmpdir(), "spark-play-"));
   let id, now = 1700000000;
   function advance(seconds) {
@@ -77,4 +77,11 @@ server.serve()
   }
 }
 
-module.exports = {ready, submit, speak, withForest};
+// Screenshots go only to a new directory at an absolute path. A URL or a mistyped
+// path then fails before anything is written beside the code.
+export function shots(out) {
+  if (!out) return async () => {};
+  assert(path.isAbsolute(out), "Pass the screenshot directory as an absolute path");
+  fs.mkdirSync(out);
+  return (page, name) => page.screenshot({path:path.join(out, name+".png")});
+}

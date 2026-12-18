@@ -1,7 +1,7 @@
 // Exercise real user activation and the Web Audio graph in a disposable forest.
-const assert = require("node:assert/strict");
-const {chromium} = require("playwright");
-const {ready, speak, withForest} = require("./browser.cjs");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, speak, withForest } from "./browser.mjs";
 
 function observeAudio() {
   window.contexts = [];
@@ -86,7 +86,7 @@ async function ending(p, phrase) {
 async function spells(p) {
   await speak(p,"silver drift","teach");
   await speak(p,"wear silver, then bring in the mist","confirm");
-  await speak(p,"Yes");
+  await speak(p,"Just remember it");
   const learned = await notes(p);
   const soft = await ending(p, learned);
   assert.equal(learned[6].ms, 600);
@@ -183,7 +183,7 @@ async function check(browser, {url, advance}) {
   await count(1);
   assert.deepEqual(await notes(p), [], "Restoring sound should not chime");
   // Playwright keeps background pages visible. Drive the same visibility
-  // events as discovery.cjs and check the real context on each transition.
+  // events as discovery.mjs and check the real context on each transition.
   const visibility = hidden => p.evaluate(value => {
     Object.defineProperty(document,"hidden",{configurable:true,value});
     document.dispatchEvent(new Event("visibilitychange"));
@@ -251,9 +251,9 @@ async function check(browser, {url, advance}) {
   assert.deepEqual(errors, []);
 }
 
-withForest({setup:'game.enter("Alder", create=True)\ngame.enter("Moss", create=True)'}, async forest => {
+await withForest({setup:'game.enter("Alder", create=True)\ngame.enter("Moss", create=True)'}, async forest => {
   const browser = await chromium.launch({
     args:["--enable-unsafe-swiftshader","--autoplay-policy=document-user-activation-required"]});
   try { await check(browser, forest); }
   finally { await browser.close(); }
-}).catch(error => { console.error(error); process.exitCode = 1; });
+});

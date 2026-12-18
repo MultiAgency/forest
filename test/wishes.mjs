@@ -1,10 +1,12 @@
 // Disposable loopback forest only. Block external requests and inspect each delivery.
-const { chromium } = require("playwright");
-const assert = require("node:assert/strict");
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { ready, shots, speak } from "./browser.mjs";
+
 const [url, out] = process.argv.slice(2);
 assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url));
 
-const {ready, speak} = require("./browser.cjs");
+const capture = shots(out);
 
 async function checkLight(p) {
   await p.emulateMedia({reducedMotion:"no-preference"});
@@ -21,7 +23,7 @@ async function checkLight(p) {
       });
       assert.equal(flight,"wish"+kind);
       assert(await p.locator("#wishNote").isEditable());
-      if (out) await p.screenshot({path:out+"/"+kind+width+".png"});
+      await capture(p,kind+width);
       await p.keyboard.press("Escape");
       await p.waitForFunction(() => !document.getElementById("wishLight").getAnimations({subtree:true}).length);
     }
@@ -81,7 +83,7 @@ async function check(browser) {
   await speak(p,"Rain Hollow","create");
   await p.getByRole("button",{name:"Create",exact:true}).tap();
   await ready(p,"say");
-  if (out) await p.screenshot({path:out+"/mobile.png"});
+  await capture(p,"mobile");
   // An echo that arrives behind a dialog must still be there on return.
   await wish.tap();
   await p.route("**/api/forest?*",async route => {
@@ -113,7 +115,7 @@ async function check(browser) {
   await note.press("Enter");
   assert.deepEqual(external,[]);
   await note.fill(text);
-  if (out) await p.screenshot({path:out+"/wish.png"});
+  await capture(p,"wish");
   assert.doesNotMatch(await p.evaluate(()=> JSON.stringify([localStorage,sessionStorage])),/find my way back/);
   await p.getByRole("button",{name:"Close wish"}).tap();
   assert.equal(await p.inputValue("#text"),lesson);
@@ -129,7 +131,7 @@ async function check(browser) {
   await wish.waitFor();
   assert(await wish.locator("svg").isVisible());
   assert.equal((await wish.innerText()).trim(),"");
-  if (out) await p.screenshot({path:out+"/corner.png"});
+  await capture(p,"corner");
   await wish.press("Enter");
   assert.equal(await note.inputValue(),"");
   await note.fill(text);
@@ -209,8 +211,6 @@ async function check(browser) {
   assert.deepEqual(errors,[]);
 }
 
-(async()=>{
-  const browser=await chromium.launch();
-  try { await check(browser); }
-  finally { await browser.close(); }
-})().catch(error=>{console.error(error);process.exitCode=1;});
+const browser = await chromium.launch();
+try { await check(browser); }
+finally { await browser.close(); }
