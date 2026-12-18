@@ -28,7 +28,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Build this forest with Memory Kernel 2.4.0
-        run: docker build --platform linux/amd64 -t forest-exchange .
+        uses: ./.github/actions/image
+        with:
+          tag: forest-exchange
       - name: Teach and try the spell in three disposable scenes
         env:
           CHALLENGE: ${{ inputs.challenge }}

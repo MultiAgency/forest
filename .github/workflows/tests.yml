@@ -39,7 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build with the pinned kernel and run its tests
-        run: docker build --platform linux/amd64 -t "$SPARK_TEST_IMAGE" .
+        uses: ./.github/actions/image
+        with:
+          tag: ${{ env.SPARK_TEST_IMAGE }}
       - name: Check the forest exchange on three terrains
         run: |
           docker run --rm --network none -v "$PWD/research:/forest/research:ro" \

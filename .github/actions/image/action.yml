@@ -1,0 +1,30 @@
+name: Build the game image
+description: Build the Dockerfile for linux/amd64, reusing the pinned kernel stage, and load it into Docker.
+inputs:
+  tag:
+    description: Local tag for the loaded image
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: docker/setup-buildx-action@v4
+    # The kernel stage depends only on pinned inputs. Caching that stage alone
+    # spares routine builds the outside hosts it fetches from. The later stages
+    # are never saved to the cache, so the kernel tests run on every build.
+    - name: Restore or build the pinned kernel stage
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        platforms: linux/amd64
+        target: kernel
+        outputs: type=cacheonly
+        cache-from: type=gha,scope=kernel
+        cache-to: type=gha,scope=kernel
+    - name: Build the game on that stage and run the kernel tests
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        platforms: linux/amd64
+        tags: ${{ inputs.tag }}
+        load: true
+        cache-from: type=gha,scope=kernel

@@ -13,7 +13,12 @@ RUN uv pip install --system --no-cache \
     'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
 RUN python -c 'from importlib.metadata import version; assert version("memory-kernel") == "2.4.0"' && uv pip check --system
 ENV MK_DATA_DIR=/opt/bonfires/mk-data
-RUN mk setup --component fcg-go --component wordnet
+# The pinned data comes from outside hosts. mk setup verifies every sha256
+# before placing a file and resumes cleanly, so a failed fetch can be retried.
+RUN for wait in 20 60 0; do \
+        mk setup --component fcg-go --component wordnet && break; \
+        [ "$wait" -gt 0 ] || exit 1; echo "Retrying the kernel data in ${wait}s" >&2; sleep "$wait"; \
+    done && rm -rf "$MK_DATA_DIR/.staging" && mk setup --check --component fcg-go --component wordnet
 ENV MK_TURN_SPACY_MODEL=en_core_web_sm HF_HUB_OFFLINE=1
 WORKDIR /forest
 
