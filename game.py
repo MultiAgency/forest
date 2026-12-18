@@ -7,8 +7,9 @@ from typing import NamedTuple
 import actions
 import chronicle
 from language import (
-    HOW, KNOWN, bare_name, color_family, command, concrete, conversation, correction, definition, describe, heard, ordinary_word, pattern_prefix,
-    phrase_name, plain, portable, split, told, whole,
+    HOW, KNOWN, bare_name, clarification, color_family, command, concrete, conversation, correction,
+    definition, describe, heard, ordinary_action, ordinary_word, pattern_prefix, phrase_name, plain,
+    portable, split, told, whole,
 )
 from spark import Spark
 from world import (
@@ -201,7 +202,7 @@ def lost(issue):
             "line": f"{issue['caught']} The forest is gone.{account} I still remember the words."}
 
 
-def read(text, ref, mine):
+def read(text, ref, mine, *, everyday=False):
     """Try the whole expression first. Split only when the grammar cannot read it."""
     def dry(step, place=mine["name"]):
         thing = step["args"]["thing"]
@@ -221,13 +222,22 @@ def read(text, ref, mine):
     if got["status"] == "steps" and got["steps"]: return {**got, "parts": [text]}
     places = {s["place"] for s in got.get("steps", [])} & {c["name"] for c in WORLD.clearings()} - {mine["name"]}
     if places: return {"elsewhere": places.pop()}
-    parts = split(text.lower().strip(" .!?"))
-    if len(parts) < 2: return {"lost": text}
+    line = text.lower().strip(" .!?")
+    parts = split(line, everyday=everyday)
+    if len(parts) < 2:
+        if everyday and len(parts) == 1 and line.startswith(("please,", "can you,", "could you,")):
+            # Retry the whole polite request without the courtesy comma.
+            return read(parts[0], ref, mine, everyday=True)
+        if everyday and (action := ordinary_action(text)):
+            return read(action, ref, mine)
+        return {"lost": text}
     steps, clauses, used, segments = [], [], [], []
     phrase = None
     for part in parts:
-        clause = read(part, ref, mine)
+        clause = read(part, ref, mine, everyday=everyday)
         if "steps" not in clause:
+            if everyday and "lost" in clause:
+                clause["preceding"] = len(clauses) + clause.get("preceding", 0)
             return clause
         steps.extend(clause["steps"])
         clauses.extend(clause["parts"])
@@ -312,9 +322,10 @@ def request_context(pending, ref, mine):
         if whole(text, mine) == pending.asked:
             yield None  # position of the proposed meaning
             return
-        got = read(text, ref, mine)
+        # Confirmation repeats the original request through Dialogue.say.
+        got = read(text, ref, mine, everyday=True)
         # A correction can already be read in full using its old meaning.
-        parts = split(text.lower().strip(" .!?")) if "lost" in got else got.get("parts", [])
+        parts = split(text.lower().strip(" .!?"), everyday=True) if "lost" in got else got.get("parts", [])
         if len(parts) > 1:
             for part in parts:
                 yield from clauses(part)
@@ -1064,14 +1075,21 @@ class Dialogue:
         self.about = None
         self.cancel()
         text = heard(said)
-        got = read(text, self.ref, mine)
+        got = read(text, self.ref, mine, everyday=True)
         if expected is not None and (not exact_phrase(got, said, mine) or reading(got) != expected):
             revised = self.preview(said)
             return {**revised, "reply": "Those words have changed. " + revised["reply"]}
         if "elsewhere" in got: return {"reply": "Open that clearing on the map first. I can only work where we are."}
         if "lost" in got:
+            # A specific request such as “could you gather …” takes precedence
+            # over a generic question. Keep whole accounts ahead of list repair.
+            detail = clarification(text, got["lost"], got.get("preceding", 0))
+            if detail and got["lost"] == text:
+                return {"reply": detail}
             if reply := conversation(said, mine=mine, observation=whisper(mine)):
                 return {"reply": reply}
+            if detail:
+                return {"reply": detail}
             if name := bare_name(said):
                 if ordinary_word(name):
                     return {"reply": f"What would you like to do with {name}?"}

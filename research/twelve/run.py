@@ -9,6 +9,7 @@ from pathlib import Path
 
 import agents
 import provider
+from language import ordinary_word, phrase_name
 from research.common.runner import reserve, worker
 from research.twelve.analyze import validate_reliability
 
@@ -49,6 +50,10 @@ def resolve(raw, obs):
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 200:
             raise InvalidMove("text")
         answer.update(text=text.strip())
+    if op == "invent":
+        name = phrase_name(answer["text"])
+        if not name or ordinary_word(name) or name == obs.get("inherited"):
+            raise InvalidMove("name")
     if "sequence" in move:
         answer["sequence"] = move["sequence"]
     if isinstance(raw.get("intention"), str):
@@ -73,7 +78,7 @@ MOVES = {
 TEXT = {"say", "invent", "find", "preview", "teach"}
 
 
-def messages(obs, instruction=PROMPT):
+def messages(obs, instruction=PROMPT, *, legacy=False):
     # Show only formats the resolver will accept at this decision.
     moves = allowed(obs)
     view = obs["look"]
@@ -89,8 +94,12 @@ def messages(obs, instruction=PROMPT):
         if op in TEXT:
             move["text"] = "..."
         formats.append(json.dumps(move, separators=(",", ":")) + " to " + MOVES[op])
+    limits = "Replace ... with 1–200 characters for text."
+    if "invent" in moves and not legacy:
+        names = "invent and remember" if view.get("sequence") else "invent"
+        limits = f"Use 1–60 characters for names with {names}, and 1–200 for other text."
     rule = (" A visit lasts six decisions plus up to two for an unfinished lesson. "
-            "Choose exactly one format. Replace ... with 1–200 characters for text.\n"
+            f"Choose exactly one format. {limits}\n"
             + "\n".join(formats))
     return [
         {"role": "system", "content": instruction + rule},
@@ -99,6 +108,7 @@ def messages(obs, instruction=PROMPT):
 
 
 RETRY = {
+    "name": "Invent needs only a new name up to 60 characters. Use say for an existing expression or a sequence.",
     "choice": "Use exactly one move format.",
     "selection": "Check the numbered options in this observation. Use integer indices.",
     "phase": "Only the moves allowed by the current lesson stage are valid.",
@@ -107,8 +117,8 @@ RETRY = {
 }
 
 
-def decide(item, directory, ask=provider.ask, instruction=PROMPT):
-    prompt = messages(item["obs"], instruction)
+def decide(item, directory, ask=provider.ask, instruction=PROMPT, *, legacy=False):
+    prompt = messages(item["obs"], instruction, legacy=legacy)
     for attempt in (1, 2):
         digest = hashlib.sha256(json.dumps(prompt, sort_keys=True).encode()).hexdigest()
         name = f"{item['id']}-{attempt}"
@@ -134,6 +144,14 @@ def decide(item, directory, ask=provider.ask, instruction=PROMPT):
                 if getattr(error, "code", None) in (400, 401, 402, 403, 404):
                     record["fatal"] = error.code
             record["tokens"] = usage.get("total_tokens")
+            details = usage.get("completion_tokens_details") or {}
+            reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
+            if reasoning is None:
+                reasoning = usage.get("reasoning_tokens")
+            if type(reasoning) is int:
+                record["reasoning_tokens"] = reasoning
+            if type(usage.get("completion_tokens")) is int:
+                record["completion_tokens"] = usage["completion_tokens"]
             path.write_text(json.dumps(record))
         if "fatal" in record:
             raise RuntimeError(f"Provider HTTP {record['fatal']}")
@@ -176,8 +194,8 @@ def batches(directory, budget, ask, script, args, instruction):
     for marker in sorted(directory.glob("*.call")):
         result = marker.with_suffix(".json")
         record = json.loads(result.read_text()) if result.exists() else {"error": "interrupted"}
-        attempts[marker.stem] = {k: v for k, v in record.items() if k in ("error", "tokens")}
-    row.update(attempts=attempts, budget=budget)
+        attempts[marker.stem] = {k: v for k, v in record.items() if k in ("error", "tokens", "completion_tokens", "reasoning_tokens")}
+    row.update(attempts=attempts, budget=budget, prompt_version=2)
     return row
 
 

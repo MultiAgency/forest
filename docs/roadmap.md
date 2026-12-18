@@ -15,7 +15,7 @@ Follow the [strategic plan](strategy.md#investment-order). Keep the current buil
 
 For a comparison across communities, [record the founding history of each repository fork](research.md#independent-forests), its population and what each successor could discover. Test that teaching in one forest leaves the others unchanged unless the study explicitly introduces those words.
 
-The [Experiment 12 pilot](../research/twelve/README.md#pilot-result) completed only one of 16 first successor visits. The [reliability follow-up](../research/twelve/README.md#decision-reliability-follow-up) completed all four visits with no retries. Neither founder taught a spell. Measure how often a relevant lesson arises before repeating the comparison. A new run needs its own budget.
+In [Experiment 13](../research/thirteen/README.md) one resident named a routine spontaneously. [Experiment 14](../research/fourteen/README.md) reduced accidental teaching, and [Experiment 15](../research/fifteen/README.md) gave a caretaker repeated opportunities to name a routine. Neither follow-up established why someone would want to invent a spell. Start with the uncoached visit above before demonstrating any magic.
 
 ## The next decision
 

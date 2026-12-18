@@ -30,6 +30,20 @@ class Decisions(unittest.TestCase):
         for invalid in ('"move":"confirm"', '"choose"', '"move":"say"', '"teach"'):
             self.assertNotIn(invalid, prompt())
 
+    def test_name_limit_is_specific_to_invention(self):
+        self.obs["look"]["sequence"] = "plant flowers, then gather wood"
+        text = messages(self.obs)[0]["content"]
+        self.assertIn("1–60 characters for names with invent and remember", text)
+        self.assertIn("1–200 for other text", text)
+        self.assertNotIn("1–60", messages(self.obs, legacy=True)[0]["content"])
+        for key, move in (("remember", {}), ("text", {"move": "invent"})):
+            move[key] = "a" * 60
+            self.assertEqual(resolve(move, self.obs)["move"], "invent")
+            move[key] += "a"
+            with self.assertRaisesRegex(ValueError, "name"):
+                resolve(move, self.obs)
+        self.assertEqual(resolve({"move": "say", "text": "a" * 200}, self.obs)["move"], "say")
+
     def test_pilot_rejects_an_over_budget_batch_before_asking(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

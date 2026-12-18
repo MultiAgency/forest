@@ -952,6 +952,96 @@ class Spirit(unittest.TestCase):
         self.assertEqual([m["title"] for m in entry["memory"]["moments"]], ["Mosslight", "Birchsong", "Birdsong"])
         self.assertEqual(game.WORLD.of("Bo")["lichen"], "copper")
 
+    def test_ordinary_requests_leave_words_to_the_visitor(self):
+        ann = self.at("Ann")
+        result = ann.say("Plant flowers along the path, then set aside firewood in reserve.")
+        self.assertIn("issue", result)
+        self.assertEqual(game.look("Ann")["sequence"], "plant flowers, then gather wood")
+        self.assertFalse(chronicle.lessons(game.WORLD))
+        self.assertIsNone(ann.question)
+        review = ann.respond("say", dict(text="Bloomwood.", observed=result["issue"]))
+        self.assertTrue(review.get("confirm"), review)
+        self.assertEqual(review["definition"], "plant flowers, then gather wood")
+        self.assertFalse(chronicle.lessons(game.WORLD))
+
+    def test_everyday_clauses_are_reviewed_on_both_sides_of_a_lesson(self):
+        for name, request, plan, item in (
+            ("Ann", "Plant flowers along the path, then moonlichen",
+             "plant flowers, then wear silver", "flowers"),
+            ("Bo", "Mistbloom, then gather dry firewood",
+             "wear silver, then gather wood", "log pile"),
+        ):
+            talk = self.at(name)
+            self.assertTrue(talk.say(request).get("ask"))
+            review = talk.teach("wear silver")
+            self.assertIn(f"For the whole request I'll {plan}.", review["reply"])
+            self.assertNotIn(item, game.WORLD.of(name)["things"])
+            self.assertIn("issue", self.confirm(name))
+            self.assertIn(item, game.WORLD.of(name)["things"])
+            self.assertEqual(game.WORLD.of(name)["lichen"], "silver")
+
+    def test_courtesy_preserves_clarification(self):
+        for request in ("plant flowers beyond the hedge", "gather wood for the next visitors"):
+            for prefix in ("", "Please ", "Please, ", "Could you ", "Can you ", "Can you please "):
+                reply = self.at("Ann").say(prefix + request)
+                self.assertEqual(reply, {"reply": "I’m not sure how to do that. Can you say it another way?"})
+                self.assertIsNone(self.at("Ann").question)
+        self.assertFalse(game.WORLD.issues)
+
+    def test_courtesy_comma_and_equivalent_action_lists(self):
+        talk = self.at("Ann")
+        self.assertIn("issue", talk.say("Please, gather dry firewood."))
+        self.assertTrue(logs(game.WORLD.of("Ann")))
+        for link in (" and ", ", then ", ", "):
+            talk = self.at("Bo")
+            request = link.join(("gather wood", "plant flowers", "moonlichen"))
+            self.assertTrue(talk.say(request).get("ask"))
+            review = talk.teach("wear silver")
+            self.assertIn("gather wood, then plant flowers, then wear silver", review["reply"])
+            talk.cancel()
+            self.assertIsNone(game.last("Bo"))
+            unclear = link.join(("gather wood", "plant flowers", "lead the way home"))
+            self.assertEqual(set(talk.say(unclear)), {"reply"})
+            self.assertIsNone(talk.question)
+        self.assertEqual(set(talk.say("First, clear the brush, then gather wood.")), {"reply"})
+        self.assertIsNone(talk.question)
+        self.assertIsNone(game.last("Bo"))
+
+    def test_clarification_neither_acts_nor_starts_a_lesson(self):
+        for agent in (True, False):
+            talk = game.Dialogue("Bo", agent=agent)
+            for words in ("Gather wood, then build a fire pit, then lead the way home.",
+                          "Plant flowers beyond the hedge.",
+                          "Gather dry firewood from the ridge, then plant flowers."):
+                reply = talk.respond("say", dict(text=words))
+                self.assertEqual(set(reply), {"reply"}, reply)
+                self.assertIsNone(talk.question)
+                self.assertFalse(game.WORLD.issues)
+            self.assertTrue(talk.say("silver dusk").get("ask"))
+        self.assertIn("issue", self.at("Bo").say("Gather dry firewood."))
+
+    def test_ordinary_wording_keeps_the_entire_request_and_local_conditions(self):
+        for name in ("Dale", "Eve", "Fay", "Glen"):
+            game.enter(name, create=True)
+        words = "Clear the brush, build the fire pit, then plant flowers along the open path."
+        self.assertIn("issue", self.at("Ann").say(words))
+        self.assertFalse(game.WORLD.over())
+        self.assertIn("flowers", game.WORLD.of("Ann")["things"])
+        self.assertIn("issue", self.at("Glen").say(words))
+        self.assertEqual(game.last("Glen")["outcome"], "lost")
+        self.assertFalse(chronicle.lessons(game.WORLD))
+
+    def test_learned_phrase_precedes_ordinary_wording(self):
+        ann = self.at("Ann")
+        draft = ann.respond("say", dict(text="Set aside firewood means wear silver"))
+        self.assertTrue(draft.get("confirm"), draft)
+        saved = game.Dialogue("Ann").respond("confirm", dict(draft, source="save"))
+        self.assertTrue(saved.get("learned"), saved)
+        self.assertIn("issue", self.at("Bo").say("Plant flowers along the path, then set aside firewood"))
+        self.assertEqual(game.WORLD.of("Bo")["lichen"], "silver")
+        self.assertEqual(logs(game.WORLD.of("Bo")), 0)
+        self.assertIn("flowers", game.WORLD.of("Bo")["things"])
+
     def test_conversation_leaves_the_forest_alone_and_spells_take_priority(self):
         ann = self.at("Ann")
         for words in ("Hello!", "Are you lonely?", "Thank you", "How do we survive?", "What can you do?",
@@ -1720,11 +1810,13 @@ class Spirit(unittest.TestCase):
 
     def test_conditions_survive(self):
         for words in ("build a fire so long as the brush is gone", "build a fire inside a ring of stones",
-                      "build a fire inside the tent only after clearing the brush",
-                      "build a fire, then do something mysterious"):
+                      "build a fire inside the tent only after clearing the brush"):
             with self.subTest(words=words):
-                self.assertTrue(self.at("Ann").say(words).get("ask"))
+                self.assertEqual(set(self.at("Ann").say(words)), {"reply"})
+                self.assertIsNone(self.at("Ann").question)
                 self.assertIsNone(game.last("Ann"))
+        self.assertTrue(self.at("Ann").say("build a fire, then do something mysterious").get("ask"))
+        self.assertIsNone(game.last("Ann"))
 
     def test_reordering_has_no_credit_echo_or_memory(self):
         self.at("Ann").say("fresh seat")

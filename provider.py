@@ -6,6 +6,9 @@ import time
 import urllib.request
 
 
+DEFAULT_MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+
+
 class InvalidModelReply(ValueError):
     """A response failed before the game received a move. Never log model text."""
     def __init__(self, reason, usage=None):
@@ -37,9 +40,14 @@ def model_reply(response):
         raise InvalidModelReply("invalid_object", usage) from None
 
 
-def ask(messages, *, attempts=3, model="deepseek-ai/DeepSeek-V4.1-Flash-1017", endpoint=None):
+def ask(messages, *, attempts=3, model=DEFAULT_MODEL, endpoint=None):
     """One JSON object from DeepSeek on NEAR AI (NEAR_API_KEY), and the tokens it took."""
-    body = json.dumps({"model": model, "messages": messages, "max_tokens": 4000}).encode()
+    payload = {"model": model, "messages": messages, "max_tokens": 4000}
+    if not endpoint and model == DEFAULT_MODEL:
+        # Ask the NEAR template for a direct answer. Keep the same ceiling
+        # and reject truncated replies even if they contain a JSON prefix.
+        payload["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
+    body = json.dumps(payload).encode()
     key = os.getenv("AGENT_API_KEY") if endpoint else os.environ["NEAR_API_KEY"]
     headers = {"Content-Type": "application/json"}
     if key: headers["Authorization"] = f"Bearer {key}"

@@ -55,7 +55,7 @@ definition. Read it and ask for approval again before submitting the new
 You can also send `invent` with your name in `text` and the
 observed `sequence` to go directly to review. If the steps changed, look
 again. The Python runner accepts `{"remember":"<name>"}` for this.
-No words are shared until you confirm.
+Use 1–60 characters for the new expression’s name. No words are shared until you confirm.
 
 Use `book` to read local lessons and witnessed spells. Each entry’s
 `memory.moments`, when available, gives up to six dated uses that changed a

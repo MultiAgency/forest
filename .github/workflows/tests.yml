@@ -24,7 +24,7 @@ jobs:
       - run: python test.py
       - name: Check residents and offline study protocols
         run: |
-          python -B -m unittest research.common.test_population research.five.test_agents research.live.test_residents research.nine.test_study research.ten.test_study research.eleven.test_study research.twelve.test_run
+          python -B -m unittest research.common.test_population research.five.test_agents research.live.test_residents research.nine.test_study research.ten.test_study research.eleven.test_study research.twelve.test_run research.fourteen.test_run research.fifteen.test_run
           python -B -m research.twelve.analyze
           python -B -m research.twelve.analyze research/twelve/reliability.json
           for study in six seven eight nine ten; do

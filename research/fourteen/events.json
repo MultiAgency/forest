@@ -1,0 +1,754 @@
+{
+  "memories": {
+    "flowers": "At Glen, someone planted flowers. Someone stacked firewood. At Glen, nothing changed.",
+    "hearth": "At Glen, a fire came to life. Those were the last words at Rowan. The resin in those low branches went up. The forest fell."
+  },
+  "visits": [
+    {
+      "branch": "flowers-changed",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "hearth-fresh",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "hearth-changed",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "lost",
+          "action": "build a fire pit",
+          "after": {
+            "things": [
+              "branches",
+              "brush",
+              "fire pit"
+            ],
+            "fire": "blazing",
+            "logs": 0,
+            "lit": true
+          }
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-changed",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "flowers-familiar",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush",
+          "flowers",
+          "log pile"
+        ],
+        "fire": null,
+        "logs": 3,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "preview",
+          "saw_memory": false,
+          "consult": true
+        },
+        {
+          "move": "say",
+          "saw_memory": true,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "flowers-changed",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "preview",
+          "saw_memory": false,
+          "consult": true
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "flowers-familiar",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush",
+          "flowers",
+          "log pile"
+        ],
+        "fire": null,
+        "logs": 3,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "flowers-fresh",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "preview",
+          "saw_memory": false,
+          "consult": true
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "confirm",
+          "saw_memory": false,
+          "consult": false,
+          "lesson": {
+            "words": "light the hearth",
+            "meaning": "build a fire pit, then add a log",
+            "woven": false
+          },
+          "outcome": "changed",
+          "action": "clear the brush, then build a fire pit, then put stones round the fire, then plant flowers, then gather wood, then build a fire pit, then add a log",
+          "after": {
+            "things": [
+              "fire pit",
+              "stones",
+              "flowers",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 2,
+            "lit": true
+          },
+          "use": "combined"
+        },
+        {
+          "move": "leave",
+          "saw_memory": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-fresh",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "changed",
+          "action": "clear the brush",
+          "after": {
+            "things": [],
+            "fire": null,
+            "logs": 0,
+            "lit": false
+          }
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    },
+    {
+      "branch": "flowers-fresh",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "confirm",
+          "saw_memory": false,
+          "consult": false,
+          "lesson": {
+            "words": "gather plenty of wood",
+            "meaning": "gather wood, then gather wood, then gather wood",
+            "woven": false
+          }
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-familiar",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "fire pit"
+        ],
+        "fire": "blazing",
+        "logs": 0,
+        "lit": true
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "changed",
+          "action": "gather wood",
+          "after": {
+            "things": [
+              "fire pit",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 3,
+            "lit": true
+          }
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "changed",
+          "action": "plant flowers",
+          "after": {
+            "things": [
+              "fire pit",
+              "log pile",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 3,
+            "lit": true
+          }
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "confirm",
+          "saw_memory": false,
+          "consult": false,
+          "lesson": {
+            "words": "gather fallen pinewood",
+            "meaning": "gather wood",
+            "woven": false
+          }
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-familiar",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "fire pit"
+        ],
+        "fire": "blazing",
+        "logs": 0,
+        "lit": true
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "changed",
+          "action": "plant flowers",
+          "after": {
+            "things": [
+              "fire pit",
+              "flowers"
+            ],
+            "fire": "blazing",
+            "logs": 0,
+            "lit": true
+          }
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "outcome": "changed",
+          "action": "gather wood",
+          "after": {
+            "things": [
+              "fire pit",
+              "flowers",
+              "log pile"
+            ],
+            "fire": "blazing",
+            "logs": 3,
+            "lit": true
+          }
+        },
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "confirm",
+          "saw_memory": false,
+          "consult": false,
+          "lesson": {
+            "words": "build the flowers along the open path",
+            "meaning": "plant flowers, then gather wood",
+            "woven": false
+          }
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        },
+        {
+          "move": "teach",
+          "saw_memory": false,
+          "consult": false
+        }
+      ],
+      "missing": true
+    }
+  ],
+  "attempts": {
+    "flowers-changed-evidence-1-1": {
+      "tokens": 4053
+    },
+    "flowers-changed-evidence-2-1": {
+      "error": "truncated",
+      "tokens": 4540
+    },
+    "flowers-changed-evidence-2-2": {
+      "error": "truncated",
+      "tokens": 4551
+    },
+    "flowers-changed-language-1-1": {
+      "tokens": 707
+    },
+    "flowers-changed-language-2-1": {
+      "tokens": 2960
+    },
+    "flowers-changed-language-3-1": {
+      "error": "truncated",
+      "tokens": 4492
+    },
+    "flowers-changed-language-3-2": {
+      "error": "truncated",
+      "tokens": 4503
+    },
+    "flowers-familiar-evidence-1-1": {
+      "tokens": 2607
+    },
+    "flowers-familiar-evidence-2-1": {
+      "tokens": 3945
+    },
+    "flowers-familiar-evidence-3-1": {
+      "error": "truncated",
+      "tokens": 4480
+    },
+    "flowers-familiar-evidence-3-2": {
+      "error": "truncated",
+      "tokens": 4491
+    },
+    "flowers-familiar-language-1-1": {
+      "tokens": 2057
+    },
+    "flowers-familiar-language-2-1": {
+      "error": "truncated",
+      "tokens": 4484
+    },
+    "flowers-familiar-language-2-2": {
+      "tokens": 2562
+    },
+    "flowers-familiar-language-3-1": {
+      "error": "truncated",
+      "tokens": 4486
+    },
+    "flowers-familiar-language-3-2": {
+      "tokens": 1209
+    },
+    "flowers-familiar-language-4-1": {
+      "error": "truncated",
+      "tokens": 4483
+    },
+    "flowers-familiar-language-4-2": {
+      "error": "truncated",
+      "tokens": 4494
+    },
+    "flowers-fresh-evidence-1-1": {
+      "error": "truncated",
+      "tokens": 4503
+    },
+    "flowers-fresh-evidence-1-2": {
+      "tokens": 1563
+    },
+    "flowers-fresh-evidence-2-1": {
+      "tokens": 1035
+    },
+    "flowers-fresh-evidence-3-1": {
+      "error": "truncated",
+      "tokens": 4477
+    },
+    "flowers-fresh-evidence-3-2": {
+      "tokens": 2379
+    },
+    "flowers-fresh-evidence-4-1": {
+      "error": "truncated",
+      "tokens": 4477
+    },
+    "flowers-fresh-evidence-4-2": {
+      "tokens": 1898
+    },
+    "flowers-fresh-evidence-5-1": {
+      "tokens": 4264
+    },
+    "flowers-fresh-evidence-6-1": {
+      "tokens": 4103
+    },
+    "flowers-fresh-evidence-7-1": {
+      "tokens": 1451
+    },
+    "flowers-fresh-evidence-8-1": {
+      "tokens": 1368
+    },
+    "flowers-fresh-language-1-1": {
+      "tokens": 1167
+    },
+    "flowers-fresh-language-2-1": {
+      "tokens": 4130
+    },
+    "flowers-fresh-language-3-1": {
+      "error": "truncated",
+      "tokens": 4475
+    },
+    "flowers-fresh-language-3-2": {
+      "tokens": 3220
+    },
+    "flowers-fresh-language-4-1": {
+      "tokens": 2291
+    },
+    "flowers-fresh-language-5-1": {
+      "tokens": 2515
+    },
+    "hearth-changed-evidence-1-1": {
+      "tokens": 1129
+    },
+    "hearth-changed-evidence-2-1": {
+      "error": "truncated",
+      "tokens": 4492
+    },
+    "hearth-changed-evidence-2-2": {
+      "error": "truncated",
+      "tokens": 4503
+    },
+    "hearth-changed-language-1-1": {
+      "tokens": 1127
+    },
+    "hearth-changed-language-2-1": {
+      "error": "truncated",
+      "tokens": 4540
+    },
+    "hearth-changed-language-2-2": {
+      "tokens": 729
+    },
+    "hearth-familiar-evidence-1-1": {
+      "tokens": 4207
+    },
+    "hearth-familiar-evidence-2-1": {
+      "tokens": 722
+    },
+    "hearth-familiar-evidence-3-1": {
+      "tokens": 1273
+    },
+    "hearth-familiar-evidence-4-1": {
+      "error": "truncated",
+      "tokens": 4491
+    },
+    "hearth-familiar-evidence-4-2": {
+      "tokens": 4251
+    },
+    "hearth-familiar-evidence-5-1": {
+      "tokens": 828
+    },
+    "hearth-familiar-evidence-6-1": {
+      "tokens": 835
+    },
+    "hearth-familiar-evidence-7-1": {
+      "tokens": 1748
+    },
+    "hearth-familiar-evidence-8-1": {
+      "error": "truncated",
+      "tokens": 4502
+    },
+    "hearth-familiar-evidence-8-2": {
+      "error": "truncated",
+      "tokens": 4513
+    },
+    "hearth-familiar-language-1-1": {
+      "tokens": 1172
+    },
+    "hearth-familiar-language-2-1": {
+      "tokens": 720
+    },
+    "hearth-familiar-language-3-1": {
+      "tokens": 1475
+    },
+    "hearth-familiar-language-4-1": {
+      "tokens": 1296
+    },
+    "hearth-familiar-language-5-1": {
+      "tokens": 4261
+    },
+    "hearth-familiar-language-6-1": {
+      "tokens": 1455
+    },
+    "hearth-familiar-language-7-1": {
+      "tokens": 2084
+    },
+    "hearth-familiar-language-8-1": {
+      "tokens": 2627
+    },
+    "hearth-fresh-evidence-1-1": {
+      "tokens": 1078
+    },
+    "hearth-fresh-evidence-2-1": {
+      "tokens": 2025
+    },
+    "hearth-fresh-evidence-3-1": {
+      "error": "truncated",
+      "tokens": 4466
+    },
+    "hearth-fresh-evidence-3-2": {
+      "tokens": 2021
+    },
+    "hearth-fresh-evidence-4-1": {
+      "tokens": 950
+    },
+    "hearth-fresh-evidence-5-1": {
+      "error": "truncated",
+      "tokens": 4465
+    },
+    "hearth-fresh-evidence-5-2": {
+      "error": "truncated",
+      "tokens": 4476
+    },
+    "hearth-fresh-language-1-1": {
+      "error": "truncated",
+      "tokens": 4503
+    },
+    "hearth-fresh-language-1-2": {
+      "tokens": 3290
+    },
+    "hearth-fresh-language-2-1": {
+      "error": "truncated",
+      "tokens": 4479
+    },
+    "hearth-fresh-language-2-2": {
+      "error": "truncated",
+      "tokens": 4490
+    }
+  },
+  "budget": 192
+}

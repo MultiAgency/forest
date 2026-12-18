@@ -19,6 +19,8 @@ evidence](../docs/research.md#what-counts-as-evidence) and the
 | [11 · Cultural accumulation](eleven/README.md) | Does inherited language help inhabitants discover and retain solutions they would otherwise struggle to find? Offline controls only. |
 | [12 · When do the old words still work?](twelve/README.md) | One of 16 first successor visits finished in the original comparison. All four visits finished in a separate reliability check. Neither founder taught a spell in that check, so the inheritance question remains open. |
 | [13 · The birth of a spell](thirteen/README.md) | Four spells emerged in 36 model visits. One stranger tried inherited words. Only one resident saw the repetition cue. |
+| [14 · Inheritance under changing circumstances](fourteen/README.md) | Lesson turns fell from 55/81 to 2/61 in the matched repeat. No visitor successfully named recent work or inspected inherited history. |
+| [15 · Coming back tomorrow](fifteen/README.md) | A caretaker repeated a routine on three evenings. No spell was confirmed and the only recognition cue arrived on the last turn. |
 | [Public field study](live/README.md) | How do names, signs and supplies connect clearings over time? |
 
 ## Play across forks

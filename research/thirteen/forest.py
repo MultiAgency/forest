@@ -57,7 +57,7 @@ def population(root, clock, arm, decide):
         answer = resolve(decide(int(night), int(turn), obs), obs)
 
 
-def visits(root, clock, arm, block):
+def visits(root, clock, arm, block, *, residents=RESIDENTS, record_feed=False):
     assert arm in "ABC" and len(arm) == 1
     clock.return_value = START
     fresh(root, arm)
@@ -65,7 +65,7 @@ def visits(root, clock, arm, block):
     world = game.WORLD
     notes, editions, events = {}, {}, []
     generation = 1
-    for evening, resident in enumerate(RESIDENTS, 1):
+    for evening, resident in enumerate(residents, 1):
         prior = {}
         for turn in range(1, 9):
             if turn > 6 and not (prior.get("ask") or prior.get("confirm")):
@@ -80,6 +80,12 @@ def visits(root, clock, arm, block):
                       if k not in ("proposal", "question", "reading", "hearth", "sprig")}
             obs = dict(look=view, response=public, intention=notes.get(resident, ""),
                        decisions_left=max(0, 7 - turn), lesson_only=turn > 6)
+            # Exposure belongs to the observation, even if neither reply validates.
+            exposure = {}
+            if view.get("sequence") and not prior.get("ask") and not prior.get("confirm"):
+                exposure["sequence_available"] = True
+            if prior.get("reply", "").endswith(CUE):
+                exposure["saw_cue"] = True
             move = yield dict(id=f"{block}-{arm}-{evening}-{turn}", obs=obs)
             clock.return_value = now
             if game.WORLD is not world:
@@ -88,24 +94,24 @@ def visits(root, clock, arm, block):
                 game.SPARK.load_grammar(world.root / "grammar.json")
             if move is None:
                 events.append(dict(evening=evening, turn=turn, resident=resident, forest=generation,
-                                   move="missing", lit=lit(world.of(HOME))))
+                                   move="missing", lit=lit(world.of(HOME)), **exposure))
                 break
             if "intention" in move:
                 notes[resident] = move.pop("intention")
             event = dict(evening=evening, turn=turn, resident=resident, forest=generation,
-                         move=move["move"], before=fire(game.WORLD.of(HOME)))
-            if view.get("sequence") and not prior.get("ask") and not prior.get("confirm"):
-                event["sequence_available"] = True
+                         move=move["move"], before=fire(game.WORLD.of(HOME)), **exposure)
             if move.get("sequence"):
                 event["named_sequence"] = True
-            if prior.get("reply", "").endswith(CUE):
-                event["saw_cue"] = True
             events.append(event)
             if move["move"] == "leave":
                 event["lit"] = lit(game.WORLD.of(HOME))
                 break
+            if record_feed:
+                tended = world.of(HOME).get("tended", 0)
             n = len(game.WORLD.issues)
             prior, event["recall"] = respond(arm, move, prior)
+            if record_feed:
+                event["fed"] = world.of(HOME).get("tended", 0) > tended
             if prior.get("confirm"):
                 event["review"] = True
             if prior.get("ask"):

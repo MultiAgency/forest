@@ -185,6 +185,41 @@ def heard(text):
     return re.sub(r"  +", " ", text)
 
 
+def _ordinary_clause(clause):
+    line = clause.lower().strip(" .!?")
+    return re.sub(r"^(?:(?:can|could) you[, ]+)?(?:please[, ]+)?", "", line)
+
+
+def ordinary_action(clause):
+    """Retry only complete, local requests the kernel didn't already understand."""
+    line = _ordinary_clause(clause)
+    if re.fullmatch(r"build (?:the )?flowers (?:along|by|beside) (?:the )?(?:open )?path", line):
+        return "build flowers"
+    if re.fullmatch(
+        r"(?:build a log pile in reserve|(?:gather|collect|stack|set aside) "
+        r"(?:(?:some|spare|dry|extra) )*(?:firewood|wood|logs)(?: in reserve)?)"
+        r"(?: for (?:the )?next visitors)?", line
+    ):
+        return "build a log pile"
+
+
+def clarification(text, lost, preceding=0):
+    """An unfinished list or an unfamiliar detail of a known task can be rephrased."""
+    parts = split(text.lower().strip(" .!?"), everyday=True)
+    detail = re.match(
+        rf"^(?:build|clear|remove|put|add) (?:a |an |the )?(?:{THING}|log)\s+"
+        r"|^(?:gather|collect|stack|set aside|plant|place|leave)\b.*\b(?:flowers|wood|firewood|logs)\b",
+        _ordinary_clause(lost),
+    )
+    # Explicit lists split at once. "and" chains are read one clause at a time.
+    long_list = len(parts) > 2 or preceding >= 2
+    possible_name = preceding and bare_name(lost)
+    if (long_list and not possible_name) or (detail and len(parts) > 1):
+        return "I lost the thread. What shall we do first?"
+    if detail:
+        return "I’m not sure how to do that. Can you say it another way?"
+
+
 def conversation(text, *, mine=None, observation=None):
     """Only for unresolved whole utterances. Explicit invention stays available."""
     line = place_name(text).casefold().strip(" .!?").replace("’", "'")
@@ -295,12 +330,15 @@ def portable(text, mine):
     return text.removesuffix(place) + "{P}" if text.endswith(" " + place) else text
 
 
-def split(text):
+def split(text, *, everyday=False):
     """Split one level of a compound request. Carry the preceding verb over to bare objects."""
 
     def alone(part):
         return DETERMINER.sub("", part.split(" and ")[0]) in KNOWN
 
+    if everyday:
+        # Only after the kernel has tried the complete expression.
+        text = re.sub(r"^(please|can you|could you), *", r"\1 ", text)
     parts = [p for p in re.split(r"\s*(?:;|,|\.|\bthen\b)\s*(?:and |then )*", text) if p]
     if len(parts) == 1 and " and " in text:
         parts = text.split(" and ", 1)

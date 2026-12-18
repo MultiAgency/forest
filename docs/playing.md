@@ -78,6 +78,9 @@ Each clearing has one public sign. Any visitor can replace it. The Chronicle
 records that the sign changed without quoting the message. Earlier messages
 can remain in saved records. The spirit never runs a sign as instructions.
 
+If the spirit loses the thread of a long request, try one thing at a time.
+You can simply carry on. Nothing in that request has changed the clearing.
+
 ## Give a look or a ritual a name
 
 After a single change, try “Let’s call that hello”. Even a greeting can

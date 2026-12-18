@@ -1,0 +1,382 @@
+{
+  "memories": {
+    "flowers": "At Glen, someone planted flowers. Someone stacked firewood. At Glen, nothing changed.",
+    "hearth": "At Glen, a fire came to life. Those were the last words at Rowan. The resin in those low branches went up. The forest fell."
+  },
+  "visits": [
+    {
+      "branch": "flowers-familiar",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush",
+          "flowers",
+          "log pile"
+        ],
+        "fire": null,
+        "logs": 3,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": true,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "flowers-familiar",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush",
+          "flowers",
+          "log pile"
+        ],
+        "fire": null,
+        "logs": 3,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": true,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "flowers-fresh",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false,
+          "outcome": "changed",
+          "action": "clear the brush",
+          "after": {
+            "things": [],
+            "fire": null,
+            "logs": 0,
+            "lit": false
+          }
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "flowers-fresh",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false,
+          "outcome": "changed",
+          "action": "plant flowers",
+          "after": {
+            "things": [
+              "brush",
+              "flowers"
+            ],
+            "fire": null,
+            "logs": 0,
+            "lit": false
+          }
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "flowers-changed",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false,
+          "outcome": "changed",
+          "action": "clear the brush",
+          "after": {
+            "things": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0,
+            "lit": false
+          }
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "flowers-changed",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "invent",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-familiar",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "fire pit"
+        ],
+        "fire": "blazing",
+        "logs": 0,
+        "lit": true
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-familiar",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "fire pit"
+        ],
+        "fire": "blazing",
+        "logs": 0,
+        "lit": true
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": true,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-fresh",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": true,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-fresh",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "invent",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-changed",
+      "stage": "language",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false
+        }
+      ],
+      "missing": false
+    },
+    {
+      "branch": "hearth-changed",
+      "stage": "evidence",
+      "initial": {
+        "things": [
+          "branches",
+          "brush"
+        ],
+        "fire": null,
+        "logs": 0,
+        "lit": false
+      },
+      "events": [
+        {
+          "move": "say",
+          "saw_memory": false,
+          "consult": false,
+          "asked": false,
+          "review": false,
+          "outcome": "changed",
+          "action": "clear the brush",
+          "after": {
+            "things": [
+              "branches"
+            ],
+            "fire": null,
+            "logs": 0,
+            "lit": false
+          }
+        }
+      ],
+      "missing": false
+    }
+  ],
+  "attempts": {
+    "flowers-changed-evidence-1-1": {
+      "tokens": 574,
+      "reasoning_tokens": 0,
+      "completion_tokens": 13
+    },
+    "flowers-changed-language-1-1": {
+      "tokens": 567,
+      "reasoning_tokens": 0,
+      "completion_tokens": 6
+    },
+    "flowers-familiar-evidence-1-1": {
+      "tokens": 567,
+      "reasoning_tokens": 0,
+      "completion_tokens": 32
+    },
+    "flowers-familiar-language-1-1": {
+      "tokens": 562,
+      "reasoning_tokens": 0,
+      "completion_tokens": 27
+    },
+    "flowers-fresh-evidence-1-1": {
+      "tokens": 547,
+      "reasoning_tokens": 0,
+      "completion_tokens": 6
+    },
+    "flowers-fresh-language-1-1": {
+      "tokens": 547,
+      "reasoning_tokens": 0,
+      "completion_tokens": 6
+    },
+    "hearth-changed-evidence-1-1": {
+      "tokens": 567,
+      "reasoning_tokens": 0,
+      "completion_tokens": 6
+    },
+    "hearth-changed-language-1-1": {
+      "tokens": 593,
+      "reasoning_tokens": 0,
+      "completion_tokens": 32
+    },
+    "hearth-familiar-evidence-1-1": {
+      "tokens": 557,
+      "reasoning_tokens": 0,
+      "completion_tokens": 27
+    },
+    "hearth-familiar-language-1-1": {
+      "tokens": 557,
+      "reasoning_tokens": 0,
+      "completion_tokens": 27
+    },
+    "hearth-fresh-evidence-1-1": {
+      "tokens": 577,
+      "reasoning_tokens": 0,
+      "completion_tokens": 36
+    },
+    "hearth-fresh-language-1-1": {
+      "tokens": 585,
+      "reasoning_tokens": 0,
+      "completion_tokens": 44
+    }
+  },
+  "budget": 24
+}

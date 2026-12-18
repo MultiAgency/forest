@@ -1,0 +1,217 @@
+{
+  "improved": {
+    "flowers-changed-evidence": {
+      "after_clarification": [
+        3,
+        4
+      ]
+    },
+    "flowers-changed-language": {
+      "after_clarification": [
+        3
+      ],
+      "asked_to_teach": [
+        6,
+        7
+      ],
+      "sequence_available": [
+        4,
+        5
+      ]
+    },
+    "flowers-familiar-evidence": {
+      "after_clarification": [
+        3,
+        5
+      ],
+      "sequence_available": [
+        6
+      ]
+    },
+    "flowers-familiar-language": {
+      "after_clarification": [
+        3
+      ],
+      "sequence_available": [
+        2,
+        3
+      ]
+    },
+    "flowers-fresh-evidence": {
+      "after_clarification": [
+        3,
+        4,
+        6
+      ]
+    },
+    "flowers-fresh-language": {
+      "after_clarification": [
+        4,
+        5,
+        6
+      ],
+      "sequence_available": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hearth-familiar-evidence": {
+      "after_clarification": [
+        4,
+        5,
+        6
+      ],
+      "sequence_available": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hearth-familiar-language": {
+      "after_clarification": [
+        5,
+        6
+      ],
+      "sequence_available": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hearth-fresh-evidence": {
+      "after_clarification": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hearth-fresh-language": {
+      "after_clarification": [
+        3,
+        5
+      ],
+      "sequence_available": [
+        6
+      ]
+    }
+  },
+  "revised": {
+    "flowers-changed-evidence": {
+      "asked_to_teach": [
+        6,
+        7,
+        8
+      ],
+      "sequence_available": [
+        4,
+        5
+      ]
+    },
+    "flowers-changed-language": {
+      "asked_to_teach": [
+        4,
+        5,
+        7
+      ],
+      "sequence_available": [
+        3
+      ]
+    },
+    "flowers-familiar-evidence": {
+      "asked_to_teach": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sequence_available": [
+        2
+      ]
+    },
+    "flowers-familiar-language": {
+      "asked_to_teach": [
+        4,
+        6
+      ],
+      "sequence_available": [
+        2,
+        3
+      ]
+    },
+    "flowers-fresh-evidence": {
+      "asked_to_teach": [
+        2,
+        4,
+        6
+      ]
+    },
+    "flowers-fresh-language": {
+      "asked_to_teach": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "hearth-changed-evidence": {
+      "asked_to_teach": [
+        2
+      ]
+    },
+    "hearth-changed-language": {
+      "asked_to_teach": [
+        5,
+        7,
+        8
+      ],
+      "sequence_available": [
+        3,
+        4
+      ]
+    },
+    "hearth-familiar-evidence": {
+      "asked_to_teach": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "hearth-familiar-language": {
+      "asked_to_teach": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "sequence_available": [
+        2
+      ]
+    },
+    "hearth-fresh-evidence": {
+      "asked_to_teach": [
+        2,
+        4,
+        6
+      ]
+    },
+    "hearth-fresh-language": {
+      "asked_to_teach": [
+        2,
+        3,
+        5,
+        6
+      ]
+    }
+  }
+}
