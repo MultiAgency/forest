@@ -18,6 +18,7 @@ evidence](../docs/research.md#what-counts-as-evidence) and the
 | [10 · Witnessing](ten/README.md) | How does seeing a recorded effect compare with seeing words or a definition? |
 | [11 · Cultural accumulation](eleven/README.md) | Does inherited language help inhabitants discover and retain solutions they would otherwise struggle to find? Offline controls only. |
 | [12 · When do the old words still work?](twelve/README.md) | One of 16 first successor visits finished in the original comparison. All four visits finished in a separate reliability check. Neither founder taught a spell in that check, so the inheritance question remains open. |
+| [13 · The birth of a spell](thirteen/README.md) | Four spells emerged in 36 model visits. One stranger tried inherited words. Only one resident saw the repetition cue. |
 | [Public field study](live/README.md) | How do names, signs and supplies connect clearings over time? |
 
 ## Play across forks

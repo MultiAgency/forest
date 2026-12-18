@@ -73,7 +73,7 @@ MOVES = {
 TEXT = {"say", "invent", "find", "preview", "teach"}
 
 
-def messages(obs):
+def messages(obs, instruction=PROMPT):
     # Show only formats the resolver will accept at this decision.
     moves = allowed(obs)
     view = obs["look"]
@@ -93,7 +93,7 @@ def messages(obs):
             "Choose exactly one format. Replace ... with 1–200 characters for text.\n"
             + "\n".join(formats))
     return [
-        {"role": "system", "content": PROMPT + rule},
+        {"role": "system", "content": instruction + rule},
         {"role": "user", "content": json.dumps(obs, ensure_ascii=False, separators=(",", ":"))},
     ]
 
@@ -107,8 +107,8 @@ RETRY = {
 }
 
 
-def decide(item, directory, ask=provider.ask):
-    prompt = messages(item["obs"])
+def decide(item, directory, ask=provider.ask, instruction=PROMPT):
+    prompt = messages(item["obs"], instruction)
     for attempt in (1, 2):
         digest = hashlib.sha256(json.dumps(prompt, sort_keys=True).encode()).hexdigest()
         name = f"{item['id']}-{attempt}"
@@ -148,8 +148,15 @@ def study(directory, budget, *, ask=provider.ask):
     if budget not in (64, 736):
         raise ValueError("Unrecognized study budget")
     args = ("--reliability",) if budget == 64 else ()
+    row = batches(directory, budget, ask, "research/twelve/forest.py", args, PROMPT)
+    if budget == 64:
+        validate_reliability(row)
+    (directory / "report.json").write_text(json.dumps(row, ensure_ascii=False, indent=2))
+
+
+def batches(directory, budget, ask, script, args, instruction):
     seen = set()
-    with worker("research/twelve/forest.py", *args) as (row, submit), ThreadPoolExecutor(6) as pool:
+    with worker(script, *args) as (row, submit), ThreadPoolExecutor(6) as pool:
         while "items" in row:
             batch = row["items"]
             ids = [item["id"] for item in batch]
@@ -160,7 +167,7 @@ def study(directory, budget, *, ask=provider.ask):
             available = {f"{key}-{i}" for key in seen for i in (1, 2)}
             if len(available.union(p.stem for p in directory.glob("*.call"))) > budget:
                 raise RuntimeError("Request budget exhausted")
-            answers = list(pool.map(lambda item: decide(item, directory, ask), batch))
+            answers = list(pool.map(lambda item: decide(item, directory, ask, instruction), batch))
             print(
                 ids[0], len(seen), "decisions,", len(list(directory.glob("*.call"))), "requests", flush=True
             )
@@ -171,9 +178,7 @@ def study(directory, budget, *, ask=provider.ask):
         record = json.loads(result.read_text()) if result.exists() else {"error": "interrupted"}
         attempts[marker.stem] = {k: v for k, v in record.items() if k in ("error", "tokens")}
     row.update(attempts=attempts, budget=budget)
-    if budget == 64:
-        validate_reliability(row)
-    (directory / "report.json").write_text(json.dumps(row, ensure_ascii=False, indent=2))
+    return row
 
 
 if __name__ == "__main__":
