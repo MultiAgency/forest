@@ -562,6 +562,35 @@ class Spirit(unittest.TestCase):
         self.assertEqual(game.last("Ann"), before)
         self.assertEqual(logs(game.WORLD.of("Ann")), 1)
 
+    def test_gathering_and_putting_out_a_fire_keep_the_hearth(self):
+        ann = self.at("Ann")
+        ann.say("gather the brush, then build a fire pit")
+        here = game.WORLD.of("Ann")
+        self.assertEqual((sorted(here["things"]), logs(here), fire(here)), (["fire pit", "log pile"], 1, "blazing"))
+        self.assertIn("gathered the brush for firewood", game.book("Ann")["pages"][0]["line"])
+        self.assertIn("put out the fire", game.forest("Ann")["asks"])
+        ann.say("put out the fire")
+        here = game.WORLD.of("Ann")
+        self.assertEqual((sorted(here["things"]), logs(here), fire(here)), (["fire pit", "log pile"], 1, "cold"))
+        self.assertIn("put out the fire", game.book("Ann")["pages"][0]["line"])
+        self.assertNotIn("put out the fire", game.forest("Ann")["asks"])
+
+    def test_a_spell_can_put_out_the_fire_after_review(self):
+        ann = self.at("Ann")
+        ann.say("clear the brush, then build a fire pit")
+        ann.invent("close the day")
+        review = ann.teach("put out the fire, then hang a lantern")
+        self.assertTrue(ann.confirm(review["proposal"], try_now=False)["learned"])
+        preview = game.Dialogue("Bo", agent=True).respond("preview", {"text": "close the day"})
+        self.assertEqual(preview["steps"], [{"tool": "douse", "thing": "fire"}, {"tool": "build", "thing": "lantern"}])
+        self.assertIsNone(game.last("Bo"))
+        self.assertIn("means put out the fire, then hang a lantern", ann.preview("close the day")["reply"])
+        self.assertEqual(fire(game.WORLD.of("Ann")), "blazing")
+        ann.say("close the day")
+        self.assertTrue(game.last("Ann")["used"])
+        here = game.WORLD.of("Ann")
+        self.assertEqual((fire(here), "lantern" in here["things"]), ("cold", True))
+
     def test_feed_then_clear_reports_the_final_hearth(self):
         for item in ("fire pit", "log pile"):
             with self.subTest(item=item):

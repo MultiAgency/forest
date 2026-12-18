@@ -120,6 +120,14 @@ Want to add a lantern? There are two ways to teach the same look.
 Both choices keep the original available. The new phrase is shared too.
 The same pattern works with useful routines such as “gather wood, then add a log”.
 
+## Tend the fire and the wild growth
+
+“Gather the brush” turns dry brush, low branches or hay into one log for the
+woodpile. A full pile stays full. “Put out the fire” lets the fire go cold and
+keeps the pit, the wood and everything else. Ask again to relight it. Both work
+inside spells. Try “close the day means put out the fire, then hang a lantern”.
+If the fire is already out or the brush is gone, those steps leave the clearing as it is.
+
 ## Listen to the lichen spirit
 
 Tap the floating lichen spirit to hear what it sees. Listening spends nothing.

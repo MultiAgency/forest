@@ -236,7 +236,8 @@ def read(text, ref, mine, *, everyday=False, teaching=False, grammar=None):
 
     def dry(step, place=mine["name"]):
         thing = step["args"]["thing"]
-        allowed = {"feed": ("log",), "tint": LICHEN, "build": BUILDABLE, "clear": KNOWN}
+        allowed = {"feed": ("log",), "tint": LICHEN, "build": BUILDABLE, "clear": KNOWN,
+                   "douse": ("fire",), "forage": tuple(WILD)}
         return step["args"]["place"] == place and thing in allowed.get(step["tool"], ())
     request = whole(text, mine)
     got = grammar.read(request, ref, dry)
@@ -517,12 +518,17 @@ def _actions(mine, over, turns):
         if stock < PILE and HOW["log pile"] not in ideas:
             ideas.append(HOW["log pile"])
         ideas.extend(f"clear the {item}" for item in WILD if item in mine["things"])
+        ideas.extend(f"gather the {item}" for item in WILD if item in mine["things"])
+        if stage in ("blazing", "burning", "embers"):
+            ideas.append("put out the fire")
     asks = list(dict.fromkeys([*care, *ideas]))
     if mine and not over:
         # Teaching can include steps that are already complete or not yet possible here.
         ideas.extend(how for how in HOW.values() if how not in ideas)
         ideas.extend(f"clear the {item}" for item in WILD if item not in mine["things"])
+        ideas.extend(f"gather the {item}" for item in WILD if item not in mine["things"])
         if "add a log" not in ideas: ideas.append("add a log")
+        if "put out the fire" not in ideas: ideas.append("put out the fire")
         ideas.append(f'wear {mine.get("lichen", "green")}')
     return {"phrases": local, "ideas": ideas, "asks": asks}
 
@@ -541,7 +547,7 @@ def _recent_clauses(mine, turns):
         if turn.get("retired") or turn["status"] != "merged" or turn.get("outcome") != "changed":
             break
         steps = turn["steps"]
-        if not steps or any("sign" in s or s["tool"] not in ("build", "clear", "tint", "feed") for s in steps):
+        if not steps or any("sign" in s or s["tool"] not in ("build", "clear", "tint", "feed", "douse", "forage") for s in steps):
             break
         if "performed" in turn:
             if not turn["performed"] or not all(turn["performed"]): break

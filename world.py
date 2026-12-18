@@ -58,6 +58,7 @@ def unsettled(n):
 
 PILE = 3
 BLAZING_SECONDS = 120
+COLD_SECONDS = 1020  # an untended fire goes cold this long after it was last fed
 FIRE_TEXT = {"blazing": "Flames leap above the logs.", "burning": "The fire burns steadily.",
              "embers": "Only glowing embers remain.", "cold": "The ashes are cold."}
 
@@ -68,7 +69,7 @@ def fire(clearing, now=None):
     age = (time.time() if now is None else now) - clearing.get("fed", clearing.get("since", 0))
     if age < BLAZING_SECONDS: return "blazing"
     if age < 420: return "burning"
-    if age < 1020: return "embers"
+    if age < COLD_SECONDS: return "embers"
     return "cold"
 
 
@@ -104,8 +105,11 @@ class Change:
         self.lichen = color if color != old_color else None
         self.logs = logs(after) - logs(before)
         self.fed = after.get("tended", 0) > before.get("tended", 0)
-        self.rekindled = ("fire pit" in old and "fire pit" in new and not self.fed
-                          and "fed" in after and after["fed"] != before.get("fed"))
+        # Fire times only move forward when a fire is lit and backward when it is put out.
+        kept = "fire pit" in old and "fire pit" in new and not self.fed and "fed" in after
+        prior = before.get("fed", before.get("since"))
+        self.rekindled = kept and after["fed"] != before.get("fed") and (prior is None or after["fed"] > prior)
+        self.doused = kept and prior is not None and after["fed"] < prior
 
     @classmethod
     def recorded(cls, issue):
@@ -113,7 +117,7 @@ class Change:
                    dict(issue.get("hearth_after", {}), things=issue.get("after", [])))
 
     def __bool__(self):
-        return any((self.removed, self.added, self.delivery, self.sign_changed, self.sky, self.lichen, self.logs, self.fed, self.rekindled))
+        return any((self.removed, self.added, self.delivery, self.sign_changed, self.sky, self.lichen, self.logs, self.fed, self.rekindled, self.doused))
 
 
 class CannotTend(Exception):
@@ -152,6 +156,22 @@ def tend(clearing, step, now):
         if item not in LICHEN: raise ValueError("Unknown lichen color")
         if item == "green": clearing.pop("lichen", None)
         else: clearing["lichen"] = item
+        return True
+    if tool == "douse":
+        if item != "fire": raise CannotTend("I can only put out a fire.")
+        # A cold or missing fire is already out. The pit, wood and belongings stay.
+        if lit(clearing, now): clearing["fed"] = now - COLD_SECONDS
+        return True
+    if tool == "forage":
+        if item not in WILD: raise CannotTend("I can only gather wild growth.")
+        # Wild growth becomes one log for the pile, never more than a full pile.
+        if item in things:
+            things.remove(item)
+            if "log pile" not in things:
+                things.append("log pile")
+                clearing["logs"] = 1
+            else:
+                clearing["logs"] = min(PILE, logs(clearing) + 1)
         return True
     if item in SKY and tool in ("build", "clear"):
         if tool == "build": clearing[item] = True

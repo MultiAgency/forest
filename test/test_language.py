@@ -16,6 +16,18 @@ class Language(unittest.TestCase):
             self.assertIn("Ideas", language.conversation(words))
         self.assertIsNone(language.conversation("bright ideas"))
 
+    def test_putting_out_a_fire_and_gathering_growth_share_one_wording(self):
+        for words in ("put out the fire", "douse the campfire", "put the fire out", "extinguish our fire"):
+            self.assertEqual(language.heard(words), "douse the fire")
+        self.assertEqual(language.heard("put out the fire pit"), "put out the fire pit")
+        for words, item in (("gather the brush", "brush"), ("rake up the dry brush", "brush"),
+                            ("collect hay", "hay"), ("gather some branches", "branches")):
+            self.assertEqual(language.heard(words), f"gather the {item}")
+        self.assertEqual(language.heard("gather wood"), "build a log pile")
+        self.assertEqual(language.whole("gather hay", self.meadow), "gather the hay at the far meadow")
+        steps = [{"tool": "forage", "thing": "brush"}, {"tool": "douse", "thing": "fire"}]
+        self.assertEqual(language.describe(steps), "gather the brush, then put out the fire")
+
     def test_lighting_a_fire_is_a_fallback_for_lesson_steps_only(self):
         for words in ("light a fire", "light the campfire", "please start a small fire", "kindle our fire"):
             clause = language.heard(words)
