@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "teach-revise",
+  "about": "A lesson is reviewed, edited before approval, reviewed again and then shared and tried.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Mosslight",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Mosslight”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Mosslight",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Mosslight",
+        "fern.text": "",
+        "forest.Mosslight.fire": null,
+        "forest.Mosslight.last": null,
+        "forest.Mosslight.logs": 0,
+        "forest.Mosslight.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Mosslight.sequence": null,
+        "forest.Mosslight.sign": null,
+        "forest.Mosslight.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"say", "as":"fern", "text":"dewbell means plant flowers",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"plant flowers","definition":"plant flowers","approved":false},
+        "fern.focus": "text",
+        "fern.job": "Nothing saved yet.",
+        "fern.line": "“dewbell” means plant flowers. Shall I remember it for the whole forest and try it here?",
+        "fern.mode": "confirm",
+        "fern.picks": ["Yes","No thanks"],
+        "fern.send": "Reply",
+        "fern.posts": ["say"]
+      } },
+    { "do":"say", "as":"fern", "text":"edit",
+      "see": {
+        "fern.job": "",
+        "fern.line": "What should I do differently?",
+        "fern.mode": "teach",
+        "fern.picks": ["Ideas","Cancel"],
+        "fern.send": "Review",
+        "fern.text": "plant flowers"
+      } },
+    { "do":"say", "as":"fern", "text":"plant flowers, then sing starlight",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"plant flowers, then sing starlight","definition":null,"approved":false},
+        "fern.line": "I don't follow “sing starlight”. Can you say that part another way?",
+        "fern.text": "plant flowers, then sing starlight",
+        "fern.posts": ["teach"]
+      } },
+    { "do":"say", "as":"fern", "text":"plant flowers, then hang a lantern",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"plant flowers, then hang a lantern","definition":"plant flowers, then hang a lantern","approved":false},
+        "fern.job": "Nothing saved yet.",
+        "fern.line": "“dewbell” means plant flowers, then hang a lantern. Shall I remember it for the whole forest and try it here?",
+        "fern.mode": "confirm",
+        "fern.picks": ["Yes","No thanks"],
+        "fern.send": "Reply",
+        "fern.text": "",
+        "fern.posts": ["teach"]
+      } },
+    { "do":"press", "as":"fern", "button":"Yes",
+      "see": {
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "I learned “dewbell”\nI planted flowers. I added a lantern.",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush, flowers, lantern.",
+        "fern.send": "Ask",
+        "fern.undo": true,
+        "forest.Mosslight.last": {"id":1,"status":"merged","line":"I planted flowers. I added a lantern.","undoable":1},
+        "forest.Mosslight.things": ["brush","flowers","lantern"],
+        "fern.posts": ["confirm"]
+      } },
+    { "do":"say", "as":"fern", "text":"dewbell",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "It's like that already.",
+        "forest.Mosslight.last": {"id":2,"status":"merged","line":"It's like that already.","undoable":1},
+        "fern.posts": ["say"]
+      } }
+  ]
+}

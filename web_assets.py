@@ -2,8 +2,8 @@
 import re
 
 
-# The game uses flat, relative ES modules, including a lazy import of the PixiJS stage.
-LOCAL_MODULE = re.compile(r"""\b(?:from\s+|import\s*\(?\s*)["']\./([\w.-]+\.mjs)["']""")
+# The build writes flat, relative ES modules, including a lazy import of the PixiJS stage.
+LOCAL_MODULE = re.compile(r"""\b(?:from\s*|import\s*\(?\s*)["']\./([\w.-]+\.mjs)["']""")
 
 
 def routes(web):

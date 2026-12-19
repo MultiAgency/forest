@@ -93,11 +93,11 @@ For example, “first glow” can clear the brush and build a fire pit. The same
 ## Discovery study
 
 The earlier comparison below used two retired interfaces. Both gave access to a
-forest-wide list. The current [browser test](../test/discovery.mjs) checks that a new
+forest-wide list. The current [browser test](../test/discovery.ts) checks that a new
 visitor at Moss finds no Fern spells in the local Chronicle, can find Fern by
 name, preview a witnessed change and cast the spell at Moss.
 
-Run `node test/discovery-study.mjs` with Playwright and a local game image for a
+Run `node test/discovery-study.ts` with Playwright and a local game image for a
 scripted check of direct borrowing and weaving after a named lookup.
 
 ### Historical paired browser result
@@ -139,7 +139,7 @@ We scripted two Chromium runs per build in fresh forests. **Share** taught the n
 
 We simulated a failed use to invite a repair, then taught and confirmed “wear copper” at Fern. Fresh previews and casts agreed in all four runs. Silver dusk left the clear sky alone. The Chronicle kept its earlier silver use and recorded the later copper use. Of two more reviews held open across the correction, only the woven one needed fresh approval.
 
-At 375 × 812 and 1440 × 900, the extra sentence took one more line. Both reviews fit without scrolling, as did a separate plain review with a 57-character name. **Share**, **No thanks** and the reply field stayed visible. Typing “Edit” recovered the definition. Reload restored the draft for fresh review. The [hesitation checks](../test/hesitation.mjs) also passed with forest-loss warnings first. See the [replay steps](../.agents/skills/spark-forest/references/playtest.md#two-ways-to-keep-a-look).
+At 375 × 812 and 1440 × 900, the extra sentence took one more line. Both reviews fit without scrolling, as did a separate plain review with a 57-character name. **Share**, **No thanks** and the reply field stayed visible. Typing “Edit” recovered the definition. Reload restored the draft for fresh review. The [hesitation checks](../test/hesitation.ts) also passed with forest-loss warnings first. See the [replay steps](../.agents/skills/spark-forest/references/playtest.md#two-ways-to-keep-a-look).
 
 **Inferred.** Someone seeing only the plain review may have to guess what the silence means. Naming what stays the same could help them distinguish a correction to “moonlichen” from a correction to Still evening itself.
 
@@ -164,7 +164,7 @@ A useful follow-up is to compare the same goal using the revised phrase and plai
 
 - **Teaching and use.** [Spark](../spark.py) manages the active grammar. For a new definition, “yes, try it” requests a first use that [the game](../game.py) marks with `confirmation`. “Yes” shares the lesson without a cast. Naming a demonstration never repeats it. Distinguish a refusal for missing wood, a completed change later undone and a direct cast that ended a forest. An ending counts toward `uses_world` and leaves the linguistic standing unchanged.
 - **Exposure and choice.** Current routes include `input`, `book`, `echo`, `map` and `api`. Older records can include `suggestion` or `spirit`. The client reports the route. Editing a preview can produce `input`. A hidden button can still be clicked by a script. Record the first screen, any assistance and the player's actual choice separately. See the [return comparison](roadmap.md#the-next-decision).
-- **Place and possibility.** On the [map](../web/map.mjs), `memory` selects one eligible use at the same clearing, including uses before a rename. It can favor a visible trace over a newer turn. A preview checks the current reading at home. A match or a missing entry tells only part of the place’s history.
+- **Place and possibility.** On the [map](../web/src/map.ts), `memory` selects one eligible use at the same clearing, including uses before a rename. It can favor a visible trace over a newer turn. A preview checks the current reading at home. A match or a missing entry tells only part of the place’s history.
 - **Meaning and credit.** The lesson record holds an expression identifier, revision, predecessor, chapter and place of teaching. Turns retain the outer and nested revisions known at the time. The [world](../world.py) keeps a stable reference through renames. Agent labels are self-reported. The game has no persistent player identity. Leave historical gaps and unobserved feedback unknown.
 - **History and memory.** [The Chronicle](../chronicle.py) supplies eligible changed turns to Memory Kernel’s `StoreMemory`. The book traces up to six dated uses to their places and source turns. Its count of distinct clearings covers all eligible uses. Use the full record to study frequency. A nested use establishes participation. It cannot by itself assign the whole result to one phrase. Respect chapter boundaries and compare against [recorded changes](../world.py) before describing a revision's effect.
 

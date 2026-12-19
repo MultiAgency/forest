@@ -4,7 +4,7 @@ Use generated fixtures and a temporary world root. Never interrupt a real save t
 
 | Boundary | Compare before and after |
 | --- | --- |
-| Reload this tab, then open another browser | Compare [tab state](../../../../web/session.mjs) and [conversation](../../../../web/conversation.mjs). Restored wording needs a valid review. A second visitor may share the place without inheriting the draft or approval. |
+| Reload this tab, then open another browser | Compare [tab state](../../../../web/src/session.ts) and [conversation](../../../../web/src/conversation.ts). Restored wording needs a valid review. A second visitor may share the place without inheriting the draft or approval. |
 | Reopen the world | Compare clearing fields, supplies at a fixed time, issue IDs and statuses, confirmed words and revisions. Reopen again to catch duplicate effects. |
 | Correct a lesson elsewhere | Run “One phrase, two clearings” in the [playtest guide](playtest.md). Check a dependent phrase on its next use, an independent definition and each clearing’s unrelated belongings. Preserve the earlier witnessed use. |
 | Undo or return after regrowth | Compare the targeted turn, later changes, place reference and chapter. Inspect the issue status and the [Chronicle](../../../../chronicle.py) separately. A reused title cannot establish personal credit. |

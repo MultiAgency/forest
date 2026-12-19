@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "private-wish",
+  "about": "A wish sent during a lesson reaches the private inbox once, even when its first reply is lost. The draft, the clearing and the other visitor never show it.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Mosslight",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Mosslight”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Mosslight",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Mosslight",
+        "fern.text": "",
+        "forest.Mosslight.fire": null,
+        "forest.Mosslight.last": null,
+        "forest.Mosslight.logs": 0,
+        "forest.Mosslight.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Mosslight.sequence": null,
+        "forest.Mosslight.sign": null,
+        "forest.Mosslight.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"open", "as":"moss",
+      "see": {
+        "moss.busy": false,
+        "moss.dialog": null,
+        "moss.draft": null,
+        "moss.focus": "body",
+        "moss.ideas": null,
+        "moss.job": "",
+        "moss.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "moss.map": "",
+        "moss.mode": "enter",
+        "moss.news": "",
+        "moss.picks": [],
+        "moss.reconnecting": false,
+        "moss.scene": "A forest clearing with a floating lichen spirit.",
+        "moss.send": "Enter",
+        "moss.sign": "",
+        "moss.sky": [],
+        "moss.text": "",
+        "moss.threads": "",
+        "moss.undo": false
+      } },
+    { "do":"say", "as":"moss", "text":"Mosslight",
+      "see": {
+        "moss.job": "The pine clearing",
+        "moss.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "moss.mode": "say",
+        "moss.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "moss.send": "Ask",
+        "moss.sign": "Mosslight",
+        "moss.posts": ["enter"]
+      } },
+    { "do":"say", "as":"fern", "text":"moonlichen",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"","definition":null,"approved":false},
+        "fern.focus": "text",
+        "fern.job": "",
+        "fern.line": "“moonlichen” is new to me.\nWhat does it mean?",
+        "fern.mode": "teach",
+        "fern.picks": ["Ideas","Cancel"],
+        "fern.send": "Review",
+        "fern.posts": ["say"]
+      } },
+    { "do":"type", "as":"fern", "text":"bring in the mist",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"bring in the mist","definition":null,"approved":false},
+        "fern.text": "bring in the mist"
+      } },
+    { "do":"press", "as":"fern", "button":"Wish",
+      "see": {
+        "fern.dialog": {"id":"wish","text":""},
+        "fern.focus": "wishNote"
+      } },
+    { "do":"type", "as":"fern", "text":"I wish the kettle sang louder.", "field":"Where did you get stuck?",
+      "see": {} },
+    { "do":"hold", "as":"fern", "path":"feedback", "at":"reply",
+      "see": {} },
+    { "do":"press", "as":"fern", "button":"Send",
+      "see": {
+        "fern.dialog": {"id":"wish","text":"Sending…"},
+        "fern.focus": "body",
+        "fern.posts": ["feedback"]
+      } },
+    { "do":"lose", "as":"fern", "path":"feedback",
+      "see": {
+        "fern.dialog": {"id":"wish","text":"We couldn’t confirm delivery. Try sending again."}
+      } },
+    { "do":"press", "as":"fern", "button":"Send",
+      "see": {
+        "fern.dialog": {"id":"wish","text":"Thank you. Your wish reached the forest team."},
+        "fern.posts": ["feedback"]
+      } },
+    { "do":"inbox",
+      "see": {
+        "inbox": [[1,"I wish the kettle sang louder."]]
+      } },
+    { "do":"press", "as":"fern", "button":"Close wish",
+      "see": {
+        "fern.dialog": null,
+        "fern.focus": "makeWish"
+      } },
+    { "do":"press", "as":"moss", "button":"Living Chronicle",
+      "see": {
+        "moss.dialog": {"id":"book","text":"Mosslight\n\nWe have timber. Bring flowers from a meadow this season to mark the path.\n\nTend this clearing\n\nChanges to this clearing will appear here."},
+        "moss.focus": "shut",
+        "moss.posts": ["book"]
+      } }
+  ]
+}

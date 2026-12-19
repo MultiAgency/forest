@@ -14,8 +14,22 @@ from kernel_runtime import KERNEL_VERSION
 ROOT = Path(__file__).parent
 WEB = ROOT / "web"
 ASSETS = routes(WEB)
-# Compress the pinned renderer once, outside the single-threaded request loop.
-PIXI = gzip.compress((WEB / "pixi.min.mjs").read_bytes(), compresslevel=6)
+# Compress each module once per build, outside the single-threaded request loop.
+# A rebuilt file is compressed again. The list of files is read once, so a build
+# that renames a shared chunk needs a restart: ./run.sh builds and restarts.
+COMPRESSED = {}
+
+
+def module(name):
+    path = WEB / name
+    stamp = path.stat().st_mtime_ns
+    if COMPRESSED.get(name, (None,))[0] != stamp:
+        COMPRESSED[name] = stamp, gzip.compress(path.read_bytes(), compresslevel=6)
+    return COMPRESSED[name][1]
+
+
+for _name, _kind in ASSETS.values():
+    if _kind == "text/javascript": module(_name)
 STATE = ROOT / "state" / "local"
 STUDY = os.getenv("SPARK_STUDY") == "1"
 if STUDY:
@@ -90,8 +104,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200 if ok else 503, {"ready": ok, "memory_kernel": KERNEL_VERSION, "study": STUDY})
         if url.path in ASSETS:
             filename, mime = ASSETS[url.path]
-            if filename == "pixi.min.mjs" and "gzip" in self.headers.get("Accept-Encoding", "").replace(",", " ").split():
-                return self.reply(200, PIXI, mime + "; charset=utf-8", compressed=True)
+            if mime == "text/javascript" and "gzip" in self.headers.get("Accept-Encoding", "").replace(",", " ").split():
+                return self.reply(200, module(filename), mime + "; charset=utf-8", compressed=True)
             return self.reply(200, (WEB / filename).read_bytes(), mime + "; charset=utf-8")
         if not self.check_visibility(): return
         query = parse_qs(url.query)

@@ -19,16 +19,19 @@
 !web/
 web/*
 !web/index.html
-!web/*.mjs
+!web/src/
 !web/game.css
 !web/play.md
+!package.json
+!package-lock.json
+!tsconfig.json
 !railway.toml
 
 !scripts/
 scripts/*
 !scripts/prepare_pixi.py
 !scripts/check_startup.py
-web/pixi.min.mjs
+!scripts/build.ts
 
 !test/
 test/*

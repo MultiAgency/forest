@@ -19,9 +19,18 @@ jobs:
           node-version: '>=26.15.1 <27'
       - name: Keep Docker and Railway packaging rules in sync
         run: diff -u .dockerignore .railwayignore
-      - run: node --test test/*.test.mjs
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Generate conversations and check their promises
+        run: npm run test:property
       - run: python -m compileall -q ./*.py
       - run: python test.py
+      - name: Generate forests and check the save's promises
+        run: |
+          pip install -r requirements-dev.txt
+          python -B test/invariants.py
       - name: Check residents and offline study protocols
         run: |
           python -B -m unittest research.common.test_population research.five.test_agents research.live.test_residents research.nine.test_study research.ten.test_study research.eleven.test_study research.twelve.test_run research.fourteen.test_run research.fifteen.test_run
@@ -33,7 +42,8 @@ jobs:
       - run: python .agents/skills/spark-forest/scripts/check_hearth.py
   production-image:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Measured at 18 minutes on an emulated machine with a warm kernel stage, before the browsers install.
+    timeout-minutes: 40
     env:
       SPARK_TEST_IMAGE: spark-forest:2.4.0
     steps:
@@ -63,45 +73,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '>=26.15.1 <27'
-      - name: Install browser checks
+      - name: Install browser checks and build the page
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
-          ./node_modules/.bin/playwright install --with-deps --only-shell chromium
-      - name: Check startup, discovery, confirmation and recovery
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          npm run build
+          docker create --name pixi "$SPARK_TEST_IMAGE"
+          docker cp pixi:/forest/web/pixi.min.mjs web/pixi.min.mjs
+          docker rm pixi
+      - name: Generate lessons with the pinned kernel
         run: |
-          docker run -d --name smoke --tmpfs /forest/state -e PORT=9134 -p 127.0.0.1:9134:9134 "$SPARK_TEST_IMAGE"
-          trap 'docker logs smoke; docker rm -f smoke' EXIT
-          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9134/healthz -o /dev/null
-          docker cp smoke:/forest/web/pixi.min.mjs web/pixi.min.mjs
-          python3 -B scripts/check_startup.py http://127.0.0.1:9134 --mode regular
-          node test/discovery.mjs http://127.0.0.1:9134 "$RUNNER_TEMP/discovery"
-      - name: Check lesson previews and private wishes in a fresh forest
-        run: |
-          docker run -d --name lessons --tmpfs /forest/state -p 127.0.0.1:9136:8787 "$SPARK_TEST_IMAGE"
-          trap 'docker logs lessons; docker rm -f lessons' EXIT
-          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9136/healthz -o /dev/null
-          node test/lesson-preview.mjs http://127.0.0.1:9136
-          node test/wishes.mjs http://127.0.0.1:9136
-      - name: Verify the packaged field study with a disposable save
-        run: |
-          docker run -d --name field --tmpfs /forest/state -e SPARK_STUDY=1 -p 127.0.0.1:9135:8787 "$SPARK_TEST_IMAGE"
-          trap 'docker logs field; docker rm -f field' EXIT
-          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 10 http://127.0.0.1:9135/healthz -o /dev/null
-          python3 -B scripts/check_startup.py http://127.0.0.1:9135 --mode study
-      - name: Compare the painted clearing and SVG fallback
-        run: |
-          python3 -Bu test/visual/preview.py &
-          study=$!
-          trap 'kill "$study"' EXIT
-          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8797/study -o /dev/null
-          node test/visual/check.mjs
-      - name: Check return, tending and discovery by name in disposable forests
-        run: |
-          node .agents/skills/spark-forest/scripts/check_return.mjs
-          node test/discovery-study.mjs
-      - name: Check spell endings, ember crackles and sound preferences
-        run: node test/sound.mjs
-      - name: Check forest-loss warnings during lesson review and spell preview
-        run: node test/hesitation.mjs
-      - name: Keep a blocked spell trial from undoing an earlier change
-        run: node test/blocked-trial.mjs
+          pip install --target "$RUNNER_TEMP/site" --only-binary=:all: --python-version 3.12 \
+            --platform manylinux2014_x86_64 --platform manylinux_2_28_x86_64 -r requirements-dev.txt
+          docker run --rm --network none -v "$PWD/test:/forest/test:ro" -v "$RUNNER_TEMP/site:/site:ro" \
+            -e PYTHONPATH=/site --tmpfs /tmp "$SPARK_TEST_IMAGE" python -B -W ignore test/invariants.py --kernel
+      - name: Replay the recorded scenarios against the baseline
+        run: npm run test:replay
+      - name: Walk every browser journey in disposable forests
+        run: npm run test:browser
+      - name: Check accessibility on phone and desktop
+        run: npm run test:a11y

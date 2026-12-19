@@ -3,6 +3,14 @@ WORKDIR /forest
 COPY scripts/prepare_pixi.py scripts/
 RUN python scripts/prepare_pixi.py
 
+FROM node:26.15.1-slim AS web
+WORKDIR /forest
+COPY package.json package-lock.json tsconfig.json ./
+RUN npm ci --ignore-scripts
+COPY scripts/build.ts scripts/
+COPY web/src web/src
+RUN node scripts/build.ts
+
 FROM python:3.12-slim AS kernel
 RUN apt-get update && apt-get install -y --no-install-recommends git make ca-certificates \
     && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir uv==0.13.17
@@ -31,7 +39,8 @@ RUN python -B test.py --kernel && rm test.py
 
 FROM kernel AS game
 COPY --from=checked /forest/*.py ./
-COPY web/index.html web/play.md web/game.css web/*.mjs ./web/
+COPY web/index.html web/play.md web/game.css ./web/
+COPY --from=web /forest/web/*.mjs ./web/
 COPY --from=artwork /forest/web/pixi.min.mjs ./web/
 EXPOSE 8787
 CMD ["python", "-u", "server.py"]

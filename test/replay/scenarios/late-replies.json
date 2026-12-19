@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "name": "late-replies",
+  "about": "A hint that arrives after the visitor starts typing leaves the typing alone. A slow poll that an action has superseded cannot repaint the clearing.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Mosslight",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Mosslight”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Mosslight",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Mosslight",
+        "fern.text": "",
+        "forest.Mosslight.fire": null,
+        "forest.Mosslight.last": null,
+        "forest.Mosslight.logs": 0,
+        "forest.Mosslight.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Mosslight.sequence": null,
+        "forest.Mosslight.sign": null,
+        "forest.Mosslight.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"hold", "as":"fern", "path":"listen", "at":"reply",
+      "see": {} },
+    { "do":"press", "as":"fern", "button":"Ask the lichen spirit what it sees",
+      "see": {
+        "fern.busy": true,
+        "fern.send": "Ask (disabled)",
+        "fern.posts": ["listen"]
+      } },
+    { "do":"type", "as":"fern", "text":"plant fl",
+      "see": {
+        "fern.busy": false,
+        "fern.focus": "text",
+        "fern.send": "Ask",
+        "fern.text": "plant fl"
+      } },
+    { "do":"release", "as":"fern", "path":"listen",
+      "see": {} },
+    { "do":"type", "as":"fern", "text":"",
+      "see": {
+        "fern.text": ""
+      } },
+    { "do":"hold", "as":"fern", "path":"forest", "at":"reply",
+      "see": {} },
+    { "do":"wait", "ms":2000,
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"plant flowers",
+      "see": {
+        "fern.line": "I planted flowers.",
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush, flowers.",
+        "fern.undo": true,
+        "forest.Mosslight.last": {"id":1,"status":"merged","line":"I planted flowers.","undoable":1},
+        "forest.Mosslight.things": ["brush","flowers"],
+        "fern.posts": ["say"]
+      } },
+    { "do":"release", "as":"fern", "path":"forest",
+      "see": {} },
+    { "do":"hold", "as":"fern", "path":"say", "at":"reply",
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"hang a lantern",
+      "see": {
+        "fern.busy": true,
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush, flowers, lantern.",
+        "fern.send": "Ask (disabled)",
+        "fern.text": "hang a lantern",
+        "forest.Mosslight.last": {"id":2,"status":"merged","line":"I added a lantern.","undoable":2},
+        "forest.Mosslight.sequence": "plant flowers, then hang a lantern",
+        "forest.Mosslight.things": ["brush","flowers","lantern"],
+        "fern.posts": ["say"]
+      } },
+    { "do":"lose", "as":"fern", "path":"say",
+      "see": {
+        "fern.busy": false,
+        "fern.line": "I lost the reply. Check the clearing before trying again.",
+        "fern.send": "Ask",
+        "fern.undo": false
+      } }
+  ]
+}

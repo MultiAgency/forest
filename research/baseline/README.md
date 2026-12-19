@@ -36,7 +36,7 @@ A complete lesson in spirit color, mist, aurora or building qualifies when the c
 
 After the first unprompted session, use a separate task if necessary to check comprehension. Ask the visitor to choose a name and teach the spirit a different color. At review ask “Has anything changed here yet?” and “What would someone arriving here see right now?” After their choice ask “What would the spirit remember tomorrow?” Record predictions before revealing the other visitor’s view. Keep prompted attempts separate from spontaneous invention.
 
-The [two-browser check](../../test/lesson-preview.mjs) verifies what each tab sees, including when another visitor changes the real clearing during review. The visual effect stays in the reviewing tab. Editing and cancelling reveal the latest shared state. Reloading restores the draft for review. “Yes” shares the meaning without casting it. For a new definition, “yes, try it” also submits the reviewed request.
+The [two-browser check](../../test/lesson-preview.ts) verifies what each tab sees, including when another visitor changes the real clearing during review. The visual effect stays in the reviewing tab. Editing and cancelling reveal the latest shared state. Reloading restores the draft for review. “Yes” shares the meaning without casting it. For a new definition, “yes, try it” also submits the reviewed request.
 
 ## Repeat the machine checks
 

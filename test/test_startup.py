@@ -60,7 +60,7 @@ class Startup(unittest.TestCase):
             check_startup.check("http://forest")
 
     def test_an_incomplete_build_cannot_match_itself(self):
-        for source in ('import { draw } from "./absent.mjs"', 'import("./absent.mjs")'):
+        for source in ('import { draw } from "./absent.mjs"', 'import{draw}from"./absent.mjs"', 'import("./absent.mjs")'):
             with self.subTest(source=source):
                 (check_startup.WEB / "app.mjs").write_text(source)
                 self.files["/app.mjs"] = (source, "text/javascript")

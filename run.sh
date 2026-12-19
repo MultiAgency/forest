@@ -16,6 +16,8 @@ case "$mode" in
   *) echo "Usage: $0 [stop|study|preview]" >&2; exit 2 ;;
 esac
 python3 scripts/prepare_pixi.py
+[ -d node_modules ] || npm ci --ignore-scripts
+npm run --silent build
 if [ "$mode" = study ]; then
   exec python3 -Bu test/visual/preview.py
 fi

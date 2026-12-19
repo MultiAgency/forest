@@ -59,9 +59,10 @@ or [retire a spell and erase sensitive text](docs/architecture.md#offline-mainte
 
 ## Run locally
 
-With Docker and Python 3 installed, run `./run.sh` and open http://localhost:8791.
-The first run builds the standalone image, downloads the language data and runs the
-kernel tests. Later runs use that image with the current code mounted read-only
+With Docker, Python 3 and Node 26.15 or later in the 26 line installed, run `./run.sh`
+and open http://localhost:8791. The first run installs the pinned build tools with
+`npm ci --ignore-scripts`, builds the page's modules, then builds the standalone image,
+downloads the language data and runs the kernel tests. Later runs use that image with the current code mounted read-only
 and a writable `state/` directory. Use `./run.sh stop` to stop the local game.
 
 The game and Living Chronicle require **Bonfires Memory Kernel 2.4.0**. The
@@ -93,8 +94,36 @@ Agents use the same public moves as players. See the [local move reference](web/
 - [Play across forks](docs/research.md#forest-exchange-on-github) by giving other forests a
   shared goal. Offer a spell, see where it fails and bring back a variation.
 - [Study records](research/README.md) connect each research question to the protocol and evidence.
-- Run `python3 -B test.py` and `node --test test/*.test.mjs` for the offline game tests.
+- Run `python3 -B test.py` and `npm test` for the offline game tests.
   CI uses Python 3.12 and Node 26.
+
+The browser modules are TypeScript in [web/src](web/src). `./run.sh` and the Dockerfile build
+them. After editing one, run `./run.sh` again: it rebuilds
+the modules and restarts the game, which lists its files once at startup.
+
+| Command | What it checks |
+| --- | --- |
+| `npm ci --ignore-scripts` | Installs the pinned toolchain. Only [Effect](https://effect.website) reaches the page. |
+| `npm run typecheck` | Strict TypeScript over the page, tests and scripts. |
+| `npm run build` | Writes `web/*.mjs` from `web/src`. |
+| `npm test` | Unit, contract, moderation and request tests. |
+| `npm run test:property` | Generated conversations and drawings, with fast-check. |
+| `npm run test:python` | The offline Python suites. |
+| `npm run test:invariants` | Generated forests, with Hypothesis. First `pip install -r requirements-dev.txt`. |
+| `npm run test:replay` | Recorded scenarios against their baseline and the live server against the contract, in disposable forests. |
+| `npm run test:browser` | Every browser journey in Chromium, then one visit in Chromium, Firefox and WebKit. |
+| `npm run test:a11y` | Accessibility on phone and desktop, in Chromium. |
+| `npm run verify` | All of the above, in that order. |
+
+`npm test` and the invariants need `python3` on the path. Replay, the journeys and the
+accessibility check also need:
+
+- Docker and a game image built from this tree: `docker build --platform linux/amd64 -t spark-forest:2.4.0 .`
+  Set `SPARK_TEST_IMAGE` to use another tag. Rebuild it after `npm run build` changes a module.
+- `web/pixi.min.mjs`, from `python3 scripts/prepare_pixi.py`.
+- `npx playwright install chromium firefox webkit`.
+
+[Architecture](docs/architecture.md#verification) explains each layer and how to replay a failure.
 
 ## Planning
 

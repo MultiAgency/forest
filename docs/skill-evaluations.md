@@ -32,4 +32,4 @@ For the last question, run the handoff alone in a fresh copy when authorized. Co
 
 ## Check the guides themselves
 
-Run `node --test test/skill.test.mjs` from the root for local links. Exercise the relevant commands in the guides against a disposable forest. Link checks alone say nothing about routing or judgment.
+Run `node --test test/skill.test.ts` from the root for local links. Exercise the relevant commands in the guides against a disposable forest. Link checks alone say nothing about routing or judgment.

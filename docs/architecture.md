@@ -47,7 +47,7 @@ When a direct cast risks the forest, the caller gets a preview with
 Players and agents get the same review. Only an in-process study replay sets
 `Dialogue.scripted` to cast without it, so recorded runs keep their outcomes.
 The worker checks the fuel again, even for a direct cast that looked safe.
-The [controls](../web/controls.mjs) use `forest_loss` to make the spirit
+The [controls](../web/src/controls.ts) use `forest_loss` to make the spirit
 hesitate while leaving the choice open.
 
 `Question.review` puts the warning before any notice and the lesson prompt.
@@ -158,25 +158,30 @@ The dialogue runtime remains separate. No external graph service or additional s
 
 ## Following a conversation
 
-The browser loads [app.mjs](../web/app.mjs) directly. Docker and [run.sh](../run.sh) prepare
+The browser modules are strict TypeScript in [web/src](../web/src). [The build](../scripts/build.ts)
+writes each one to `web/` under the same name, so the page still loads `/app.mjs` and its
+siblings as native modules. Docker and [run.sh](../run.sh) run the build and prepare
 the pinned PixiJS module. For a manual Python launch or the standalone return fixture, run
-`python3 scripts/prepare_pixi.py` first. The generated module stays out of Git.
+`npm ci --ignore-scripts`, `npm run build` and `python3 scripts/prepare_pixi.py` first.
+The generated modules stay out of Git.
 The [HTML](../web/index.html) holds the page structure and [game.css](../web/game.css) handles layout.
 
-- [Conversation](../web/conversation.mjs) owns the current prompt, typed text, suspended draft and outstanding turn.
+- [Conversation](../web/src/conversation.ts) owns the current prompt, typed text, suspended draft and outstanding turn.
   A preview carries a reading. A review carries a proposal. “Yes” agrees to the spirit’s
   question, which says what yes does: a new lesson is remembered for the whole forest and
   tried here, unless trying would end the forest. Then only “yes, try it” tries it, and
   “just remember it” skips a safe trial. Naming recent steps saves them without repeating them.
-- [Dialogue](../web/dialogue.mjs) connects the model to [controls](../web/controls.mjs) and the
-  [session](../web/session.mjs). The [map](../web/map.mjs), [book](../web/book.mjs) and [news](../web/news.mjs)
+- [Dialogue](../web/src/dialogue.ts) connects the model to [controls](../web/src/controls.ts) and the
+  [session](../web/src/session.ts). The session asks through [the keeper](../web/src/keeper.ts),
+  which gives every request a time limit, sends it once and checks the answer against
+  [the contract](../web/src/contract.ts) before the page uses it. The [map](../web/src/map.ts), [book](../web/src/book.ts) and [news](../web/src/news.ts)
   all use the same preview path. A late reply from a superseded request is ignored.
   With `?review=visual`, `Question.demonstration` supplies a private preview
   only for a standalone lesson made entirely of lichen, sky and building actions.
   The browser pictures it only if it can draw every built thing, as the spirit's
   daydream: imagined things and sky half there, the new color on its threads alone.
-- [The clearing](../web/clearing.mjs) coordinates the drawing, [effects](../web/effects.mjs)
-  and [sound](../web/sound.mjs). Rendering never submits a turn.
+- [The clearing](../web/src/clearing.ts) coordinates the drawing, [effects](../web/src/effects.ts)
+  and [sound](../web/src/sound.ts). Rendering never submits a turn.
 
 Editing a lesson saves its words in this tab. Redrawing the controls leaves the draft
 alone. Reloading can restore the words, but approval requires a fresh review.
@@ -191,16 +196,16 @@ turn and the clearing’s current state before restoring a change. See [the move
 
 ## Drawing a clearing
 
-The [clearing model](../web/clearing-model.mjs) describes the visible place. The server decides
+The [clearing model](../web/src/clearing-model.ts) describes the visible place. The server decides
 which fires are lit, which clearing matches a name and how much wood remains. The client uses the
 stable internal place name to seed the landscape and lichen. Renaming the sign preserves both.
 
-The [PixiJS stage](../web/grove.mjs) draws [procedural textures](../web/procedural.mjs) and animates
-[the spirit and hearth](../web/watercolor.mjs). It tracks changes in device pixel ratio
+The [PixiJS stage](../web/src/grove.ts) draws [procedural textures](../web/src/procedural.ts) and animates
+[the spirit and hearth](../web/src/watercolor.ts). It tracks changes in device pixel ratio
 even at a fixed CSS size, capping the drawing resolution at 2×.
 A shared lesson can grow a filament without interrupting a trip to the woodpile.
 The threads intertwine when the latest turn used a woven phrase and changed the clearing.
-The [SVG drawing](../web/art.mjs) appears while PixiJS loads and takes over if WebGL fails.
+The [SVG drawing](../web/src/art.ts) appears while PixiJS loads and takes over if WebGL fails.
 Both renderers share the same model, spirit shape, touch positions and tending path.
 The map, weather overlay and Chronicle illustrations remain vector art.
 
@@ -261,7 +266,7 @@ the greeting describes the change without naming the spell. Asking “What
 words did they use?” reveals the phrase with the same sprig.
 
 The spirit usually favors a still-lit hearth. On return, the
-[session](../web/session.mjs) sends the previous visit’s turn ID as `after`.
+[session](../web/src/session.ts) sends the previous visit’s turn ID as `after`.
 A newer cast with a surviving trace takes priority if its recorded
 dependencies include a spell taught here by the previous visit. The greeting
 then uses `arrival_memory.woven` to name both spells. “What changed?” uses
@@ -278,13 +283,70 @@ Players supply spell names.
 and [wish delivery](../test/test_feedback.py).
 [Kernel cases](../test/kernel.py) exercise real lessons and memory across turns.
 
-Run `python3 -B test.py` and `node --test test/*.test.mjs` for the offline game tests.
+Run `python3 -B test.py` and `npm test` for the offline game tests.
 The Docker build mounts the tests temporarily and runs `python -B test.py --kernel`. Each kernel case starts with a fresh
 forest and grammar while reusing the engine process.
 
+Python decides what happens. The browser's types come from one
+[contract](../web/src/contract.ts), written with Effect Schema, that names every reply the
+server sends, refusals included. A reply the contract does not know is refused at the
+boundary, and the page treats it as a lost reply. The console then names the fields that did
+not fit, never their values.
+
+The [corpus](../test/contracts/corpus.json) keeps one example of every differently shaped
+reply the real server gave in disposable forests, with its status. Three checks use it:
+
+- The [contract test](../test/contract.test.ts) decodes each one offline.
+- The [moderation test](../test/moderation.test.ts) passes each one through
+  [the real projection](../test/contracts/moderate.py), one withdrawn wording at a time, and
+  decodes every result. Withdrawn wording arrives as `null` or `[withdrawn]`. The page reads
+  both, and never offers a withdrawn question, reading or spell for an answer.
+- Replay decodes every live reply against the contract, then compares the shapes it heard
+  with the corpus. A shape the corpus lacks fails the run, and so does one the server no
+  longer gives. Only `node test/replay/replay.ts --corpus` rewrites the corpus, and only
+  after every scenario passes. Read the diff before keeping it.
+
+- **Replay.** Each [scenario](../test/replay/scenarios/) lists a visit's steps and what was
+  seen after each one: the spirit's words, the controls, the requests sent and the clearing.
+  [The replayer](../test/replay/replay.ts) plays the steps in a disposable forest with the
+  server's clock and the browser's clock held, then names the first step that differs.
+  Steps can hold, lose or fail a reply, drop the connection, hide a tab, stall the worker,
+  crash or jam a save, break a move, withdraw and restore wording, age a save file, send a
+  request the page never would and restart the server.
+  `node test/replay/replay.ts --capture <name>` records a new baseline for the scenarios it
+  names, and writes none of them if any fails. Read the diff before keeping it. `--jobs=N` sets how many play at once. An
+  unknown name or option ends the run before anything is played or written.
+- **Generated conversations.** [The property test](../test/property/conversation.test.ts)
+  has fast-check write sequences of typing, lessons, approvals, edits, reloads and news from
+  the clearing, and delivers replies in any order. A small model of what a visitor was
+  promised judges each step. [Drawing](../test/property/rendering.test.ts) is checked
+  against frozen data. A failure prints the shortest sequence that still fails, with a
+  `seed`, a `path` and, for conversations, a `replayPath`. Give all three back to run that
+  sequence again:
+
+  ```sh
+  SEED=2098410325 SHRINK=483:4:13:1:15:13:14:14:14:16 STEPS=AAGBCBDCCAPDAHAABBPAEACAFAHD3:VVVVV \
+    node --test --test-name-pattern='breaks a promise' test/property/conversation.test.ts
+  ```
+
+  A drawing failure needs `SEED` and `SHRINK` alone, with the failing test's name as the
+  pattern. `RUNS=20000 npm run test:property` searches longer.
+- **Generated forests.** [The state machine](../test/invariants.py) has Hypothesis join,
+  rename, build, tend, race two visitors, undo, interrupt a save at three points and reopen.
+  It needs `pip install -r requirements-dev.txt`. Hypothesis keeps failing examples in
+  `.hypothesis/`, outside Git, and prints the steps to repeat one.
+  [Lessons](../test/invariants_kernel.py) run with `--kernel` in the game image.
+- **Browsers.** [One runner](../test/journeys.ts) walks every journey against the
+  production image in Chromium. The last journey repeats
+  [one visit in Chromium, Firefox and WebKit](../test/browsers.ts). A journey passes only
+  when its process exits with code 0.
+  [The accessibility check](../test/accessibility.ts) applies axe to each main state on a
+  phone and a desktop, then checks the keyboard, focus, dialogs, announcements, reduced
+  motion and the sound preference.
+
 [CI](../.github/workflows/tests.yml) checks the [offline studies](../research/README.md),
-saved reports, both server modes, the hearth, [visual comparison](../test/visual/check.mjs)
-and Chromium journeys. The [playtest guide](../.agents/skills/spark-forest/references/playtest.md)
+saved reports, both server modes, the hearth, [visual comparison](../test/visual/check.ts),
+the replay baseline, generated tests and browser journeys. The [playtest guide](../.agents/skills/spark-forest/references/playtest.md)
 explains how to repeat the journeys in disposable forests.
 
 ## Hosting
@@ -404,7 +466,7 @@ copies are changed and no disk-level wipe is performed.
 
 ### Player feedback
 
-[Wish](../web/wish.mjs) works even before anyone enters a clearing. The local
+[Wish](../web/src/wish.ts) works even before anyone enters a clearing. The local
 hour picks the animation on the device. The browser sends only the note and a
 random receipt to `POST /api/feedback`. Retrying an unchanged note in the same
 page reuses the receipt. Editing the note starts a new submission.
@@ -412,7 +474,7 @@ page reuses the receipt. Editing the note starts a new submission.
 The [inbox](../feedback.py) lives in `state/feedback/wishes.sqlite3` on the
 server volume. Only operators with filesystem access can review it. There is
 no public read route. The game keeps wishes out of turns, lessons, the Memory
-Kernel and study observations. The [browser check](../test/wishes.mjs) exercises
+Kernel and study observations. The [browser check](../test/wishes.ts) exercises
 a lost reply while a lesson is open. The server suppresses access logs. Hosting
 providers may keep their own logs and backups.
 

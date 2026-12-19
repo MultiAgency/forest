@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "name": "refusals",
+  "about": "What the keeper says when it will not or cannot answer: an unknown path, a body it cannot read, a mark that opens nothing, a wish sent the wrong way, a move that fails inside it, and a save that jams. The page shows the keeper's own words, sends nothing twice, and recovers after a restart.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Fern",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Fern”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Fern",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Fern. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Fern",
+        "fern.text": "",
+        "forest.Fern.fire": null,
+        "forest.Fern.last": null,
+        "forest.Fern.logs": 0,
+        "forest.Fern.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Fern.sequence": null,
+        "forest.Fern.sign": null,
+        "forest.Fern.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"send", "path":"/api/nowhere",
+      "see": {
+        "sent.status": 404,
+        "sent.reply": {"reply":"Open a clearing by name."}
+      } },
+    { "do":"send", "method":"GET", "path":"/api/nowhere",
+      "see": {
+        "sent.status": 404,
+        "sent.reply": {"reply":"not found"}
+      } },
+    { "do":"send", "path":"/api/say", "raw":"not json",
+      "see": {
+        "sent.status": 400,
+        "sent.reply": {"reply":"I didn't catch that."}
+      } },
+    { "do":"send", "path":"/api/say", "raw":"[]",
+      "see": {
+        "sent.status": 400,
+        "sent.reply": {"reply":"I didn't catch that."}
+      } },
+    { "do":"send", "path":"/api/say", "body":{"at":"no-such-mark", "text":"build a bench"},
+      "see": {
+        "sent.status": 200,
+        "sent.reply": {"failed":true,"reply":"Find the clearing again before continuing."}
+      } },
+    { "do":"send", "path":"/api/feedback", "type":"text/plain", "body":{"note":"a synthetic wish"},
+      "see": {
+        "sent.status": 415,
+        "sent.reply": {"received":false}
+      } },
+    { "do":"send", "path":"/api/feedback", "site":"cross-site", "body":{"note":"a synthetic wish"},
+      "see": {
+        "sent.status": 403,
+        "sent.reply": {"received":false}
+      } },
+    { "do":"send", "path":"/api/feedback", "raw":"[]",
+      "see": {
+        "sent.status": 400,
+        "sent.reply": {"received":false}
+      } },
+    { "do":"break",
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"build a bench",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Something went wrong at my end. Try again.",
+        "fern.text": "build a bench",
+        "fern.posts": ["say"]
+      } },
+    { "do":"restart",
+      "see": {} },
+    { "do":"wait", "ms":4000,
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"build a bench",
+      "see": {
+        "fern.line": "I added a bench.",
+        "fern.scene": "Fern. The old pines are still. Dry brush rustles underfoot. Here: brush, bench.",
+        "fern.text": "",
+        "fern.undo": true,
+        "forest.Fern.last": {"id":1,"status":"merged","line":"I added a bench.","undoable":1},
+        "forest.Fern.things": ["brush","bench"],
+        "fern.posts": ["say"]
+      } },
+    { "do":"jam",
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"hang a lantern",
+      "see": {
+        "fern.busy": true,
+        "fern.job": "",
+        "fern.line": "Watch.",
+        "fern.reconnecting": true,
+        "fern.send": "Ask (disabled)",
+        "forest.down": true,
+        "forest.Fern.fire": null,
+        "forest.Fern.last": null,
+        "forest.Fern.logs": null,
+        "forest.Fern.look": null,
+        "forest.Fern.sequence": null,
+        "forest.Fern.sign": null,
+        "forest.Fern.things": null,
+        "forest.fires": null,
+        "forest.over": null,
+        "forest.rings": null,
+        "fern.posts": ["say"]
+      } },
+    { "do":"wait", "ms":4000,
+      "see": {} },
+    { "do":"restart",
+      "see": {
+        "fern.busy": false,
+        "fern.job": "The pine clearing",
+        "fern.line": "I added a lantern.",
+        "fern.reconnecting": false,
+        "fern.scene": "Fern. The old pines are still. Dry brush rustles underfoot. Here: brush, bench, lantern.",
+        "fern.send": "Ask",
+        "forest.Fern.fire": null,
+        "forest.Fern.last": {"id":2,"status":"merged","line":"I added a lantern.","undoable":2},
+        "forest.Fern.logs": 0,
+        "forest.Fern.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Fern.sequence": "build a bench, then hang a lantern",
+        "forest.Fern.sign": null,
+        "forest.Fern.things": ["brush","bench","lantern"],
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0,
+        "forest.down": null
+      } },
+    { "do":"wait", "ms":6000,
+      "see": {} },
+    { "do":"say", "as":"fern", "text":"plant flowers",
+      "see": {
+        "fern.line": "I planted flowers.",
+        "fern.scene": "Fern. The old pines are still. Dry brush rustles underfoot. Here: brush, bench, lantern, flowers.",
+        "forest.Fern.last": {"id":3,"status":"merged","line":"I planted flowers.","undoable":3},
+        "forest.Fern.sequence": "build a bench, then hang a lantern, then plant flowers",
+        "forest.Fern.things": ["brush","bench","lantern","flowers"],
+        "fern.posts": ["say"]
+      } }
+  ]
+}

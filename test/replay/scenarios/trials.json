@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "trials",
+  "about": "A safe trial changes the clearing. A later trial is blocked for want of logs: the lesson is kept, the clearing is untouched and the earlier Undo is gone.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Bluebell Bend",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Bluebell Bend”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Bluebell Bend",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Bluebell Bend. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Bluebell Bend",
+        "fern.text": "",
+        "forest.Bluebell Bend.fire": null,
+        "forest.Bluebell Bend.last": null,
+        "forest.Bluebell Bend.logs": 0,
+        "forest.Bluebell Bend.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Bluebell Bend.sequence": null,
+        "forest.Bluebell Bend.sign": null,
+        "forest.Bluebell Bend.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"say", "as":"fern", "text":"dewbell means plant flowers",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"plant flowers","definition":"plant flowers","approved":false},
+        "fern.focus": "text",
+        "fern.job": "Nothing saved yet.",
+        "fern.line": "“dewbell” means plant flowers. Shall I remember it for the whole forest and try it here?",
+        "fern.mode": "confirm",
+        "fern.picks": ["Yes","No thanks"],
+        "fern.send": "Reply",
+        "fern.posts": ["say"]
+      } },
+    { "do":"press", "as":"fern", "button":"Yes",
+      "see": {
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "I learned “dewbell”\nI planted flowers.",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Bluebell Bend. The old pines are still. Dry brush rustles underfoot. Here: brush, flowers.",
+        "fern.send": "Ask",
+        "fern.undo": true,
+        "forest.Bluebell Bend.last": {"id":1,"status":"merged","line":"I planted flowers.","undoable":1},
+        "forest.Bluebell Bend.things": ["brush","flowers"],
+        "fern.posts": ["confirm"]
+      } },
+    { "do":"say", "as":"fern", "text":"ashfall means clear the brush and build a fire pit and add a log",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"clear the brush and build a fire pit and add a log","definition":"clear the brush and build a fire pit and add a log","approved":false},
+        "fern.focus": "text",
+        "fern.job": "Nothing saved yet.",
+        "fern.line": "“ashfall” means clear the brush, then build a fire pit, then add a log. Shall I remember it for the whole forest and try it here?",
+        "fern.mode": "confirm",
+        "fern.picks": ["Yes","No thanks"],
+        "fern.send": "Reply",
+        "fern.undo": false,
+        "fern.posts": ["say"]
+      } },
+    { "do":"say", "as":"fern", "text":"Yes, try it",
+      "see": {
+        "fern.draft": null,
+        "fern.job": "The pine clearing",
+        "fern.line": "I learned the spell. We're out of logs. I'll need some wood first.",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.send": "Ask",
+        "forest.Bluebell Bend.last": {"id":2,"status":"refused","line":"I learned the spell. We're out of logs. I'll need some wood first.","undoable":1},
+        "fern.posts": ["confirm"]
+      } },
+    { "do":"press", "as":"fern", "button":"Living Chronicle",
+      "see": {
+        "fern.dialog": {"id":"book","text":"Bluebell Bend\n\nWe have timber. Bring flowers from a meadow this season to mark the path.\n\nTend this clearing\n“dewbell”\n\nSomeone planted flowers."},
+        "fern.focus": "shut",
+        "fern.posts": ["book"]
+      } },
+    { "do":"press", "as":"fern", "button":"Spells",
+      "see": {
+        "fern.dialog": {"id":"book","text":"Spells taught or cast here\n“dewbell”\nForest 1 · Bluebell Bend\n\nSomeone spoke “dewbell”. They planted flowers.\n\nFollow these words\n“ashfall”\nFollow these words"},
+        "fern.focus": "button"
+      } }
+  ]
+}

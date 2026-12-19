@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "no-storage",
+  "about": "A browser that refuses storage can still arrive, teach and cast. A reload starts again from the opening.",
+  "steps": [
+    { "do":"open", "as":"fern", "storage":"denied",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Mosslight",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Mosslight”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Mosslight",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Mosslight",
+        "fern.text": "",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"say", "as":"fern", "text":"dewbell means plant flowers",
+      "see": {
+        "fern.focus": "text",
+        "fern.job": "Nothing saved yet.",
+        "fern.line": "“dewbell” means plant flowers. Shall I remember it for the whole forest and try it here?",
+        "fern.mode": "confirm",
+        "fern.picks": ["Yes","No thanks"],
+        "fern.send": "Reply",
+        "fern.posts": ["say"]
+      } },
+    { "do":"press", "as":"fern", "button":"Yes",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "I learned “dewbell”\nI planted flowers.",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush, flowers.",
+        "fern.send": "Ask",
+        "fern.undo": true,
+        "fern.posts": ["confirm"]
+      } },
+    { "do":"reload", "as":"fern",
+      "see": {
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.mode": "enter",
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.undo": false
+      } }
+  ]
+}

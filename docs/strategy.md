@@ -133,7 +133,7 @@ Collect recurring examples where visitors expect a known expression to work in a
 - **Care without obligation.** A cold clearing stops contributing to the lit count. Its belongings remain. Let the fire show time passing without a countdown. Keep tending voluntary, without streaks or automatic upkeep. Let deeper consequences unfold through play.
 - **A shared language with a history.** Keep drafts private. Confirm a lesson deliberately. A correction can reach every phrase woven from it. A past use keeps its own meaning in the Chronicle. Shared language survives regrowth.
 - **Personal by design.** Share the actions a phrase names. Keep each clearing’s terrain, spirit shape and unrelated belongings its own. Check [what travels](../.agents/skills/spark-forest/references/playtest.md#one-phrase-two-clearings) before adding customization controls.
-- **A place to linger.** Let the watercolor landscape, amber firelight, floating lichen spirit and worn ground carry meaning. Reserve golden threads for memory. Support touch and keyboard, silence and reduced motion, on phone and desktop. Keep the clearing playable through both PixiJS and the [SVG fallback](../web/art.mjs).
+- **A place to linger.** Let the watercolor landscape, amber firelight, floating lichen spirit and worn ground carry meaning. Reserve golden threads for memory. Support touch and keyboard, silence and reduced motion, on phone and desktop. Keep the clearing playable through both PixiJS and the [SVG fallback](../web/src/art.ts).
 
 ## How we will judge progress
 

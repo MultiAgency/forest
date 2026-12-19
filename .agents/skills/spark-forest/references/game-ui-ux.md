@@ -1,6 +1,6 @@
 # Can the player see and act on the choice?
 
-Start with a specific decision, such as whether to share a lesson while keeping an unfinished draft. Trace the [controls](../../../../web/controls.mjs), [conversation](../../../../web/conversation.mjs) and [layout](../../../../web/game.css). Use “Browser journeys” in the [playtest guide](playtest.md) for the running build.
+Start with a specific decision, such as whether to share a lesson while keeping an unfinished draft. Trace the [controls](../../../../web/src/controls.ts), [conversation](../../../../web/src/conversation.ts) and [layout](../../../../web/game.css). Use “Browser journeys” in the [playtest guide](playtest.md) for the running build.
 
 ## Inspect the first view
 
@@ -39,4 +39,4 @@ Use “Two ways to keep a look” in the [playtest guide](playtest.md). Capture 
 
 Playwright can scroll a hidden control into view. On the map at 320 × 568, **Preview** and **Enter** must be visible together without scrolling. In the transfer journey, check that someone can edit the borrowed words, see the new meaning and reply by typing. After a local change, check that “Undo” fits beside the fire status and vanishes on reload. Record visible, reachable and noticed separately. Only observation of a player establishes what they noticed.
 
-Run `node --test test/conversation.test.mjs test/clearing.test.mjs` for state and rendering inputs. The visual study uses fixtures. Verify consequential feedback again in the actual interaction.
+Run `node --test test/conversation.test.ts test/clearing.test.ts` for state and rendering inputs. The visual study uses fixtures. Verify consequential feedback again in the actual interaction.

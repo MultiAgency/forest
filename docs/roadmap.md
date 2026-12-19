@@ -8,7 +8,7 @@ Follow the [strategic plan](strategy.md#investment-order). Keep the current buil
 
 - [ ] Capture an [uncoached first visit and a return](../research/baseline/README.md#first-visit-and-return). Record the first attempted spell, what the visitor expected to persist and any help offered. Include visits without teaching.
 - [x] Save a [repeatable kernel benchmark and deterministic lesson replay](../research/baseline/README.md). Include the starting scene, later use, correction and actual outcome.
-- [x] Check the [opt-in private demonstration](../test/lesson-preview.mjs) across two browsers, including cancellation, concurrent changes, reduced motion and the difference between saving and casting.
+- [x] Check the [opt-in private demonstration](../test/lesson-preview.ts) across two browsers, including cancellation, concurrent changes, reduced motion and the difference between saving and casting.
 - [ ] Compare [verbal and visual review](../research/baseline/README.md#private-visual-review) with fresh visitors. Keep the default verbal until visitors can tell what the forest will remember and what others can see.
 - [ ] Run the lantern comparison below with fresh participants. Record their own descriptions before asking about the spell.
 - [ ] Review the evidence together. Pick one change to keep or revert, document the reason and identify the next unanswered question.
@@ -59,9 +59,9 @@ desktop, check focus after search and keyboard access to the details.
 
 | Scripted scene | Observed result | Still unknown |
 | --- | --- | --- |
-| [Return by name](../.agents/skills/spark-forest/scripts/check_return.mjs), combined journey | A guest saw “wake the coals” and its recorded effect at Cinder Vale across three screen sizes. Looking made no move. | Will someone seek out the words behind a change? |
+| [Return by name](../.agents/skills/spark-forest/scripts/check_return.ts), combined journey | A guest saw “wake the coals” and its recorded effect at Cinder Vale across three screen sizes. Looking made no move. | Will someone seek out the words behind a change? |
 | Returning to cold ash | The local Chronicle held the original. Looking up Moss revealed the variation. Both restored warmth with three logs left. Only the variation added a lantern. | Would someone look for the variation and keep the lantern? |
-| [Two browsers at one fire](../test/discovery.mjs) | Only the tab that made the change could undo it. A newer change expired that choice. Two requests for one remaining log resulted in one feed and one refusal. | Can players explain which change they can undo? |
+| [Two browsers at one fire](../test/discovery.ts) | Only the tab that made the change could undo it. A newer change expired that choice. Two requests for one remaining log resulted in one feed and one refusal. | Can players explain which change they can undo? |
 
 These checks use Chromium and disposable forests. They establish available choices.
 They cannot establish what people would enjoy.
@@ -112,7 +112,7 @@ Look for more correct predictions for plain steps with the woven prediction inta
 
 - Compare fresh and well-tended clearings at the same fire stage, then vary only the fire. Can a player distinguish the worn path and charcoal from the current warmth?
 - Try “moonlichen” in two differently named places. Check what traveled, what stayed local and whether someone can change one part without losing the other. Test restoring the original color after a reload.
-- Use the [visual study](../.agents/skills/spark-forest/references/playtest.md#visual-study) to compare PixiJS and SVG from the same [place data](../web/clearing-model.mjs). Verify the fire, wood, sign and spirit on a physical phone and desktop. Measure time to first interaction, memory and responsiveness with motion on and off. Try losing graphics support with a draft open.
+- Use the [visual study](../.agents/skills/spark-forest/references/playtest.md#visual-study) to compare PixiJS and SVG from the same [place data](../web/src/clearing-model.ts). Verify the fire, wood, sign and spirit on a physical phone and desktop. Measure time to first interaction, memory and responsiveness with motion on and off. Try losing graphics support with a draft open.
 
 ## Open play
 
@@ -121,7 +121,7 @@ Access is open by design. Keep these operational questions separate from proof t
 - Check arrival from the public link on a phone and desktop. Keep scripted visits, public lessons, loss and recovery exercises in disposable forests.
 - Verify that people understand that names, lessons and outcomes are shared before confirming. Establish a reporting route and rehearse responding to a harmful expression without damaging unrelated lessons.
 - Rehearse recovery against an isolated copy of persistent state. Check confirmed lessons, interrupted actions, aliases and bookmarks after restarting the service.
-- Measure simultaneous arrivals and time from a spoken request to a visible result. The [server](../server.py) handles HTTP requests serially. The [browser](../web/app.mjs) can supersede a slow poll. Test under load before drawing conclusions about capacity.
+- Measure simultaneous arrivals and time from a spoken request to a visible result. The [server](../server.py) handles HTTP requests serially. The [browser](../web/src/app.ts) can supersede a slow poll. Test under load before drawing conclusions about capacity.
 
 ## Playtest record
 

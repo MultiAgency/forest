@@ -1,6 +1,6 @@
 # Follow one conversation
 
-Start with the exact utterance in a disposable scene. Record the active question, pending proposal, current clearing, known phrases and available resources. Trace [conversation state](../../../../web/conversation.mjs) through [requests](../../../../web/dialogue.mjs), the [move contract](../../../../web/play.md) and [Dialogue](../../../../game.py). Compare the spirit’s words with the request actually sent.
+Start with the exact utterance in a disposable scene. Record the active question, pending proposal, current clearing, known phrases and available resources. Trace [conversation state](../../../../web/src/conversation.ts) through [requests](../../../../web/src/dialogue.ts), the [move contract](../../../../web/play.md) and [Dialogue](../../../../game.py). Compare the spirit’s words with the request actually sent.
 
 ## Branch from the same question
 
@@ -22,7 +22,7 @@ Use a fresh request for each reply, as the browser does. Publish only after the 
 
 Use “Two ways to keep a look” in the [research notes](../../../../docs/research.md). Hold the sky and lichen fixed. Compare a woven definition with plain steps before and after correcting the borrowed words. Inspect the review, next use and old record. Matching first effects can conceal different dependencies.
 
-Run `node --test test/conversation.test.mjs` and the dialogue journey in the [playtest guide](playtest.md). In the configured kernel environment run each relevant case.
+Run `node --test test/conversation.test.ts` and the dialogue journey in the [playtest guide](playtest.md). In the configured kernel environment run each relevant case.
 
 ~~~sh
 python -B test.py --kernel Spirit.test_unreadable_lesson_preserves_the_definition_and_old_grammar

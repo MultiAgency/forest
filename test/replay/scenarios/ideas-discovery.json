@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "ideas-discovery",
+  "about": "A newcomer opens Ideas, adds two steps without sending anything, asks what can be done, then speaks an unfamiliar word and is asked what it means.",
+  "steps": [
+    { "do":"open", "as":"fern",
+      "see": {
+        "fern.busy": false,
+        "fern.dialog": null,
+        "fern.draft": null,
+        "fern.focus": "body",
+        "fern.ideas": null,
+        "fern.job": "",
+        "fern.line": "I’m a lichen spirit.\nWhisper a name, old or new.\nI’ll meet you there.",
+        "fern.map": "",
+        "fern.mode": "enter",
+        "fern.news": "",
+        "fern.picks": [],
+        "fern.reconnecting": false,
+        "fern.scene": "A forest clearing with a floating lichen spirit.",
+        "fern.send": "Enter",
+        "fern.sign": "",
+        "fern.sky": [],
+        "fern.text": "",
+        "fern.threads": "",
+        "fern.undo": false,
+        "forest.fires": 0,
+        "forest.over": null,
+        "forest.rings": 0
+      } },
+    { "do":"say", "as":"fern", "text":"Mosslight",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we make “Mosslight”?\nAnyone who finds it can change the clearing.",
+        "fern.mode": "create",
+        "fern.picks": ["Cancel"],
+        "fern.send": "Create",
+        "fern.text": "Mosslight",
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Create",
+      "see": {
+        "fern.focus": "body",
+        "fern.job": "The pine clearing",
+        "fern.line": "The old pines are still.\nDry brush rustles underfoot.\nA fire would warm us both.\nWhat shall we do?",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.scene": "Mosslight. The old pines are still. Dry brush rustles underfoot. Here: brush.",
+        "fern.send": "Ask",
+        "fern.sign": "Mosslight",
+        "fern.text": "",
+        "forest.Mosslight.fire": null,
+        "forest.Mosslight.last": null,
+        "forest.Mosslight.logs": 0,
+        "forest.Mosslight.look": "The old pines are still. Dry brush rustles underfoot.",
+        "forest.Mosslight.sequence": null,
+        "forest.Mosslight.sign": null,
+        "forest.Mosslight.things": ["brush"],
+        "fern.posts": ["enter"]
+      } },
+    { "do":"press", "as":"fern", "button":"Ideas",
+      "see": {
+        "fern.focus": "suggest",
+        "fern.ideas": ["build a fire pit","bring in the mist","call the aurora","wear silver","wear copper","put stones round the fire","build a bench","hang a lantern","pitch a tent","lay a rug","hang a hammock","hang bunting","gather wood","hang a kettle","plant flowers","put up a sign","clear the brush"]
+      } },
+    { "do":"press", "as":"fern", "button":"clear the brush",
+      "see": {
+        "fern.focus": "button",
+        "fern.text": "clear the brush"
+      } },
+    { "do":"press", "as":"fern", "button":"build a fire pit",
+      "see": {
+        "fern.text": "clear the brush, then build a fire pit"
+      } },
+    { "do":"key", "as":"fern", "key":"Escape",
+      "see": {
+        "fern.focus": "suggest",
+        "fern.ideas": null
+      } },
+    { "do":"say", "as":"fern", "text":"What can we do?",
+      "see": {
+        "fern.focus": "text",
+        "fern.line": "Shall we call the aurora or plant flowers? Open Ideas to see what else we could do.",
+        "fern.text": "",
+        "fern.posts": ["say"]
+      } },
+    { "do":"say", "as":"fern", "text":"moonlichen",
+      "see": {
+        "fern.draft": {"mode":"teach","value":"","definition":null,"approved":false},
+        "fern.job": "",
+        "fern.line": "“moonlichen” is new to me.\nWhat does it mean?",
+        "fern.mode": "teach",
+        "fern.picks": ["Ideas","Cancel"],
+        "fern.send": "Review",
+        "fern.posts": ["say"]
+      } },
+    { "do":"press", "as":"fern", "button":"Ideas",
+      "see": {
+        "fern.focus": "button",
+        "fern.ideas": ["build a fire pit","bring in the mist","call the aurora","wear silver","wear copper","put stones round the fire","build a bench","hang a lantern","pitch a tent","lay a rug","hang a hammock","hang bunting","gather wood","hang a kettle","plant flowers","put up a sign","clear the brush","clear the branches","clear the hay","add a log","wear green"]
+      } },
+    { "do":"press", "as":"fern", "button":"Cancel",
+      "see": {
+        "fern.draft": null,
+        "fern.focus": "line",
+        "fern.ideas": null,
+        "fern.job": "The pine clearing",
+        "fern.line": "I’ll be here.",
+        "fern.mode": "say",
+        "fern.picks": [],
+        "fern.send": "Ask"
+      } }
+  ]
+}
